@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ferro-progress-top{display:flex;align-items:center;gap:14px}.fm-stage-trained{filter:saturate(1.08) contrast(1.02)}.fm-stage-elite{filter:saturate(1.18) contrast(1.05) drop-shadow(0 0 5px rgba(224,184,76,.28))}.ferro-progress-top>.fm{width:104px;max-width:34%;flex:none}.ferro-progress-info{min-width:0;flex:1}.ferro-progress-info h3{font-size:17px;margin:3px 0 8px}.ferro-xp-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}.ferro-xp-track{height:9px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.ferro-xp-track i{height:100%;display:block;border-radius:8px;background:var(--lime);transition:width .3s ease}.ferro-progress-info .small{margin:8px 0 0}.ferro-body-row{display:flex;align-items:center;gap:14px}.ferro-body-row>.fm{width:104px;max-width:34%;flex:none}.ferro-body-info{min-width:0;flex:1}.ferro-body-values{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:8px;font-size:12px;font-weight:600}.ferro-body-info .small{margin:7px 0 0}.ferro-body>p.small{margin:10px 0 0}.ferro-goal .head{align-items:center}.ferro-goal .head>b{font-size:18px}.ferro-goal p{margin:7px 0}.ferro-goal .ferro-xp-track{margin:8px 0}@media(max-width:390px){.ferro-progress-top{gap:8px}.ferro-progress-top>.fm{width:84px}}
 </style><link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#111111">
+<link rel="icon" type="image/svg+xml" href="icons/ferro-icon.svg">
+
+<link rel="apple-touch-icon" href="icons/ferro-icon.svg">
+<meta name="theme-color" content="#171717">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ferro"><meta name="application-name" content="Ferro">
 <meta name="description" content="Ferro : suivi de musculation, course, vélo, natation, CrossFit, records, poids et mensurations.">
@@ -14,7 +14,7 @@
 /* Thème neutre : fond clair, texte graphite, un seul accent bleu ardoise discret, typographie plus fine. */
 :root{
   --bg:#f5f5f3; --card:#ffffff; --card2:#f0f0ed; --chip:#efefec; --line:#e3e3df; --ink:#1f2023; --ink2:#686a70; --ink3:#9b9da3;
-  --lime:#3d6a96; --lime-ink:#ffffff; --lime-soft:#ecf2f8; --danger:#b8433a; --danger-line:#ecc5c0; --ss:#cfdceb;
+  --lime:#f28a24; --lime-ink:#171717; --lime-soft:#fff1e2; --danger:#b8433a; --danger-line:#ecc5c0; --ss:#cfdceb;
   --shadow:0 1px 2px rgba(20,20,25,.04);
   --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color-scheme:light;
 }
@@ -27,7 +27,7 @@ button{cursor:pointer}
 
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav-in{max-width:720px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:4px;overflow-x:auto}
-.logo{flex:none;width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;display:grid;place-items:center;margin-right:10px}
+.logo{flex:none;width:32px;height:32px;border-radius:9px;background:#171717;color:#f28a24;font-weight:600;font-size:16px;display:grid;place-items:center;margin-right:10px}
 .nav button:not(.btn){flex:none;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:var(--ink3);display:grid;place-items:center}
 .nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .nav button[aria-current=page]{background:var(--lime-soft);color:var(--lime)}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" role="img" aria-labelledby="title desc">
+<title id="title">Ferro, le kangourou coach</title>
+<desc id="desc">Kangourou brun, silhouette légèrement arrondie au niveau du ventre, en short de sport.</desc>
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b97843"/><stop offset="1" stop-color="#784126"/></linearGradient>
+ <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0c99c"/><stop offset="1" stop-color="#d9a875"/></linearGradient>
+ <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#42464e"/><stop offset="1" stop-color="#202329"/></linearGradient>
+</defs>
+<!-- tail -->
+<path d="M104 157 Q143 164 151 190 Q155 204 143 207 Q132 209 128 196 Q125 184 102 183" fill="none" stroke="#754126" stroke-width="15" stroke-linecap="round"/>
+<path d="M104 157 Q143 164 151 190" fill="none" stroke="#b97843" stroke-width="7" stroke-linecap="round"/>
+<!-- legs -->
+<path d="M69 163 Q67 181 59 196 L48 205 Q44 211 52 214 L83 214 Q91 211 86 205 L82 198 L91 169Z" fill="url(#fur)"/>
+<path d="M101 163 Q105 181 112 197 L126 205 Q132 211 124 214 L94 214 Q86 211 91 204 L94 197 L84 169Z" fill="url(#fur)"/>
+<!-- feet -->
+<path d="M49 204 Q36 204 31 211 Q29 216 37 217 H80 Q88 215 82 210 L66 204Z" fill="#60351f"/>
+<path d="M112 204 Q127 203 136 211 Q139 216 130 217 H94 Q86 215 92 210 L101 204Z" fill="#60351f"/>
+<!-- torso -->
+<g transform="translate(90 0) scale(1.08 1) translate(-90 0)">
+<path d="M59 75 Q50 88 53 119 Q55 144 64 163 Q88 175 112 163 Q124 139 125 112 Q126 88 111 75 Q87 64 59 75Z" fill="url(#fur)"/>
+<!-- belly -->
+<g transform="translate(90 0) scale(1.20 1.08) translate(-90 0)">
+<path d="M71 91 Q88 83 105 92 Q115 113 108 151 Q91 161 72 151 Q64 117 71 91Z" fill="url(#belly)"/>
+
+</g>
+<!-- pouch -->
+<path d="M71 133 Q89 145 109 132 Q109 148 90 153 Q74 151 71 133Z" fill="#bd8a61" stroke="#a36d47" stroke-width="2"/>
+<!-- arms -->
+<path d="M59 85 Q46 83 41 98 L31 123 Q28 133 36 137 Q44 139 49 128 L64 107Z" fill="url(#fur)"/>
+<path d="M119 85 Q134 82 139 97 L149 119 Q153 130 145 135 Q137 139 132 127 L115 106Z" fill="url(#fur)"/>
+<!-- hands -->
+<path d="M33 126 Q22 126 22 137 Q23 145 33 143 L43 137Z" fill="#8d512f"/>
+<path d="M147 124 Q158 124 159 135 Q158 144 148 142 L138 135Z" fill="#8d512f"/>
+<!-- shoulders/pecs -->
+<path d="M58 84 Q68 72 84 80 Q89 91 79 101 Q63 104 56 94Z" fill="#c48755"/>
+<path d="M122 84 Q111 72 96 80 Q91 91 101 101 Q117 104 124 94Z" fill="#c48755"/>
+
+</g>
+<!-- shorts -->
+<path d="M60 145 Q89 154 119 145 L116 178 Q105 185 92 177 L88 164 L82 178 Q69 185 61 177Z" fill="url(#shorts)" stroke="#171a1f" stroke-width="2"/>
+<path d="M61 151 Q89 159 118 151" fill="none" stroke="#6e747d" stroke-width="2"/>
+<path d="M88 156 L88 177" stroke="#747b84" stroke-width="2"/>
+<path d="M79 151 L79 157 M98 151 L98 157" stroke="#c99a2e" stroke-width="2"/>
+<!-- neck and head -->
+<path d="M77 69 L76 82 Q89 91 103 81 L101 67Z" fill="#9a5c37"/>
+<path d="M60 34 Q50 6 55 3 Q68 0 76 32 Q89 24 103 31 Q113 4 126 7 Q132 11 119 43 Q130 57 119 76 Q108 91 88 88 Q65 87 56 70 Q49 53 60 34Z" fill="url(#fur)"/>
+<!-- inner ears -->
+<path d="M61 31 Q56 12 59 10 Q68 12 72 34Z" fill="#e3a18a"/>
+<path d="M108 35 Q117 13 124 14 Q124 28 116 42Z" fill="#e3a18a"/>
+<!-- muzzle -->
+<path d="M70 54 Q88 43 108 55 Q117 67 104 76 Q88 85 72 74 Q62 65 70 54Z" fill="url(#belly)"/>
+<ellipse cx="90" cy="58" rx="8" ry="5.5" fill="#3b2924"/>
+<ellipse cx="88" cy="56" rx="2.3" ry="1.2" fill="#fff" opacity=".6"/>
+<!-- eyes -->
+<ellipse cx="76" cy="45" rx="4" ry="5.2" fill="#241a16"/>
+<ellipse cx="104" cy="45" rx="4" ry="5.2" fill="#241a16"/>
+<circle cx="77" cy="43" r="1.4" fill="#fff"/>
+<circle cx="105" cy="43" r="1.4" fill="#fff"/>
+<!-- brows and smile -->
+<path d="M69 37 Q76 33 82 37 M98 37 Q105 33 111 37" fill="none" stroke="#60351f" stroke-width="3" stroke-linecap="round"/>
+<path d="M82 70 Q90 77 99 69" fill="none" stroke="#754126" stroke-width="2.2" stroke-linecap="round"/>
+<!-- athletic wrist bands -->
+<path d="M29 119 L39 124 M141 117 L151 113" stroke="#e0b84c" stroke-width="4" stroke-linecap="round"/>
+</svg>

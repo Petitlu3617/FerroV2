@@ -23,7 +23,7 @@ La police Inter est chargée depuis Google Fonts ; le fournisseur peut donc rece
 
 1. Dans les paramètres du dépôt, ouvrir **Pages**.
 2. Choisir **Deploy from a branch**.
-3. Sélectionner la branche `ferro-v2` et le dossier `/(root)`.
+3. Sélectionner la branche `main` et le dossier `/(root)`.
 4. Enregistrer, puis ouvrir l'URL GitHub Pages sur le téléphone.
 5. Dans Chrome Android, utiliser **Installer l'application** ou **Ajouter à l'écran d'accueil**.
 

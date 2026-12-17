@@ -443,7 +443,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
       </div>
       <label class="chkl" id="t-auto-row"><input type="checkbox" id="t-auto"> Lancer le repos à chaque série cochée</label>
       <label class="chkl" id="t-pre-row"><input type="checkbox" id="t-pre"> Petit bip 5 s avant la fin, pour te remettre en place</label>
-      <label class="chkl" id="t-lock-row"><input type="checkbox" id="t-lock"> Sonner même écran verrouillé <span class="small muted">(peut mettre ta musique en pause pendant le repos)</span></label>
+      <label class="chkl" id="t-lock-row"><input type="checkbox" id="t-lock"> Mode secours écran verrouillé <span class="small muted">(à n'activer que si la sonnerie ne part pas écran éteint ; peut mettre ta musique en pause)</span></label>
       <div class="fld"><span>Sonnerie de fin (touche pour écouter)</span><div class="seg" id="t-sons"></div></div>
     </div>
   </div>
@@ -3267,7 +3267,7 @@ function drawTimer(full){
     $('#t-presets').innerHTML=(T.mode==='minu'?MPRESETS:PRESETS).map(p=>`<button data-act="t-preset" data-s="${p}" aria-pressed="${p===D()}">${mmss(p*1000)}</button>`).join('');
     if(document.activeElement!==$('#t-min'))$('#t-min').value=Math.floor(D()/60);
     if(document.activeElement!==$('#t-sec'))$('#t-sec').value=pad(D()%60);
-    $('#t-auto').checked=!!R.reg.auto; $('#t-pre').checked=R.reg.preBip!==false; $('#t-lock').checked=R.reg.lockRing!==false; $('#t-sons').innerHTML=sonsSeg();
+    $('#t-auto').checked=!!R.reg.auto; $('#t-pre').checked=R.reg.preBip!==false; $('#t-lock').checked=R.reg.lockRing===true; $('#t-sons').innerHTML=sonsSeg();
     $$('#t-modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===T.mode)));
     $('#t-repos-opts').hidden=T.mode==='libre'; $('#t-auto-row').hidden=T.mode!=='repos'; $('#t-tabata-opts').hidden=true;
     $$('[data-act="t-minus"],[data-act="t-plus"]').forEach(b=>b.disabled=T.mode==='libre');
@@ -3390,7 +3390,7 @@ function tSched(){
     try{ s.end=SND.play(c,son,at) }catch(e){}
     T.sched=s; keepAlive(true);
   }
-  if(left>ALARM_MAX||R.reg.lockRing===false)return;
+  if(left>ALARM_MAX||R.reg.lockRing!==true)return; // désactivé par défaut : comme la V1, la sonnerie se mélange à la musique
   const t0=Date.now();
   alarmFile(left,son,pre).then(blob=>{
     if(!blob||tok!==T.tok||!T.running)return;

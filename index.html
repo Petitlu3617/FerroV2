@@ -443,6 +443,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
       </div>
       <label class="chkl" id="t-auto-row"><input type="checkbox" id="t-auto"> Lancer le repos à chaque série cochée</label>
       <label class="chkl" id="t-pre-row"><input type="checkbox" id="t-pre"> Petit bip 5 s avant la fin, pour te remettre en place</label>
+      <label class="chkl" id="t-lock-row"><input type="checkbox" id="t-lock"> Sonner même écran verrouillé <span class="small muted">(peut mettre ta musique en pause pendant le repos)</span></label>
       <div class="fld"><span>Sonnerie de fin (touche pour écouter)</span><div class="seg" id="t-sons"></div></div>
     </div>
   </div>
@@ -3266,7 +3267,7 @@ function drawTimer(full){
     $('#t-presets').innerHTML=(T.mode==='minu'?MPRESETS:PRESETS).map(p=>`<button data-act="t-preset" data-s="${p}" aria-pressed="${p===D()}">${mmss(p*1000)}</button>`).join('');
     if(document.activeElement!==$('#t-min'))$('#t-min').value=Math.floor(D()/60);
     if(document.activeElement!==$('#t-sec'))$('#t-sec').value=pad(D()%60);
-    $('#t-auto').checked=!!R.reg.auto; $('#t-pre').checked=R.reg.preBip!==false; $('#t-sons').innerHTML=sonsSeg();
+    $('#t-auto').checked=!!R.reg.auto; $('#t-pre').checked=R.reg.preBip!==false; $('#t-lock').checked=R.reg.lockRing!==false; $('#t-sons').innerHTML=sonsSeg();
     $$('#t-modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===T.mode)));
     $('#t-repos-opts').hidden=T.mode==='libre'; $('#t-auto-row').hidden=T.mode!=='repos'; $('#t-tabata-opts').hidden=true;
     $$('[data-act="t-minus"],[data-act="t-plus"]').forEach(b=>b.disabled=T.mode==='libre');
@@ -3280,13 +3281,13 @@ const sonsSeg=()=>SONS.map(([k,l])=>`<button type="button" data-act="son" data-s
 const SND=(()=>{
   let NB=null;
   const nbuf=c=>{ if(NB&&NB.sampleRate===c.sampleRate)return NB; const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1; return NB=b };
-  const curve=k=>{const n=2048,a=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;a[i]=(1+k)*x/(1+k*Math.abs(x))}return a};
+  const curve=k=>{const n=2049,a=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/(n-1)-1;a[i]=(1+k)*x/(1+k*Math.abs(x))}return a}; // longueur impaire : 0 donne exactement 0 (pas de décalage continu)
   function bus(c){ // compresseur + gain + limiteur doux : sort le plus fort possible sans craquer
     const inp=c.createGain(),cp=c.createDynamicsCompressor(),mk=c.createGain(),sh=c.createWaveShaper();
     cp.threshold.value=-22; cp.knee.value=6; cp.ratio.value=12; cp.attack.value=.002; cp.release.value=.1;
     mk.gain.value=2.4; sh.curve=curve(1.5); inp.connect(cp); cp.connect(mk); mk.connect(sh); sh.connect(c.destination); return inp;
   }
-  function env(g,t,a,v,d){ g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(Math.max(v,.0002),t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d) }
+  function env(g,t,a,v,d){ g.gain.value=0; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(Math.max(v,.0002),t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d) }
   function osc(c,out,t,f,dur,type,v,o={}){ const x=c.createOscillator(),g=c.createGain(); x.type=type; x.frequency.setValueAtTime(f,t); if(o.det)x.detune.value=o.det; if(o.to)x.frequency.exponentialRampToValueAtTime(o.to,t+(o.toT||dur)); env(g,t,o.a||.004,v,dur); x.connect(g); g.connect(out); x.start(t); x.stop(t+dur+.1); return x }
   function noise(c,out,t,dur,v,ft,fq,q,to){ const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(); s.buffer=nbuf(c); f.type=ft; f.frequency.setValueAtTime(fq,t); if(to)f.frequency.exponentialRampToValueAtTime(to,t+dur); if(q)f.Q.value=q; env(g,t,.002,v,dur); s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t+dur+.1) }
   const kick=(c,o,t,v=1)=>{ osc(c,o,t,170,.3,'sine',v,{to:48,toT:.12}); osc(c,o,t,360,.05,'triangle',v*.6,{to:110,toT:.04}); noise(c,o,t,.02,v*.5,'highpass',3000) };
@@ -3348,15 +3349,62 @@ function preBip(c,t){
   [0,.22].forEach(d=>{ const o=c.createOscillator(), g=c.createGain(); o.type='square'; o.frequency.value=1100; g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(.3,t+d+.01); g.gain.exponentialRampToValueAtTime(.0001,t+d+.14); o.connect(g); g.connect(out); o.start(t+d); o.stop(t+d+.2) });
   return out;
 }
-function tUnsched(){ if(T.sched){ [T.sched.pre,T.sched.end].forEach(n=>{ try{n&&n.disconnect()}catch(e){} }); T.sched=null } }
+/* Écran verrouillé : Android met en pause l'audio « web » d'une page cachée, mais laisse jouer
+   un fichier audio comme une musique. Au lancement du repos, on fabrique donc un fichier
+   (silence + petit bip à -5 s + sonnerie de fin) et on le lit : il sonne même écran éteint.
+   En attendant que le fichier soit prêt (quelques dixièmes de seconde), les sons sont aussi
+   programmés sur l'horloge audio. */
+const ALARM_SR=16000, ALARM_MAX=900; // 15 min maximum
+function wavBlob(buf){
+  const d=buf.getChannelData(0), n=d.length, b=new ArrayBuffer(44+n*2), v=new DataView(b);
+  const w=(o,s)=>{ for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i)) };
+  w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,buf.sampleRate,true); v.setUint32(28,buf.sampleRate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){ const x=Math.max(-1,Math.min(1,d[i])); v.setInt16(44+i*2,x<0?x*32768:x*32767,true) }
+  return new Blob([b],{type:'audio/wav'});
+}
+async function alarmFile(left,son,pre){
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(!O)return null;
+  const len=left+4, oc=new O(1,Math.ceil(len*ALARM_SR),ALARM_SR);
+  if(pre&&left>5.3)preBip(oc,left-5);
+  SND.play(oc,son,left);
+  return wavBlob(await oc.startRendering());
+}
+function mediaStop(){
+  const m=T.media; T.media=null; if(!m)return;
+  try{ m.el.pause(); m.el.removeAttribute('src'); m.el.load() }catch(e){}
+  try{ URL.revokeObjectURL(m.url) }catch(e){}
+}
+function tUnsched(){
+  T.tok=(T.tok||0)+1; mediaStop();
+  if(T.sched){ [T.sched.pre,T.sched.end].forEach(n=>{ try{n&&n.disconnect()}catch(e){} }); T.sched=null }
+}
 function tSched(){
   tUnsched(); T.pre=false; const c=T.ctx;
-  if(!c||T.mode==='libre'||T.mode==='tabata'||!T.running)return;
+  if(T.mode==='libre'||T.mode==='tabata'||!T.running)return;
   const left=(T.end-Date.now())/1000; if(left<=0)return;
-  const at=c.currentTime+left, s={at,pre:null,end:null};
-  try{ if(R.reg.preBip!==false&&left>5.3)s.pre=preBip(c,at-5) }catch(e){}
-  try{ s.end=SND.play(c,sonId(),at) }catch(e){}
-  T.sched=s; keepAlive(true);
+  const pre=R.reg.preBip!==false, son=sonId(), tok=T.tok;
+  if(c){
+    const at=c.currentTime+left, s={at,pre:null,end:null};
+    try{ if(pre&&left>5.3)s.pre=preBip(c,at-5) }catch(e){}
+    try{ s.end=SND.play(c,son,at) }catch(e){}
+    T.sched=s; keepAlive(true);
+  }
+  if(left>ALARM_MAX||R.reg.lockRing===false)return;
+  const t0=Date.now();
+  alarmFile(left,son,pre).then(blob=>{
+    if(!blob||tok!==T.tok||!T.running)return;
+    const url=URL.createObjectURL(blob), el=T.audioEl||(T.audioEl=new Audio());
+    el.preload='auto'; el.src=url; T.media={el,url,end:T.end};
+    const go=()=>{ if(tok!==T.tok)return; try{ el.currentTime=Math.max(0,(Date.now()-t0)/1000) }catch(e){}
+      el.play().then(()=>{
+        if(tok!==T.tok){ el.pause(); return }
+        // Le fichier prend le relais : on coupe les sons « web » pour ne pas sonner deux fois.
+        if(T.sched){ [T.sched.pre,T.sched.end].forEach(n=>{ try{n&&n.disconnect()}catch(e){} }); T.sched=null }
+        try{ if('mediaSession' in navigator){ navigator.mediaSession.metadata=new MediaMetadata({title:'Repos en cours',artist:'Ferro'}) } }catch(e){}
+      }).catch(()=>{ if(T.media&&T.media.url===url){ try{URL.revokeObjectURL(url)}catch(e){} T.media=null } }) };
+    if(el.readyState>=1)go(); else el.addEventListener('loadedmetadata',go,{once:true});
+  }).catch(()=>{});
 }
 function beep(){
   try{ ring(sonId()) }catch(e){}
@@ -3377,8 +3425,8 @@ function tPause(){
 }
 function tReset(){ T.running=false; clearInterval(T.iv); tUnsched(); if(!TB.running)keepAlive(false); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
 function tick(){
-  if(T.mode!=='libre'&&T.running&&!T.pre&&R.reg.preBip!==false&&T.end-Date.now()<=5000&&T.end-Date.now()>4000){ T.pre=true; if(!(T.sched&&T.sched.pre&&T.ctx&&T.ctx.state==='running'))try{preBip(T.ctx,T.ctx.currentTime+.02)}catch(e){} try{navigator.vibrate&&navigator.vibrate(150)}catch(e){} }
-  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ const played=T.sched&&T.sched.end&&T.ctx&&T.ctx.state==='running'&&T.ctx.currentTime>=T.sched.at-.3; T.running=false; clearInterval(T.iv); T.sched=null; setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000); T.left=D()*1000; T.done=true; wake(false); if(played){ try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){} } else beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
+  if(T.mode!=='libre'&&T.running&&!T.pre&&R.reg.preBip!==false&&T.end-Date.now()<=5000&&T.end-Date.now()>4000){ T.pre=true; if(!(T.media&&!T.media.el.paused)&&!(T.sched&&T.sched.pre&&T.ctx&&T.ctx.state==='running'))try{preBip(T.ctx,T.ctx.currentTime+.02)}catch(e){} try{navigator.vibrate&&navigator.vibrate(150)}catch(e){} }
+  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ const played=(T.media&&!T.media.el.paused)||(T.sched&&T.sched.end&&T.ctx&&T.ctx.state==='running'&&T.ctx.currentTime>=T.sched.at-.3); T.running=false; clearInterval(T.iv); T.sched=null; { const m=T.media; T.media=null; if(m)setTimeout(()=>{ if(T.media)return; try{m.el.pause()}catch(e){} try{URL.revokeObjectURL(m.url)}catch(e){} },4500) } setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000); T.left=D()*1000; T.done=true; wake(false); if(played){ try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){} } else beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
   drawTimer();
 }
 function setDur(s){
@@ -5176,6 +5224,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='g-voix'){ R.reg.gpsVoix=t.checked; saveReg() }
   else if(t.id==='t-auto'||t.id==='r-auto'){ R.reg.auto=t.checked; saveReg(); drawTimer(true) }
   else if(t.id==='t-pre'){ R.reg.preBip=t.checked; saveReg(); if(T.running)tSched(); drawTimer(true) }
+  else if(t.id==='t-lock'){ R.reg.lockRing=t.checked; saveReg(); if(T.running)tSched(); drawTimer(true) }
   else if(t.id==='r-repos'){ const v=Math.round(num(t.value)); if(v>=5&&v<=3600)setDur(v); else t.value=R.reg.repos||90 }
   else if(t.id==='t-min'||t.id==='t-sec'){ const m=Math.round(num($('#t-min').value))||0, s=Math.round(num($('#t-sec').value))||0; setDur(m*60+s) }
   else if(t.id==='c-bg'||t.id==='c-ink'||t.id==='c-acc'){ const c=readColors(), d=THEMES[0]; R.reg.theme=c; if(c.bg===d.bg&&c.ink===d.ink&&c.acc===d.acc)delete R.reg.theme; applyTheme(); saveReg(); renderReglages() }

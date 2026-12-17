@@ -6,10 +6,10 @@ FERRO est une application web de suivi sportif installable sur téléphone (PWA)
 
 - **Musculation** : séances, historique, records, supersets, programmes, courbes et estimation du 1RM.
 - **Programmes personnalisés** : objectifs, niveau, fréquence et matériel disponible.
-- **Coach kangourou** : mascotte originale dont la silhouette évolue selon les données corporelles disponibles ; interventions pendant les séances et repères de progression.
-- **Souplesse** : objectifs (grand écart facial ou antéro-postérieur, toucher les orteils, squat profond, épaules/dos/posture et kicks), programme adapté à l'âge, au niveau, aux zones sensibles, à l'espace disponible et au choix entre routine et variété.
+- **Coach kangourou** : mascotte unique (la même pour tout le monde, sans lien avec la morphologie) ; interventions pendant les séances, niveaux et XP.
+- **Souplesse** : objectifs (grand écart facial ou antéro-postérieur, toucher les orteils, squat profond, épaules/dos/posture et kicks), programme sans aucun matériel (au sol ou debout uniquement, même dehors), adapté à l'âge, au niveau, aux zones sensibles et au choix entre routine et variété.
 - **Autres activités** : course, vélo, natation et CrossFit.
-- **Suivi** : poids, mensurations, records, historique, chrono de repos et Tabata.
+- **Suivi** : poids, mensurations, records, historique, chrono de repos (avec bip 5 s avant la fin, même écran verrouillé) et Tabata.
 - **Données** : sauvegarde/restauration JSON et export CSV.
 - **PWA** : installation sur Android/iOS et cache hors ligne après le premier chargement.
 
@@ -29,16 +29,6 @@ La police Inter est chargée depuis Google Fonts ; le fournisseur peut donc rece
 
 Après une mise à jour, le service worker utilise une nouvelle valeur `CACHE` dans `sw.js` pour renouveler les fichiers mis en cache. Fermer puis rouvrir l'application si l'ancienne version reste affichée.
 
-## Vérifications automatiques
-
-Avec Node.js 22 ou plus récent :
-
-```sh
-node check-ferro.mjs
-```
-
-Le contrôle vérifie la syntaxe des scripts, les ressources locales, ainsi que plusieurs garde-fous importants liés aux sauvegardes, au coach, à la souplesse et au mode hors ligne. Ces contrôles statiques ne remplacent pas les essais manuels sur Android.
-
 ## Fichiers principaux
 
 | Fichier / dossier | Rôle |
@@ -47,8 +37,7 @@ Le contrôle vérifie la syntaxe des scripts, les ressources locales, ainsi que 
 | `sw.js` | Service worker et cache hors ligne |
 | `manifest.webmanifest` | Installation PWA |
 | `icons/` | Icônes de l'application |
-| `assets/` | Silhouettes du kangourou FERRO |
+| `assets/` | Mascotte kangourou FERRO |
 | `exos/` | Illustrations des exercices |
 | `confidentialite.html` | Politique de confidentialité |
-| `check-ferro.mjs` | Contrôles automatiques |
 

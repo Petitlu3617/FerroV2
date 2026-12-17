@@ -1,8 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.ferro-progress-top{display:flex;align-items:center;gap:14px}.fm-stage-trained{filter:saturate(1.08) contrast(1.02)}.fm-stage-elite{filter:saturate(1.18) contrast(1.05) drop-shadow(0 0 5px rgba(224,184,76,.28))}.ferro-progress-top>.fm{width:104px;max-width:34%;flex:none}.ferro-progress-info{min-width:0;flex:1}.ferro-progress-info h3{font-size:17px;margin:3px 0 8px}.ferro-xp-line{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}.ferro-xp-track{height:9px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}.ferro-xp-track i{height:100%;display:block;border-radius:8px;background:var(--lime);transition:width .3s ease}.ferro-progress-info .small{margin:8px 0 0}.ferro-body-row{display:flex;align-items:center;gap:14px}.ferro-body-row>.fm{width:104px;max-width:34%;flex:none}.ferro-body-info{min-width:0;flex:1}.ferro-body-values{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:8px;font-size:12px;font-weight:600}.ferro-body-info .small{margin:7px 0 0}.ferro-body>p.small{margin:10px 0 0}.ferro-goal .head{align-items:center}.ferro-goal .head>b{font-size:18px}.ferro-goal p{margin:7px 0}.ferro-goal .ferro-xp-track{margin:8px 0}@media(max-width:390px){.ferro-progress-top{gap:8px}.ferro-progress-top>.fm{width:84px}}
 </style><link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="icons/ferro-icon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 
-<link rel="apple-touch-icon" href="icons/ferro-icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#171717">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ferro"><meta name="application-name" content="Ferro">
@@ -27,7 +28,7 @@ button{cursor:pointer}
 
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav-in{max-width:720px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:4px;overflow-x:auto}
-.logo{flex:none;width:32px;height:32px;border-radius:9px;background:#171717;color:#f28a24;font-weight:600;font-size:16px;display:grid;place-items:center;margin-right:10px}
+.logo{flex:none;width:32px;height:32px;border-radius:9px;display:block;object-fit:cover;margin-right:10px}
 .nav button:not(.btn){flex:none;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:var(--ink3);display:grid;place-items:center}
 .nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .nav button[aria-current=page]{background:var(--lime-soft);color:var(--lime)}
@@ -211,7 +212,7 @@ th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--in
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .onb{gap:16px;max-width:460px;width:100%}.onb-seg button{font-size:15px;min-height:42px;padding:8px 16px}
 .onb-dots{display:flex;gap:6px}.onb-dots i{flex:1;height:4px;border-radius:4px;background:var(--line)}.onb-dots i.on{background:var(--lime)}
-.onb-logo{width:64px;height:64px;border-radius:18px;background:var(--lime);color:var(--lime-ink);font-weight:800;font-size:36px;display:grid;place-items:center}
+.onb-logo{width:64px;height:64px;border-radius:18px;display:block;object-fit:cover}
 button.item.onb-go{width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}.onb-go .tx span{color:var(--ink2)}
 .card.bak{border-color:var(--lime)}
 .wset{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1.5px solid var(--ink3);background:transparent;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
@@ -385,7 +386,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 </style>
 
 <nav class="nav" aria-label="Sections"><div class="nav-in">
-  <div class="logo" aria-hidden="true">F</div>
+  <img class="logo" src="icons/icon-192.png" alt="" aria-hidden="true" draggable="false">
   <button data-act="tab" data-t="accueil" aria-label="Vue d'ensemble" title="Vue d'ensemble" aria-current="page"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
   <button data-act="tab" data-t="seance" aria-label="Séance" title="Séance"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-act="tab" data-t="programme" aria-label="Programme" title="Programme"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></button>
@@ -441,6 +442,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
         <button class="ib" data-act="t-plus" aria-label="Ajouter 15 secondes">+15</button>
       </div>
       <label class="chkl" id="t-auto-row"><input type="checkbox" id="t-auto"> Lancer le repos à chaque série cochée</label>
+      <label class="chkl" id="t-pre-row"><input type="checkbox" id="t-pre"> Petit bip 5 s avant la fin, pour te remettre en place</label>
       <div class="fld"><span>Sonnerie de fin (touche pour écouter)</span><div class="seg" id="t-sons"></div></div>
     </div>
   </div>
@@ -2493,7 +2495,6 @@ function renderCorps(){
       <div class="mform"><label class="fld"><span>Date</span><input type="date" id="m-date" value="${today()}"></label>
       ${MES.map(([k,l,u])=>`<label class="fld"><span>${l}${u?' ('+mesU(u)+')':''}</span><input type="text" inputmode="decimal" id="m-${k}" autocomplete="off"></label>`).join('')}</div>
       <button class="btn lime" type="submit">Enregistrer la mesure</button></form>`;
-  h=fBodyCard()+h;
   if(!list.length){ el.innerHTML=h+loadingOr("Ton poids et tes mensurations seront suivis ici. Une mesure par mois suffit pour voir une tendance."); return }
   if(R.reg.but&&!S.butEdit)h=butCard(list)+h; else h+=butCard(list);
   h+=`<div class="card"><div><h2>Évolution</h2><p class="sub">${ml}${mu?', en '+mesU(mu):''}</p></div>
@@ -2999,9 +3000,9 @@ function tbTick(){ if(!TB.running)return; let n=0; while(TB.running&&Date.now()>
 function tbStart(){ audio(); const c=tbCfg();
   if(TB.ph==='idle'||TB.ph==='done'){ TB.rd=0; if(c.prep>0)tbGo('prep',c.prep); else { TB.rd=1; tbGo('work',c.work) } }
   else TB.end=Date.now()+TB.left;
-  TB.running=true; clearInterval(TB.iv); TB.iv=setInterval(tbTick,100); wake(true); tbDraw() }
-function tbPause(){ TB.left=Math.max(0,TB.end-Date.now()); TB.running=false; clearInterval(TB.iv); if(!T.running)wake(false); tbDraw() }
-function tbStop(done){ TB.running=false; clearInterval(TB.iv); if(!T.running)wake(false); TB.rd=0; TB.left=0;
+  TB.running=true; clearInterval(TB.iv); TB.iv=setInterval(tbTick,100); wake(true); keepAlive(true); tbDraw() }
+function tbPause(){ TB.left=Math.max(0,TB.end-Date.now()); TB.running=false; clearInterval(TB.iv); if(!T.running){wake(false); keepAlive(false)} tbDraw() }
+function tbStop(done){ TB.running=false; clearInterval(TB.iv); if(!T.running){wake(false); setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000)} TB.rd=0; TB.left=0;
   if(done){ TB.ph='done'; beep(); toast('Tabata terminé, bravo !') } else TB.ph='idle'; tbDraw() }
 function tabataView(){
   const c=tbCfg(), act=TB.ph!=='idle'&&TB.ph!=='done';
@@ -3265,7 +3266,7 @@ function drawTimer(full){
     $('#t-presets').innerHTML=(T.mode==='minu'?MPRESETS:PRESETS).map(p=>`<button data-act="t-preset" data-s="${p}" aria-pressed="${p===D()}">${mmss(p*1000)}</button>`).join('');
     if(document.activeElement!==$('#t-min'))$('#t-min').value=Math.floor(D()/60);
     if(document.activeElement!==$('#t-sec'))$('#t-sec').value=pad(D()%60);
-    $('#t-auto').checked=!!R.reg.auto; $('#t-sons').innerHTML=sonsSeg();
+    $('#t-auto').checked=!!R.reg.auto; $('#t-pre').checked=R.reg.preBip!==false; $('#t-sons').innerHTML=sonsSeg();
     $$('#t-modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===T.mode)));
     $('#t-repos-opts').hidden=T.mode==='libre'; $('#t-auto-row').hidden=T.mode!=='repos'; $('#t-tabata-opts').hidden=true;
     $$('[data-act="t-minus"],[data-act="t-plus"]').forEach(b=>b.disabled=T.mode==='libre');
@@ -3326,7 +3327,7 @@ const SND=(()=>{
       [[0,.6],[.4,.8],[1,1]].forEach(([d,v])=>{kick(c,o,t+d,v); osc(c,o,t+d,98,.5,'sine',v*.5)}); crash(c,o,t+1,.5,1.5);
       for(let i=0;i<10;i++)snare(c,o,t+1+i*.05,.2*(1-i/10)) }
   };
-  return {play(c,son){ const o=bus(c); (PLAY[son]||PLAY.rock)(c,o,c.currentTime+.05); return o }};
+  return {play(c,son,at){ const o=bus(c); (PLAY[son]||PLAY.rock)(c,o,Math.max(at||0,c.currentTime+.05)); return o }};
 })();
 function ring(son){
   const c=T.ctx; if(!c)return;
@@ -3334,6 +3335,29 @@ function ring(son){
   T.bus=SND.play(c,son);
 }
 /*SONS-END*/
+/* Écran verrouillé : les minuteries JavaScript sont mises en pause par le téléphone.
+   On programme donc les sons directement sur l'horloge audio, et un signal inaudible
+   garde l'audio actif pendant le décompte (il se mélange à ta musique sans la couper). */
+function keepAlive(on){
+  const c=T.ctx;
+  if(on){ if(!c||T.ka)return; try{ const o=c.createOscillator(), g=c.createGain(); o.frequency.value=30; g.gain.value=.002; o.connect(g); g.connect(c.destination); o.start(); T.ka={o,g} }catch(e){} return }
+  if(T.ka){ try{T.ka.o.stop(); T.ka.g.disconnect()}catch(e){} T.ka=null }
+}
+function preBip(c,t){
+  const out=c.createGain(); out.connect(c.destination);
+  [0,.22].forEach(d=>{ const o=c.createOscillator(), g=c.createGain(); o.type='square'; o.frequency.value=1100; g.gain.setValueAtTime(.0001,t+d); g.gain.exponentialRampToValueAtTime(.3,t+d+.01); g.gain.exponentialRampToValueAtTime(.0001,t+d+.14); o.connect(g); g.connect(out); o.start(t+d); o.stop(t+d+.2) });
+  return out;
+}
+function tUnsched(){ if(T.sched){ [T.sched.pre,T.sched.end].forEach(n=>{ try{n&&n.disconnect()}catch(e){} }); T.sched=null } }
+function tSched(){
+  tUnsched(); T.pre=false; const c=T.ctx;
+  if(!c||T.mode==='libre'||T.mode==='tabata'||!T.running)return;
+  const left=(T.end-Date.now())/1000; if(left<=0)return;
+  const at=c.currentTime+left, s={at,pre:null,end:null};
+  try{ if(R.reg.preBip!==false&&left>5.3)s.pre=preBip(c,at-5) }catch(e){}
+  try{ s.end=SND.play(c,sonId(),at) }catch(e){}
+  T.sched=s; keepAlive(true);
+}
 function beep(){
   try{ ring(sonId()) }catch(e){}
   try{ navigator.vibrate&&navigator.vibrate([400,150,400,150,800]) }catch(e){}
@@ -3344,22 +3368,23 @@ async function wake(on){
 function tStart(){
   audio(); T.done=false;
   if(T.mode!=='libre'){ if(T.left<=0)T.left=D()*1000; T.end=Date.now()+T.left } else T.t0=Date.now();
-  T.running=true; clearInterval(T.iv); T.iv=setInterval(tick,200); wake(true); drawTimer();
+  T.running=true; clearInterval(T.iv); T.iv=setInterval(tick,200); wake(true); tSched(); drawTimer();
 }
 function tPause(){
   if(!T.running)return;
   if(T.mode!=='libre')T.left=Math.max(0,T.end-Date.now()); else T.acc+=Date.now()-T.t0;
-  T.running=false; clearInterval(T.iv); wake(false); drawTimer();
+  T.running=false; clearInterval(T.iv); tUnsched(); if(!TB.running)keepAlive(false); wake(false); drawTimer();
 }
-function tReset(){ T.running=false; clearInterval(T.iv); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
+function tReset(){ T.running=false; clearInterval(T.iv); tUnsched(); if(!TB.running)keepAlive(false); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
 function tick(){
-  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ T.running=false; clearInterval(T.iv); T.left=D()*1000; T.done=true; wake(false); beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
+  if(T.mode!=='libre'&&T.running&&!T.pre&&R.reg.preBip!==false&&T.end-Date.now()<=5000&&T.end-Date.now()>4000){ T.pre=true; if(!(T.sched&&T.sched.pre&&T.ctx&&T.ctx.state==='running'))try{preBip(T.ctx,T.ctx.currentTime+.02)}catch(e){} try{navigator.vibrate&&navigator.vibrate(150)}catch(e){} }
+  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ const played=T.sched&&T.sched.end&&T.ctx&&T.ctx.state==='running'&&T.ctx.currentTime>=T.sched.at-.3; T.running=false; clearInterval(T.iv); T.sched=null; setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000); T.left=D()*1000; T.done=true; wake(false); if(played){ try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){} } else beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
   drawTimer();
 }
 function setDur(s){
   if(T.mode==='libre')return; const mi=T.mode==='minu';
   s=Math.min(mi?5999:3600,Math.max(5,Math.round(s))); const d=s-D(); if(mi){T.mdur=s; R.reg.minu=s} else {T.dur=s; R.reg.repos=s} saveReg();
-  if(T.running)T.end+=d*1000; else {T.left=s*1000;T.done=false}
+  if(T.running){T.end+=d*1000; tSched()} else {T.left=s*1000;T.done=false}
   drawTimer(true);
 }
 
@@ -3546,9 +3571,9 @@ const smBilanCard=()=>`<div class="card"><div><h2>Bilan du mois</h2><p class="su
 /* [id, nom, bloc, dosage affiché, durée minuteur en s (0 = reps), consigne, point clé, photo, durée estimée en s] */
 const MOB_EX=[
 ['montees-genoux','Montées de genoux','commun','60 s',60,"Debout, monte les genoux à hauteur de hanches en alternance, à rythme soutenu, les bras accompagnent.","Reste sur l'avant des pieds, buste droit. Variante : jumping jacks.",'',60],
-['cercles-bras','Cercles de bras','commun','10 avant + 10 arrière',0,"Bras tendus sur les côtés, trace de grands cercles vers l'avant, puis vers l'arrière.","Commence petit et agrandis progressivement, sans hausser les épaules.",'',35],
+['cercles-bras','Cercles de bras','commun','10 avant + 10 arrière',0,"Bras tendus sur les côtés, trace de grands cercles vers l'avant, puis vers l'arrière.","Commence petit et agrandis progressivement, sans hausser les épaules.",'Arm_Circles',35],
 ['rotations-bassin','Rotations du bassin','commun','10 par sens',0,"Mains sur les hanches, pieds largeur d'épaules, dessine de grands cercles avec le bassin.","Genoux légèrement fléchis, le haut du corps reste calme.",'',35],
-['chat-vache','Chat-vache','commun','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.",'',40],
+['chat-vache','Chat-vache','commun','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.",'Cat_Stretch',40],
 ['etirement-poignets','Étirement des poignets','push','30 s',30,"À quatre pattes, paumes au sol et doigts tournés vers les genoux, fais de petits balancements avant-arrière. Puis retourne les mains, dos au sol.","Pression légère, jamais de douleur.",'',30],
 ['wall-slides','Glissés au mur','push','10 reps',0,"Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.","Bas du dos plaqué, avant-bras au contact du mur autant que possible.",'',40],
 ['rotation-externe-elastique',"Rotation externe à l'élastique",'push','12 par bras',0,"Coude collé au flanc et plié à 90°, élastique en main : tourne l'avant-bras vers l'extérieur, puis reviens lentement.","Le coude ne bouge pas. Élastique léger.",'',60],
@@ -3609,31 +3634,6 @@ function mobTick(){
   if(MOB.left<=0){ mobBip(); MOB.i++; mobStep() }
 }
 function mobClose(){ clearInterval(MOB.iv); MOB.run=false; const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
-function spIllustration(x){
-  const id=x[0];
-  const poses={
-    papillon:'<circle cx="150" cy="24" r="11" fill="#c58b58"/><path d="M150 38 L150 76 M150 48 L112 88 L94 96 M150 48 L188 88 L206 96 M150 76 L116 98 L96 122 M150 76 L184 98 L204 122" />',
-    'ecart-assis':'<circle cx="145" cy="22" r="11" fill="#c58b58"/><path d="M145 36 Q130 55 120 83 L130 104 M120 83 L75 125 M120 83 L35 130 M120 83 L250 130 M130 104 L150 115" />',
-    'fente-basse':'<circle cx="128" cy="20" r="11" fill="#c58b58"/><path d="M128 34 L130 73 L188 85 L244 85 M130 73 L82 94 L52 116 M130 73 L130 105 M130 45 L160 66" />',
-    'demi-ecart':'<circle cx="116" cy="20" r="11" fill="#c58b58"/><path d="M116 34 Q104 50 95 70 L142 91 L245 91 M142 91 L95 113 L58 113 M95 70 L72 91" />',
-    'chiffre-4':'<circle cx="58" cy="72" r="11" fill="#c58b58"/><path d="M72 82 L138 88 L205 88 M138 88 L186 48 L210 64 M138 88 L185 120 L240 120 M80 82 L110 105" />',
-    'chat-vache':'<circle cx="48" cy="67" r="10" fill="#c58b58"/><path d="M60 76 Q112 52 172 76 L205 88 M88 70 L78 120 M178 78 L190 120 M205 88 L235 72" />',
-    enfant:'<circle cx="64" cy="76" r="10" fill="#c58b58"/><path d="M76 84 Q118 95 145 86 L220 108 M130 88 L122 124 M145 86 L170 122 M90 91 L55 110" />',
-    sphinx:'<circle cx="64" cy="45" r="10" fill="#c58b58"/><path d="M76 54 Q125 82 190 78 L245 112 M125 75 L120 112 M190 78 L190 112 M85 58 L100 105" />',
-    'squat-tenu':'<circle cx="150" cy="20" r="11" fill="#c58b58"/><path d="M150 34 L150 68 L110 82 L90 122 M150 68 L190 82 L210 122 M150 46 L115 66 M150 46 L185 66" />',
-    'open-book':'<circle cx="65" cy="76" r="10" fill="#c58b58"/><path d="M78 83 L145 90 L208 105 M145 90 L182 45 L210 35 M145 90 L205 125 M80 84 L105 120" />',
-    'bras-cactus':'<circle cx="150" cy="92" r="10" fill="#c58b58"/><path d="M163 92 L225 92 M150 102 L150 122 M150 105 L105 90 L85 55 M150 105 L195 90 L215 55 M150 122 L110 132 L75 132 M150 122 L190 132 L225 132" />',
-    'pince-assise':'<circle cx="150" cy="28" r="10" fill="#c58b58"/><path d="M150 40 Q145 65 140 82 L95 105 L45 105 M140 82 L175 110 L250 110 M140 82 L130 120" />',
-    'pince-debout':'<circle cx="150" cy="20" r="10" fill="#c58b58"/><path d="M150 32 L150 75 Q145 95 120 115 L95 130 M150 75 Q170 95 190 115 L210 130 M150 48 L125 68 M150 48 L175 68" />',
-    'releves-actifs':'<circle cx="48" cy="84" r="10" fill="#c58b58"/><path d="M60 92 L130 95 L210 95 M130 95 L170 45 L220 35 M130 95 L175 122 L235 122" />',
-    pigeon:'<circle cx="70" cy="54" r="10" fill="#c58b58"/><path d="M82 64 Q120 85 155 85 L220 85 M155 85 L110 120 L65 120 M155 85 L205 112 L250 112 M100 70 L80 110" />',
-    grenouille:'<circle cx="70" cy="48" r="10" fill="#c58b58"/><path d="M82 58 L135 72 L195 72 M135 72 L90 115 L40 115 M135 72 L180 115 L235 115 M100 64 L80 95" />',
-    cosaque:'<circle cx="150" cy="20" r="10" fill="#c58b58"/><path d="M150 32 L150 72 L120 92 L65 115 M150 72 L205 92 L260 115 M150 44 L120 58 M150 44 L180 58" />',
-    'squat-tenu':'<circle cx="150" cy="20" r="11" fill="#c58b58"/><path d="M150 34 L150 68 L110 82 L90 122 M150 68 L190 82 L210 122 M150 46 L115 66 M150 46 L185 66" />'
-  };
-  const path=poses[id]||'<circle cx="150" cy="22" r="11" fill="#c58b58"/><path d="M150 36 L150 78 L115 100 L90 125 M150 78 L185 100 L210 125 M150 48 L120 70 M150 48 L180 70" />';
-  return '<div class="sp-illustration" role="img" aria-label="Illustration simplifiée de '+esc(x[1])+'"><svg viewBox="0 0 300 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="150" rx="14" fill="#f1f0e9"/><path d="M20 132 H280" stroke="#c8c6b8" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="#6f8056" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'+path+'</g></svg></div>';
-}
 function mobDraw(){
   let el=$('#mobsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="mobsheet" hidden></div>'); el=$('#mobsheet') }
   const n=MOB.l.length;
@@ -3646,7 +3646,7 @@ function mobDraw(){
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(x[1])}">
     <div class="head"><div><div class="eyebrow">${MOB.i+1} / ${n} · ${esc(MOB_BL[x[2]]||x[2]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
     <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
-    ${MOB.ctx==='soup'?(x[0]==='pause'?'<div class="sp-pause">Pause · respire et relâche</div>':spIllustration(x)):(x[7]?'<div class="exanim" role="img" aria-label="Position de départ et position d\'arrivée" style="background-image:url(\'exos/'+x[7]+'.jpg\')"><span class="exdot"><i></i><i></i></span></div>':'')}
+    ${x[0]==='pause'?'<div class="sp-pause">Pause · respire et relâche</div>':(x[7]?'<div class="exanim" role="img" aria-label="Position de départ et position d\'arrivée" style="background-image:url(\'exos/'+x[7]+'.jpg\')"><span class="exdot"><i></i><i></i></span></div>':'')}
     <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
     <p class="mob-txt">${esc(x[5])}</p>
     ${x[9]?`<p class="small muted" style="margin:0"><b>Pourquoi :</b> ${esc(x[9])}</p>`:''}
@@ -3681,29 +3681,12 @@ function ferroAward(sessionId,sets){
   saveReg();
   return gain;
 }
-function ferroBodyData(){
-  const list=Object.values(R.mesures||{}).filter(x=>x&&x.date).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
-  const latest=k=>{for(let i=list.length-1;i>=0;i--)if(typeof list[i][k]==='number'&&Number.isFinite(list[i][k]))return list[i][k];return null};
-  const weight=latest('poids'), fat=latest('mg'), muscle=latest('mm'), waist=latest('taille');
-  const profile=R.reg.coach||{}, sex=profile.sexe||R.reg.sexe||'', height=Number(profile.taille)||0;
-  const waistRatio=waist!=null&&height>0?waist/height:null;
-  let morphology='athletique', label='Athlétique', confidence='estimée';
-  const highFat=sex==='f'?31:sex==='h'?23:27, lowFat=sex==='f'?20:sex==='h'?12:16;
-  const roundedByWaist=waistRatio!=null&&waistRatio>=.5;
-  if((fat!=null&&fat>=highFat)||roundedByWaist){morphology='rond';label='Un peu rond'}
-  else if(fat!=null&&fat<=lowFat){morphology='mince';label='Mince'}
-  else if(weight!=null&&muscle!=null&&weight>0&&muscle/weight>=(sex==='f'?.40:.45)){morphology='muscle';label='Musclée'}
-  const has=weight!=null||fat!=null||muscle!=null||waist!=null;
-  if(fat==null&&waistRatio==null&&muscle==null){label='Mesures à compléter';confidence='indicative'}
-  return {weight,fat,muscle,waist,morphology,label,has,confidence};
-}
 function fMasc(m,stage){
   m=m||'idle';
-  const body=ferroBodyData();
   const growth=stage||ferroProgress().stage;
-  const files={mince:'assets/ferro-morph-mince.svg',athletique:'assets/ferro-morph-athletique.svg',muscle:'assets/ferro-morph-muscle.svg',rond:'assets/ferro-morph-rond.svg'};
+  // Une seule silhouette pour tout le monde : Ferro ne juge pas la morphologie.
   const labels={idle:'Ferro le kangourou, au repos',explain:'Ferro le kangourou explique',cheer:'Ferro le kangourou célèbre',record:'Ferro le kangourou célèbre un record',retour:'Ferro le kangourou accueille le retour',repos:'Ferro le kangourou se repose',sleep:'Ferro le kangourou dort',muscu:'Ferro le kangourou fait de la musculation',course:'Ferro le kangourou court',velo:'Ferro le kangourou fait du vélo',natation:'Ferro le kangourou nage',crossfit:'Ferro le kangourou fait du crossfit',souplesse:'Ferro le kangourou s’étire',echauffement:'Ferro le kangourou s’échauffe'};
-  return `<img class="fm fm-${m} fm-stage-${growth}" src="${files[body.morphology]}" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
+  return `<img class="fm fm-${m} fm-stage-${growth}" src="assets/ferro-kangourou.svg" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;
 }
 function fCoachPick(key,choices){
   const history=R.reg.ferroCoachHistory||(R.reg.ferroCoachHistory=[]);
@@ -3845,7 +3828,7 @@ function fRestCue(){
   const done=sets.filter(isDone).length, left=Math.max(0,sets.length-done);
   if(!left)return "Ferro : le repos est terminé. Toutes les séries sont faites ; tu peux clôturer ta séance.";
   const next=cur.exos.find(e=>(e.series||[]).some(s=>!isDone(s)));
-  const name=next&&next.nom?esc(next.nom):'la prochaine série';
+  const name=next&&next.nom?next.nom:'la prochaine série'; // affiché en texte brut dans le toast : pas d'échappement HTML
   const choices=[
     `Le repos est terminé. Replace-toi tranquillement pour ${name} ; garde le contrôle du mouvement.`,
     `Quand tu es prêt, on reprend avec ${name}. Pas besoin de te précipiter.`,
@@ -3855,12 +3838,6 @@ function fRestCue(){
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
-function fBodyCard(){
-  const b=ferroBodyData();
-  if(!b.has)return `<div class="card ferro-body"><div class="head"><div><div class="eyebrow">Morphologie de Ferro</div><h3>Fais évoluer sa silhouette</h3></div></div><p class="small muted">Ajoute tes mesures dans « Poids & mensurations » : masse grasse et masse musculaire aideront Ferro à choisir une silhouette adaptée.</p><button class="btn sm" data-t="corps">Ajouter mes mesures</button></div>`;
-  const wt=b.weight==null?'':`<span>${fmt(b.weight)} kg</span>`, fat=b.fat==null?'':`<span>${fmt(b.fat)} % de masse grasse</span>`, mus=b.muscle==null?'':`<span>${fmt(b.muscle)} kg de masse musculaire</span>`, waist=b.waist==null?'':`<span>${fmt(b.waist)} cm de tour de taille</span>`;
-  return `<div class="card ferro-body"><div class="ferro-body-row">${fMasc('idle')}<div class="ferro-body-info"><div class="eyebrow">Morphologie actuelle</div><h3>${b.label}</h3><div class="ferro-body-values">${[wt,fat,mus,waist].filter(Boolean).join('')}</div></div></div></div>`;
-}
 function fGoalCard(){
   const b=R.reg.but; if(!b||!(b.depart>0)||!(b.cible>0))return '';
   const list=Object.values(R.mesures||{}).filter(x=>x&&x.date).sort((a,c)=>a.date<c.date?-1:1);
@@ -3872,7 +3849,8 @@ function fGoalCard(){
 function fAccueil(l,acts){
   if(!fOn()||!S.loaded)return '';
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];
-  const body='';
+  const p=ferroProgress();
+  const body=`<div class="card ferro-progress"><div class="ferro-progress-top">${fMasc(p.stage==='elite'?'record':p.stage==='trained'?'muscu':'idle',p.stage)}<div class="ferro-progress-info"><div class="eyebrow">Progression sportive de Ferro</div><h3>Niveau ${p.level} · ${p.names}</h3><div class="ferro-xp-line"><b>${p.within} / 100 XP</b><span>${p.xp} XP au total</span></div><div class="ferro-xp-track"><i style="width:${p.within}%"></i></div><p class="small muted">${p.streak? '🔥 '+p.streak+' jour'+(p.streak>1?'s':'')+' de régularité':'Chaque séance fait grandir Ferro.'}</p></div></div></div>`;
   if(!last)return body+`<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
   const n=Math.round((toDate(today())-toDate(last))/864e5);
   const greetings=n<=0?[
@@ -3927,77 +3905,96 @@ function fGalerie(){
   el.hidden=false;
 }
 /* ---------- Souplesse : objectifs, programme adapté, tests, explications ---------- */
-/* id: [nom, zone, type h (tenu) / r (répétitions), reps, par côté, consigne, point clé, pourquoi, zones sensibles exclues, photo] */
+/* id: [nom, zone, type h (tenu) / r (répétitions), reps, par côté, consigne, point clé, pourquoi, zones sensibles exclues, photo]
+   Tout se fait sans aucun matériel : ni mur, ni serviette, ni chaise, ni coussin. */
 const SP_EX={
-'papillon':['Papillon','Adducteurs','h','',0,"Assis, plantes des pieds l'une contre l'autre, talons près du bassin : laisse les genoux descendre vers le sol, dos long.","Ne force pas les genoux avec les mains : laisse la gravité faire le travail.","Ouvre les hanches et étire l'intérieur des cuisses en douceur : la base du grand écart facial.",'hanche',''],
-'grenouille':['Grenouille','Adducteurs','h','',0,"À quatre pattes, écarte les genoux, chevilles alignées avec les genoux : recule doucement le bassin vers l'arrière.","Avant-bras au sol, dos neutre. Mets un coussin sous les genoux.","Étire les adducteurs en profondeur, souvent le premier frein du grand écart facial.",'genou hanche',''],
-'cosaque':['Fente cosaque','Adducteurs','r','6 par côté',1,"Pieds très écartés, descends sur une jambe en gardant l'autre tendue, pointe du pied vers le haut, puis passe de l'autre côté.","Talon de la jambe pliée au sol. Tiens-toi à un support au début.","Assouplit en mouvement et renforce dans l'amplitude : c'est la souplesse que tu contrôles.",'genou',''],
-'ecart-assis':['Écart assis','Adducteurs et ischios','h','',0,"Assis, jambes tendues écartées autant que possible, pointes de pieds vers le plafond : penche le buste vers l'avant, dos long.","Bascule depuis les hanches, sans arrondir le dos. Mains au sol devant toi.","La posture de référence du grand écart facial : adducteurs et ischios travaillent ensemble.",'dos',''],
-'ecart-mur':['Jambes écartées au mur','Adducteurs','h','',0,"Allongé sur le dos, fesses contre un mur, jambes tendues vers le haut : laisse-les s'écarter doucement sous leur propre poids.","Aucun effort : tu te laisses descendre et tu respires.","Étirement très doux, sans charge sur le dos : idéal pour débuter et pour finir une séance.",'',''],
-'fente-basse':['Fente basse','Avant de la hanche','h','',1,"Genou arrière au sol sur un coussin, pied avant devant toi : avance doucement le bassin, buste droit.","Serre le fessier de la jambe arrière pour mieux sentir l'avant de la hanche.","Étire le psoas et les fléchisseurs de hanche, raccourcis par la position assise.",'genou',''],
-'demi-ecart':['Demi grand écart','Ischio-jambiers','h','',1,"Depuis la fente basse, recule le bassin au-dessus du genou arrière et tends la jambe avant, pointe de pied vers toi.","Dos long, mains au sol ou sur des blocs : penche-toi depuis les hanches.","Étire l'arrière de la cuisse, l'autre clé du grand écart antéro-postérieur.",'genou',''],
-'couch':['Quadriceps au mur','Quadriceps et hanche','h','',1,"Genou arrière au pied d'un mur ou d'un canapé, tibia contre le support, pied avant au sol : redresse doucement le buste.","Commence buste penché en avant ; ne te redresse que si ça reste supportable.","Étire le quadriceps et l'avant de la hanche, ce qui retient souvent la jambe arrière en grand écart.",'genou',''],
-'ecart-blocs':['Grand écart sur blocs','Toute la jambe','h','',1,"Glisse progressivement en grand écart antéro-postérieur, mains sur des blocs ou des livres, et arrête-toi au premier vrai étirement.","Bassin face à l'avant, jambe arrière droite. Un coussin sous le bassin sécurise la descente.","La posture objectif, travaillée à une hauteur qui reste confortable.",'genou hanche',''],
-'ischios-sangle':['Ischios avec sangle','Ischio-jambiers','h','',1,"Allongé sur le dos, une sangle ou une serviette sous le pied, monte la jambe tendue jusqu'au premier étirement ; l'autre jambe reste au sol.","Bas du dos au sol. Plie un peu le genou si ça tire derrière le genou plutôt que dans la cuisse.","Étire l'arrière des cuisses sans charger le dos : la version la plus sûre.",'',''],
-'pince-assise':['Pince assise','Chaîne arrière','h','',0,"Assis jambes tendues et serrées, pointes de pieds vers toi : penche le buste vers les jambes, dos long.","Pense « nombril vers les cuisses », pas « tête vers les genoux ».","Travaille toute la chaîne arrière : ischios, mollets et bas du dos.",'dos',''],
-'pince-debout':['Pince debout','Chaîne arrière','h','',0,"Debout pieds joints, genoux fléchis, laisse le buste descendre vers le sol puis tends doucement les jambes.","Relâche la tête et les bras ; remonte en déroulant lentement, genoux fléchis.","Tu travailles directement la position du test doigts-sol.",'dos',''],
+'papillon':['Papillon','Adducteurs','h','',0,"Assis, plantes des pieds l'une contre l'autre, talons près du bassin : laisse les genoux descendre vers le sol, dos long.","Ne force pas les genoux avec les mains : laisse la gravité faire le travail.","Ouvre les hanches et étire l'intérieur des cuisses en douceur : la base du grand écart facial.",'hanche','Groin_and_Back_Stretch'],
+'adducteurs-cote':['Adducteurs sur le côté','Adducteurs','h','',1,"Allongé sur le côté, genou du dessous plié devant toi pour te stabiliser : monte la jambe du dessus vers le plafond et tiens-la derrière le genou.","Bassin bien de profil, sans rouler en arrière.","Étire l'intérieur de la cuisse sans aucune charge sur le dos.",'hanche','Side_Lying_Groin_Stretch'],
+'grenouille':['Grenouille','Adducteurs','h','',0,"À quatre pattes, écarte les genoux, chevilles alignées avec les genoux : recule doucement le bassin vers l'arrière.","Avant-bras au sol, dos neutre. Écarte moins les genoux si ça appuie dessus.","Étire les adducteurs en profondeur, souvent le premier frein du grand écart facial.",'genou hanche',''],
+'cosaque':['Fente cosaque','Adducteurs','r','6 par côté',1,"Pieds très écartés, descends sur une jambe en gardant l'autre tendue, pointe du pied vers le haut, puis passe de l'autre côté.","Talon de la jambe pliée au sol. Au début, descends seulement à mi-hauteur, bras tendus devant toi pour l'équilibre.","Assouplit en mouvement et renforce dans l'amplitude : c'est la souplesse qui sert vraiment.",'genou',''],
+'ecart-assis':['Écart assis','Adducteurs et ischios','h','',0,"Assis, jambes tendues écartées autant que possible, pointes de pieds vers le ciel : penche le buste vers l'avant, dos long.","Bascule depuis les hanches, sans arrondir le dos. Mains au sol devant toi.","La posture de référence du grand écart facial : adducteurs et ischios en même temps.",'dos','The_Straddle'],
+'fente-laterale':['Fente latérale tenue','Adducteurs','h','',1,"Debout, pieds très écartés : plie une jambe et transfère ton poids dessus, l'autre jambe reste tendue, pied à plat.","Fesses vers l'arrière comme pour t'asseoir, buste fier. Mains sur la cuisse pliée.","La version debout du papillon : elle se fait partout, même sur un sol mouillé.",'genou',''],
+'ecart-debout':['Écart debout penché','Adducteurs et ischios','h','',0,"Debout, pieds très écartés et parallèles : penche le buste vers l'avant depuis les hanches et laisse les mains descendre vers le sol.","Dos long, genoux légèrement déverrouillés. Remonte lentement, mains sur les cuisses.","Étire l'intérieur et l'arrière des cuisses sans t'asseoir : idéal dehors.",'dos',''],
+'fente-basse':['Fente basse','Avant de la hanche','h','',1,"Genou arrière au sol, pied avant devant toi : avance doucement le bassin, buste droit.","Serre le fessier de la jambe arrière pour mieux sentir l'avant de la hanche. Si le sol est dur, fais la fente debout.","Étire le psoas et les fléchisseurs de hanche, raccourcis par la position assise.",'genou','Kneeling_Hip_Flexor'],
+'fente-debout':['Fente debout','Avant de la hanche','h','',1,"Debout, un grand pas en arrière, talon arrière décollé : plie les deux genoux et pousse doucement le bassin vers l'avant.","Serre le fessier de la jambe arrière et rentre un peu le ventre, sans cambrer.","Étire l'avant de la hanche sans poser le genou au sol.",'','Standing_Hip_Flexors'],
+'fente-rotation':['Fente avec rotation','Hanches et haut du dos','r','5 par côté',1,"En grande fente, pose les deux mains au sol à l'intérieur du pied avant, puis ouvre le bras du côté de la jambe avant vers le ciel en suivant la main des yeux.","Jambe arrière tendue, mouvement lent. Revient au centre entre chaque ouverture.","Ouvre la hanche, l'aine et le haut du dos en un seul mouvement : un classique des sports de combat.",'genou','Worlds_Greatest_Stretch'],
+'demi-ecart':['Demi grand écart','Ischio-jambiers','h','',1,"Depuis la fente basse, recule le bassin au-dessus du genou arrière et tends la jambe avant, pointe de pied vers toi.","Dos long, mains au sol de chaque côté du pied avant : penche-toi depuis les hanches.","Étire l'arrière de la cuisse, l'autre clé du grand écart antéro-postérieur.",'genou',''],
+'ecart-progressif':['Grand écart progressif','Toute la jambe','h','',1,"Depuis la fente, glisse doucement vers le grand écart antéro-postérieur, mains au sol de chaque côté, et arrête-toi au premier vrai étirement.","Bassin face à l'avant, jambe arrière droite. Garde le poids dans les mains pour contrôler la descente.","La posture objectif, travaillée à ta hauteur du jour, sans jamais forcer.",'genou hanche',''],
+'quadri-4pattes':['Quadriceps à quatre pattes','Quadriceps et hanche','h','',1,"À quatre pattes, lève un pied et attrape-le avec la main du même côté : rapproche doucement le talon des fesses.","Ventre légèrement rentré, sans cambrer. Si tu n'attrapes pas le pied, tiens simplement le genou plié.","Étire le quadriceps et l'avant de la hanche, ce qui retient souvent la jambe arrière du grand écart.",'genou','All_Fours_Quad_Stretch'],
+'quadri-debout':['Quadriceps debout','Quadriceps et hanche','h','',1,"Debout, attrape un pied derrière toi et rapproche le talon des fesses, genoux côte à côte.","Fixe un point devant toi pour l'équilibre et serre le fessier. L'autre bras peut rester tendu sur le côté.","La version debout de l'étirement du quadriceps, faisable partout.",'genou',''],
+'ischios-mains':['Ischios allongé','Ischio-jambiers','h','',1,"Allongé sur le dos, un pied au sol, attrape l'autre cuisse à deux mains et tends doucement la jambe vers le ciel.","Bas du dos au sol. Plie un peu le genou si ça tire derrière le genou plutôt que dans la cuisse.","Étire l'arrière de la cuisse sans charger le dos : le point de départ le plus sûr.",'','Leg-Up_Hamstring_Stretch'],
+'ischios-debout':['Ischios debout','Ischio-jambiers','h','',1,"Debout, un pied devant, jambe avant tendue, pointe relevée ; la jambe arrière est un peu pliée. Penche-toi depuis les hanches, mains vers le pied avant.","Dos long, regard vers le pied. Penche-toi un peu moins si le dos s'arrondit.","Étire l'arrière de la cuisse sans t'asseoir ni t'allonger.",'dos','Runners_Stretch'],
+'pince-assise':['Pince une jambe','Chaîne arrière','h','',1,"Assis, une jambe tendue devant toi, l'autre pied contre l'intérieur de la cuisse : penche-toi depuis les hanches vers la cheville.","Pense « nombril vers la cuisse », pas « tête vers le genou ».","Travaille l'arrière de la jambe une jambe à la fois, plus facile à doser que les deux ensemble.",'dos','Seated_Floor_Hamstring_Stretch'],
+'pince-debout':['Pince debout','Chaîne arrière','h','',0,"Debout pieds joints, genoux fléchis, laisse le buste descendre vers le sol puis tends doucement les jambes.","Relâche la tête et les bras ; remonte en déroulant lentement, genoux fléchis.","Tu travailles directement la position du test doigts-sol.",'dos','Standing_Toe_Touches'],
 'releves-actifs':['Levés de jambe actifs','Ischio-jambiers','r','10 par côté',1,"Allongé sur le dos, monte une jambe tendue le plus haut possible sans l'aider avec les mains, puis redescends lentement.","Pointe de pied vers toi, l'autre jambe reste plaquée au sol.","Souplesse active : tes muscles apprennent à utiliser l'amplitude gagnée.",'',''],
-'contracte-relache':['Contracté-relâché','Ischio-jambiers','r','3 cycles par côté',1,"Jambe tendue tenue par la sangle : pousse contre la sangle 5 s sans bouger, relâche, puis gagne un peu d'amplitude. Fais 3 cycles.","Pousse à environ 30 % de ta force, jamais à fond.","Cette méthode aide le système nerveux à accepter plus d'amplitude.",'',''],
+'releve-avant':['Levé de jambe avant','Ischio-jambiers','r','8 par côté',1,"Debout, monte lentement une jambe tendue devant toi le plus haut possible, tiens 2 s, puis redescends sans la laisser tomber.","Buste droit, sans élan. Fixe un point devant toi pour l'équilibre.","La version debout des levés de jambe : de la souplesse que tu contrôles.",'hanche',''],
+'contracte-relache':['Contracté-relâché','Ischio-jambiers','r','3 cycles par côté',1,"Allongé, tiens ta cuisse à deux mains, jambe tendue vers le ciel : pousse la jambe contre tes mains 5 s sans bouger, relâche, puis gagne un peu d'amplitude. Fais 3 cycles.","Pousse à environ 30 % de ta force, jamais à fond.","Cette méthode aide le système nerveux à accepter plus d'amplitude.",'','90_90_Hamstring'],
+'contracte-debout':['Contracté-relâché debout','Ischio-jambiers','r','3 cycles par côté',1,"Debout, talon devant toi, jambe tendue, penché depuis les hanches : appuie le talon dans le sol 5 s sans bouger, relâche, puis penche-toi un peu plus. Fais 3 cycles.","Appuie à environ 30 % de ta force, dos long.","La même méthode que la version au sol, sans t'allonger.",'dos',''],
 'pigeon':['Pigeon','Fessiers et hanches','h','',1,"Depuis quatre pattes, ramène un genou derrière le poignet du même côté, tibia en diagonale, jambe arrière tendue : descends doucement le buste.","Si le genou tire, rapproche le pied du bassin ou fais plutôt le chiffre 4.","Ouvre les fessiers et les rotateurs de hanche, utiles pour le squat et les kicks.",'genou hanche',''],
-'chiffre-4':['Chiffre 4 allongé','Fessiers','h','',1,"Allongé sur le dos, pose une cheville sur le genou opposé et tire la cuisse du dessous vers toi.","Tête et épaules au sol ; pousse doucement le genou croisé vers l'extérieur.","La version douce du pigeon, sans pression sur le genou.",'',''],
-'squat-tenu':['Squat profond tenu','Chevilles et hanches','h','',0,"Descends en squat profond, pieds largeur d'épaules, talons au sol, coudes contre l'intérieur des genoux : reste en bas.","Tiens-toi à un poteau ou une porte au début. Une cale sous les talons aide.","Rend la position confortable : chevilles, hanches et dos travaillent ensemble.",'genou','Bodyweight_Squat'],
-'cheville-mur':['Mobilité de cheville au mur','Chevilles','r','10 par côté',1,"En fente face au mur, pied avant à environ 10 cm : pousse le genou vers le mur sans décoller le talon.","Genou dans l'axe du 2e orteil. Recule le pied quand ça devient facile.","Des chevilles raides font décoller les talons et arrondir le dos en squat.",'',''],
-'bras-cactus':['Ouverture des bras au sol','Poitrine et épaules','h','',0,"Allongé sur le dos, plie les genoux et pose les pieds au sol. Ouvre les bras sur les côtés en forme de cactus, paumes vers le haut, et laisse la poitrine s'ouvrir doucement.","Garde les côtes relâchées et ne cherche pas à plaquer les épaules au sol.","Ouvre l'avant des épaules et de la poitrine sans matériel.",'epaule',''],
-'serviette':['Serviette dans le dos','Épaules','h','',1,"Une main passe par-dessus l'épaule avec une serviette, l'autre l'attrape dans le dos par en bas : rapproche doucement les mains.","Dos droit, sans cambrer.","Travaille directement la rotation des épaules mesurée par le test.",'epaule',''],
-'pecs-porte':['Pectoraux à la porte','Poitrine','h','',1,"Avant-bras contre un montant de porte, coude à hauteur d'épaule : avance doucement le buste.","Épaule basse. Si ça fourmille dans la main, baisse le coude.","Des pectoraux raides tirent les épaules vers l'avant.",'epaule',''],
-'disloc':['Passages au bâton','Épaules','r','10 reps',0,"Bâton ou élastique en prise très large, bras tendus : passe-le au-dessus de la tête jusque derrière toi, puis reviens.","Écarte les mains autant qu'il faut pour que ce soit fluide ; resserre avec le temps.","Mobilise l'épaule sur toute son amplitude, en contrôle.",'epaule',''],
-'priere':['Étirement au banc','Dorsaux et triceps','h','',0,"À genoux, coudes posés sur un banc ou une chaise, mains jointes derrière la tête : laisse la poitrine descendre vers le sol.","Rentre légèrement les côtes, ne creuse pas le bas du dos.","Libère les dorsaux pour lever les bras droit au-dessus de la tête.",'epaule',''],
-'wall-slides':['Glissés au mur','Omoplates','r','10 reps',0,"Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.","Bas du dos plaqué, avant-bras au contact du mur autant que possible.","Apprend aux omoplates à bien bouger bras levés.",'epaule',''],
-'chat-vache':['Chat-vache','Colonne','r','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.","Mobilise chaque vertèbre en douceur.",'dos',''],
+'chiffre-4':['Chiffre 4 allongé','Fessiers','h','',1,"Allongé sur le dos, pose une cheville sur le genou opposé et tire la cuisse du dessous vers toi.","Tête et épaules au sol ; pousse doucement le genou croisé vers l'extérieur.","La version douce du pigeon, sans pression sur le genou.",'','Ankle_On_The_Knee'],
+'chiffre4-debout':['Chiffre 4 debout','Fessiers','h','',1,"Debout, pose une cheville sur le genou opposé, puis plie la jambe d'appui comme pour t'asseoir, buste penché vers l'avant.","Mains jointes devant la poitrine, regard fixe. Descends moins si tu perds l'équilibre.","Étire les fessiers sans t'asseoir au sol, et travaille l'équilibre en prime.",'genou',''],
+'squat-tenu':['Squat profond tenu','Chevilles et hanches','h','',0,"Descends en squat profond, pieds largeur d'épaules, talons au sol, coudes contre l'intérieur des genoux : reste en bas.","Bras tendus devant toi pour faire contrepoids. Si les talons décollent, écarte un peu plus les pieds et ouvre les pointes.","Rend la position confortable : chevilles, hanches et dos travaillent ensemble.",'genou',''],
+'cheville-fente':['Mobilité de cheville en fente','Chevilles','r','10 par côté',1,"En petite fente, mains sur la cuisse avant : pousse le genou avant vers l'avant, au-delà des orteils, sans décoller le talon, puis reviens.","Genou dans l'axe du 2e orteil. Allonge un peu la fente quand ça devient facile.","Des chevilles raides font décoller les talons et arrondir le dos en squat.",'',''],
+'bras-cactus':['Ouverture des bras au sol','Poitrine et épaules','h','',0,"Allongé sur le dos, plie les genoux et pose les pieds au sol. Ouvre les bras sur les côtés en forme de cactus, paumes vers le haut, et laisse la poitrine s'ouvrir doucement.","Garde les côtes relâchées et ne cherche pas à plaquer les épaules au sol.","Ouvre la poitrine sans aucune charge sur les épaules.",'epaule',''],
+'ouverture-bras':['Ouverture des bras debout','Poitrine et épaules','r','10 reps',0,"Debout, bras tendus devant toi à hauteur d'épaules : ouvre-les largement vers l'arrière, puis ramène-les devant toi.","Mouvement fluide et contrôlé, sans à-coup ; épaules basses.","Assouplit les pectoraux en mouvement, une bonne préparation des épaules.",'epaule','Dynamic_Chest_Stretch'],
+'coudes-arriere':['Coudes vers l\'arrière','Poitrine','h','',0,"Debout, mains posées sur le bas du dos, doigts vers le bas : ramène doucement les coudes l'un vers l'autre derrière toi.","Grandis-toi et garde le menton rentré, sans cambrer.","Ouvre la poitrine et l'avant des épaules, tirés vers l'avant par la position assise.",'epaule','Elbows_Back'],
+'bras-croise':['Bras croisé','Arrière de l\'épaule','h','',1,"Tends un bras devant toi et ramène-le contre la poitrine avec l'autre main, au niveau du coude.","Épaule basse, loin de l'oreille.","Étire l'arrière de l'épaule, souvent raide chez ceux qui font beaucoup de tirages.",'epaule','Shoulder_Stretch'],
+'triceps-tete':['Triceps derrière la tête','Triceps et dorsaux','h','',1,"Monte un bras, plie le coude derrière la tête et pousse doucement le coude avec l'autre main.","Tête droite, ventre légèrement rentré, sans cambrer.","Libère l'arrière du bras et les dorsaux pour lever les bras droit au-dessus de la tête.",'epaule','Triceps_Stretch'],
+'mains-dos':['Mains dans le dos','Épaules','h','',1,"Une main passe par-dessus l'épaule, l'autre par en bas dans le dos : rapproche doucement les doigts, sans forcer.","Dos droit, sans cambrer. Ce n'est pas grave si les doigts ne se touchent pas.","Travaille directement la rotation des épaules mesurée par le test.",'epaule',''],
+'dorsaux-debout':['Inclinaison latérale','Dorsaux et flancs','h','',1,"Debout, pieds un peu écartés, une main sur la hanche : monte l'autre bras au-dessus de la tête et penche-toi sur le côté.","Reste bien de face, sans tourner le buste vers l'avant.","Libère les dorsaux et les flancs pour lever les bras droit au-dessus de la tête.",'dos epaule','Standing_Lateral_Stretch'],
+'moulinets':['Cercles de bras','Épaules','r','10 avant + 10 arrière',0,"Debout, bras tendus sur les côtés : fais des cercles lents, d'abord petits puis de plus en plus grands.","Épaules basses, mouvement contrôlé.","Mobilise l'épaule sur toute son amplitude, sans bâton ni élastique.",'epaule','Arm_Circles'],
+'ytw':['Y-T-W debout','Omoplates','r','6 reps',0,"Debout, penché en avant dos plat, genoux un peu pliés : lève les bras en Y, puis en T, puis en W, en serrant les omoplates à chaque fois.","Pouces vers le ciel, cou dans le prolongement du dos.","Apprend aux omoplates à bien bouger bras levés, sans mur ni matériel.",'epaule dos',''],
+'dos-rond':['Dos rond bras devant','Haut du dos','h','',0,"Debout, doigts croisés, bras tendus devant toi : arrondis le haut du dos et pousse les mains vers l'avant.","Laisse la tête suivre le mouvement et respire dans le dos.","Étire l'espace entre les omoplates, souvent tendu.",'','Upper_Back_Stretch'],
+'chat-vache':['Chat-vache','Colonne','r','8 reps',0,"À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.","Expire en arrondissant, inspire en creusant.","Mobilise chaque vertèbre en douceur.",'dos','Cat_Stretch'],
+'chat-vache-debout':['Chat-vache debout','Colonne','r','8 reps',0,"Debout, genoux pliés, mains sur les cuisses : arrondis le dos en rentrant le menton, puis creuse-le en ouvrant la poitrine, lentement.","Expire en arrondissant, inspire en creusant.","La version debout du chat-vache, faisable n'importe où.",'dos',''],
+'genoux-poitrine':['Genoux à la poitrine','Bas du dos','h','',0,"Allongé sur le dos, ramène les deux genoux vers la poitrine en les tenant sous les genoux.","Tête et épaules relâchées au sol. Tu peux te balancer doucement.","Détend le bas du dos et les fessiers, en douceur.",'','Hug_Knees_To_Chest'],
+'torsion-sol':['Torsion allongée','Bas et haut du dos','h','',1,"Allongé sur le dos, plie un genou et laisse-le tomber de l'autre côté du corps, bras ouverts, regard vers le bras opposé.","Les épaules restent au sol ; le genou n'a pas besoin de toucher le sol.","Redonne de la rotation au dos, souvent bloqué par la posture assise.",'dos','Knee_Across_The_Body'],
+'rotation-debout':['Rotation du buste debout','Haut du dos','h','',1,"Debout, pieds largeur de bassin, mains sur les hanches : tourne doucement le buste d'un côté et tiens.","Le bassin reste de face, seul le buste tourne.","La rotation du dos sans aller au sol.",'dos','Middle_Back_Stretch'],
 'sphinx':['Sphinx','Bas du dos','h','',0,"Allongé sur le ventre, avant-bras au sol sous les épaules : soulève le buste et laisse le bas du dos se détendre.","Épaules loin des oreilles, fessiers relâchés. Reste sous toute douleur.","Redonne de l'extension à la colonne et compense la position assise.",'dos',''],
-'enfant':["Posture de l'enfant",'Dos','h','',0,"À genoux, fesses vers les talons, bras allongés devant toi : laisse le dos s'étirer et respire lentement.","Genoux écartés si le ventre gêne, coussin sous les fesses si les genoux tirent.","Étire le dos et les dorsaux tout en calmant le système nerveux.",'genou',''],
-'open-book':['Ouverture thoracique','Haut du dos','r','6 par côté',1,"Allongé sur le côté, genoux pliés à 90°, bras tendus devant toi : ouvre le bras du dessus vers l'arrière en suivant la main des yeux.","Les genoux restent collés au sol.","Redonne de la rotation au haut du dos, souvent bloqué par la posture assise.",'dos',''],
-'menton':['Menton rentré au mur','Cou','r','10 reps',0,"Dos et tête contre un mur, rentre le menton comme pour faire un double menton, tiens 3 s, relâche.","La tête glisse en arrière, elle ne bascule pas vers le bas.","Corrige la tête en avant liée aux écrans et renforce les muscles profonds du cou.",'',''],
-'ext-thoracique':['Extension sur serviette roulée','Haut du dos','h','',0,"Allongé sur une serviette roulée placée sous les omoplates, mains derrière la tête : laisse le haut du dos s'ouvrir par-dessus.","Bassin au sol. Déplace la serviette de quelques centimètres en cours de route.","Ouvre le haut du dos pour lever les bras et se tenir droit.",'dos',''],
-'balancements':['Balancements de jambes','Hanches','r','10 avant + 10 côté, par jambe',1,"Une main en appui au mur, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.","Amplitude progressive, buste stable.","Prépare l'amplitude en mouvement, comme un kick contrôlé.",'',''],
-'leve-lateral':['Levé de jambe latéral','Hanches','r','8 par côté',1,"Debout de profil contre un mur, main en appui, monte la jambe tendue sur le côté le plus haut possible, tiens 2 s, redescends lentement.","Buste droit, pointe du pied vers l'avant.","Développe la force dans l'amplitude : c'est ce qui donne des kicks hauts et contrôlés.",'hanche',''],
-'arme-kick':['Armé de kick tenu','Hanches','r','5 par côté',1,"Près d'un support, monte le genou en position d'armé de kick latéral, tends lentement la jambe, tiens 3 s, replie.","Contrôle sur toute la durée, sans élan.","Renforce la hanche dans la position exacte du kick.",'genou hanche','']
+'extension-debout':['Grandissement bras levés','Haut du dos','h','',0,"Debout, tends les bras au-dessus de la tête, paumes jointes, et pousse les mains vers le ciel puis légèrement vers l'arrière.","Ventre légèrement rentré : c'est le haut du dos qui s'ouvre, pas le bas qui se creuse.","Ouvre le haut du dos pour lever les bras droit au-dessus de la tête.",'dos','Upward_Stretch'],
+'enfant':["Posture de l'enfant",'Dos','h','',0,"À genoux, fesses vers les talons, bras allongés devant toi : laisse le dos s'étirer et respire lentement.","Genoux écartés si le ventre gêne. Si les genoux tirent, ne descends pas jusqu'aux talons.","Étire le dos et les dorsaux tout en calmant le système nerveux.",'genou','Childs_Pose'],
+'menton-rentre':['Menton rentré','Cou','r','10 reps',0,"Debout ou assis, dos droit : rentre le menton comme pour faire un double menton, tiens 3 s, relâche.","La tête glisse en arrière, elle ne bascule pas vers le bas.","Corrige la tête en avant liée aux écrans et renforce les muscles profonds du cou.",'',''],
+'balancements':['Balancements de jambes','Hanches','r','10 avant + 10 côté, par jambe',1,"Debout, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.","Amplitude progressive, buste stable. Fixe un point devant toi ; réduis l'amplitude si tu perds l'équilibre.","Prépare l'amplitude en mouvement, comme un kick contrôlé.",'',''],
+'leve-lateral':['Levé de jambe latéral','Hanches','r','8 par côté',1,"Debout, monte la jambe tendue sur le côté le plus haut possible, tiens 2 s, redescends lentement.","Buste droit, pointe du pied vers l'avant. Fixe un point devant toi pour l'équilibre.","Développe la force dans l'amplitude : c'est ce qui donne des kicks hauts.",'hanche',''],
+'arme-kick':['Armé de kick tenu','Hanches','r','5 par côté',1,"Monte le genou en position d'armé de kick latéral, tends lentement la jambe, tiens 3 s, replie.","Contrôle sur toute la durée, sans élan. Garde la garde haute pour l'équilibre.","Renforce la hanche dans la position exacte du kick.",'genou hanche','']
 };
+/* Version « debout uniquement » (dehors, sol mouillé…) : chaque mouvement au sol a son équivalent debout. */
+const SP_DEBOUT={'papillon':'fente-laterale','adducteurs-cote':'fente-laterale','grenouille':'ecart-debout','ecart-assis':'ecart-debout','fente-basse':'fente-debout','demi-ecart':'ischios-debout','ecart-progressif':'fente-debout','quadri-4pattes':'quadri-debout','ischios-mains':'ischios-debout','pince-assise':'pince-debout','releves-actifs':'releve-avant','contracte-relache':'contracte-debout','pigeon':'chiffre4-debout','chiffre-4':'chiffre4-debout','bras-cactus':'ouverture-bras','chat-vache':'chat-vache-debout','genoux-poitrine':'dos-rond','torsion-sol':'rotation-debout','sphinx':'extension-debout','enfant':'dorsaux-debout'};
 /* t: [test, unité, sens du progrès (-1 = plus bas c'est mieux), comment le faire] ; ph: exercices des phases 1, 2, 3 ; c: explications */
 const SP_OBJ={
 facial:{n:'Grand écart facial',d:'Jambes écartées sur les côtés',
   t:['Hauteur entrejambe-sol en écart','cm',-1,"Debout, écarte progressivement les jambes sur les côtés. Arrête-toi au premier étirement net, sans forcer. Mesure la distance entre ton entrejambe et le sol."],
-  ph:[['papillon','ecart-mur','ischios-sangle','chiffre-4','cosaque'],['papillon','grenouille','cosaque','ecart-assis','ischios-sangle'],['grenouille','cosaque','ecart-assis','contracte-relache','ecart-mur']],
+  ph:[['papillon','adducteurs-cote','ischios-mains','chiffre-4','ecart-debout'],['papillon','grenouille','cosaque','ecart-assis','ischios-mains'],['grenouille','cosaque','ecart-assis','ecart-debout','contracte-relache']],
   c:["Le grand écart facial demande surtout de la souplesse des adducteurs (l'intérieur des cuisses) et des ischio-jambiers, avec un bassin qui bascule vers l'avant.","C'est l'objectif où l'anatomie compte le plus : l'orientation et la profondeur de l'articulation de la hanche varient d'une personne à l'autre. Certaines personnes ne descendront jamais complètement au sol, même en s'entraînant bien.","Le programme mélange étirements tenus et mouvements contrôlés, notamment la fente cosaque, sans matériel ni installation particulière."],
   delai:"Compte plusieurs mois de pratique régulière pour des progrès nets, et souvent bien plus pour un grand écart complet, s'il est possible pour toi. Gagner quelques centimètres est déjà une vraie réussite."},
 antero:{n:'Grand écart antéro-postérieur',d:'Une jambe devant, une derrière',
   t:['Hauteur bassin-sol en grand écart (côté le moins souple)','cm',-1,"Depuis une fente, glisse doucement vers le grand écart sans chercher la douleur. Arrête-toi au premier étirement net. Mesure la distance entre le bas du bassin et le sol, du côté le moins souple."],
-  ph:[['fente-basse','ischios-sangle','chiffre-4','releves-actifs'],['fente-basse','demi-ecart','couch','pigeon','releves-actifs'],['couch','demi-ecart','ecart-blocs','contracte-relache','releves-actifs']],
+  ph:[['fente-basse','ischios-mains','chiffre-4','releves-actifs'],['fente-basse','demi-ecart','quadri-4pattes','pigeon','releves-actifs'],['demi-ecart','quadri-4pattes','ecart-progressif','contracte-relache','releves-actifs']],
   c:["Le grand écart antéro-postérieur combine trois zones : l'arrière de la cuisse de la jambe avant (ischio-jambiers), l'avant de la hanche et le quadriceps de la jambe arrière.","Beaucoup de gens sont bloqués par l'avant de la hanche arrière, raccourci par les heures passées assis : c'est pour ça que le programme travaille autant la fente basse et le quadriceps.","Ton côté le moins souple fixe ton niveau : travaille les deux côtés, et mesure le moins bon."],
   delai:"Il est souvent plus accessible que le facial, mais compte généralement plusieurs mois, voire plus d'un an, selon ton point de départ."},
 orteils:{n:'Toucher ses orteils',d:'Souplesse de l’arrière des jambes',
   t:['Distance doigts-sol, jambes tendues','cm',-1,"Debout pieds joints, jambes tendues, penche-toi doucement vers l'avant sans à-coup. Mesure la distance entre le bout de tes doigts et le sol (0 si tu touches)."],
-  ph:[['ischios-sangle','chiffre-4','chat-vache','releves-actifs'],['ischios-sangle','pince-assise','demi-ecart','releves-actifs'],['pince-debout','pince-assise','contracte-relache','demi-ecart','releves-actifs']],
+  ph:[['ischios-mains','chiffre-4','chat-vache','releves-actifs'],['ischios-mains','pince-assise','demi-ecart','ecart-debout','releves-actifs'],['pince-debout','pince-assise','contracte-relache','demi-ecart','releves-actifs']],
   c:["Ne pas toucher ses orteils vient surtout des ischio-jambiers (l'arrière des cuisses), parfois des mollets et du bas du dos.","Le but est de basculer depuis les hanches avec le dos long, pas d'arrondir le dos pour aller chercher le sol à tout prix.","Le programme commence par des mouvements contrôlés au sol, puis passe progressivement aux positions assises et debout, sans accessoire."],
   delai:"C'est l'objectif le plus rapide : beaucoup de gens progressent nettement en 6 à 12 semaines de pratique régulière."},
 squat:{n:'Squat profond',d:'Rester accroupi talons au sol',
   t:['Temps tenu en squat profond, talons au sol','s',1,"Descends en squat profond, pieds largeur d'épaules, talons au sol, sans te tenir. Chronomètre combien de temps tu restes en bas confortablement."],
-  ph:[['cheville-mur','chiffre-4','fente-basse','squat-tenu'],['cheville-mur','cosaque','pigeon','squat-tenu'],['cheville-mur','cosaque','pigeon','grenouille','squat-tenu']],
+  ph:[['cheville-fente','chiffre-4','fente-basse','squat-tenu'],['cheville-fente','cosaque','pigeon','squat-tenu'],['cheville-fente','fente-rotation','cosaque','grenouille','squat-tenu']],
   c:["Un squat profond talons au sol demande des chevilles mobiles, des hanches qui se plient bien et un dos qui reste stable.","Les chevilles sont souvent le vrai frein : si tes talons décollent, c'est probablement elles. La longueur des fémurs joue aussi : certaines morphologies ont besoin de pieds plus écartés ou d'une petite cale.","Le programme travaille chaque maillon séparément, puis la position elle-même, tenue de plus en plus longtemps."],
   delai:"On sent souvent la différence en quelques semaines ; une position vraiment confortable peut prendre quelques mois."},
 epaules:{n:'Souplesse des épaules',d:'Bras au-dessus de la tête, mains dans le dos',
   t:['Écart entre les mains dans le dos','cm',-1,"Une main passe par-dessus l'épaule, l'autre par en bas dans le dos : rapproche-les sans forcer et mesure l'écart entre les bouts des doigts (0 s'ils se touchent). Note toujours le même côté."],
-  ph:[['bras-cactus','open-book','chat-vache','enfant'],['bras-cactus','open-book','chat-vache','enfant'],['bras-cactus','open-book','chat-vache','enfant']],
+  ph:[['bras-croise','triceps-tete','coudes-arriere','bras-cactus'],['mains-dos','ouverture-bras','dorsaux-debout','triceps-tete','dos-rond'],['mains-dos','moulinets','ytw','dorsaux-debout','extension-debout']],
   c:["Lever les bras droit au-dessus de la tête ou rapprocher les mains dans le dos demande des épaules mobiles, mais aussi un haut du dos qui s'ouvre.","Des pectoraux et des dorsaux raides, fréquents avec la muscu sans étirements et la position assise, tirent les épaules vers l'avant.","Le programme combine des ouvertures douces au sol et de la mobilité contrôlée pour que tu gardes la maîtrise de l'amplitude gagnée."],
   delai:"Les premiers effets se sentent souvent en quelques semaines ; le test des mains dans le dos évolue plus lentement."},
 dos:{n:'Dos et posture',d:'Un dos mobile et une meilleure posture',
   t:['Distance pouces-mur, dos au mur bras levés','cm',-1,"Allonge-toi sur le dos, jambes pliées et pieds au sol. Tends les bras au-dessus de la tête, sans cambrer. Mesure l'écart entre tes pouces et le sol (0 s'ils le touchent)."],
-  ph:[['chat-vache','menton','enfant','open-book'],['chat-vache','sphinx','open-book','ext-thoracique','menton'],['sphinx','open-book','ext-thoracique','priere','wall-slides']],
+  ph:[['chat-vache','genoux-poitrine','enfant','torsion-sol','menton-rentre'],['chat-vache','sphinx','torsion-sol','dos-rond','menton-rentre'],['sphinx','torsion-sol','extension-debout','dorsaux-debout','ytw']],
   c:["Une bonne posture n'est pas une position figée : c'est un dos qui sait bouger dans toutes les directions et des muscles qui tiennent sans effort.","Les étirements aident à retrouver de l'amplitude, mais bouger souvent dans la journée et renforcer le dos et les fessiers comptent autant. Ta muscu fait déjà une partie du travail.","Le programme travaille la flexion, l'extension et la rotation de la colonne, sans accessoire ni installation particulière.","Si tu as mal au dos de façon persistante, la souplesse n'est pas forcément en cause : parles-en à un médecin ou à un kiné."],
   delai:"Le confort revient souvent en quelques semaines. La posture, elle, est une habitude : elle change avec le temps et la régularité."},
 kicks:{n:'Kicks hauts',d:'MMA, boxe pieds-poings, arts martiaux',
   t:['Hauteur du pied en levé de jambe latéral','cm',1,"Debout sans prendre appui, lève lentement une jambe tendue sur le côté, sans élan ni basculer le buste. Mesure la hauteur atteinte par ton pied depuis le sol."],
-  ph:[['balancements','papillon','fente-basse','ischios-sangle','chiffre-4'],['balancements','cosaque','demi-ecart','pigeon','leve-lateral'],['balancements','grenouille','cosaque','leve-lateral','arme-kick']],
+  ph:[['balancements','papillon','fente-basse','ischios-mains','chiffre-4'],['balancements','cosaque','demi-ecart','pigeon','leve-lateral'],['balancements','fente-rotation','cosaque','leve-lateral','arme-kick']],
   c:["Un kick haut demande de la souplesse (adducteurs, ischios, fessiers), mais surtout de la force dans l'amplitude : savoir monter et tenir la jambe haut, pas seulement y arriver avec l'élan.","C'est pour ça que le programme mélange étirements et exercices actifs (levés de jambe, armé tenu), qui apprennent à tes muscles à travailler en position étirée.","Garde les grands balancements pour l'échauffement, et les étirements longs pour après l'entraînement ou une séance à part."],
   delai:"Compte plusieurs mois pour gagner nettement en hauteur. La souplesse active progresse moins vite que la passive, mais c'est elle qui sert en combat."}
 };
@@ -4019,25 +4016,25 @@ function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3
 const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
 function spIds(p){
   const o=SP_OBJ[p.obj], z=p.zones||[];
-  const noGear=new Set(['couch','ecart-blocs','ischios-sangle','contracte-relache','serviette','pecs-porte','disloc','priere','wall-slides','menton','ext-thoracique','balancements','leve-lateral','arme-kick','cheville-mur']);
-  const safe=id=>{ const e=SP_EX[id]; if(!e||noGear.has(id))return false; if(id==='ecart-mur'&&p.mur!==true)return false; if(id==='contracte-relache'&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
-  const base=o.ph[spPhase(p)].filter(safe);
+  const ok=id=>{ const e=SP_EX[id]; if(!e)return false; if(/^contracte/.test(id)&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
+  // Debout uniquement : chaque mouvement au sol est remplacé par son équivalent debout.
+  const conv=id=>p.debout&&SP_DEBOUT[id]?SP_DEBOUT[id]:id;
+  let base=[...new Set(o.ph[spPhase(p)].map(conv))].filter(ok);
+  // Si les zones sensibles excluent presque tout, on garde des mouvements doux qui les épargnent.
+  if(base.length<3){ const doux=['ischios-mains','chiffre-4','genoux-poitrine','bras-croise','rotation-debout','fente-debout','ischios-debout','menton-rentre'].map(conv); base=[...new Set(base.concat(doux.filter(ok)))].slice(0,3) }
   const mode=p.mode||'auto', varied=mode==='varie'||(mode==='auto'&&spWeek(p)%2===1);
-  // Ne jamais réintroduire un mouvement après filtrage : les restrictions
-  // de zones sensibles, d'âge et d'installation restent prioritaires.
-  if(!varied)return base;
-  const pool=[...new Set(base)];
-  if(pool.length<3)return base;
-  // La variété reste dans la phase actuelle : ne pas introduire prématurément
-  // des mouvements prévus pour une phase de progression ultérieure.
-  const start=(p.fait||[]).length%pool.length, rotated=pool.slice(start).concat(pool.slice(0,start));
+  if(!varied||base.length<3)return base;
+  // La variété reste dans la phase actuelle : on fait tourner l'ordre et on garde 4 mouvements.
+  const start=(p.fait||[]).length%base.length, rotated=base.slice(start).concat(base.slice(0,start));
   return rotated.slice(0,Math.min(4,rotated.length));
 }
 function spItems(p){
   const ph=spPhase(p), out=[], z=p.zones||[];
-  const warm=[['montees-genoux',45],['cercles-bras',30],['rotations-bassin',30],['chat-vache',30]];
-  const warmZones={'montees-genoux':'genou','cercles-bras':'epaule','rotations-bassin':'hanche','chat-vache':'dos'};
-  warm.filter(([id])=>!z.includes(warmZones[id])).forEach(([id,sec])=>{ const x=mobById(id)||SP_EX[id]; if(x)out.push([id,x[1]||x[0],'Échauffement',sec+' s',sec,x[5],x[6],x[9]||'',sec,x[7]||'Prépare doucement les articulations.']) });
+  const warm=[['montees-genoux',45],['cercles-bras',30],['rotations-bassin',30],[p.debout?'chat-vache-debout':'chat-vache',30]];
+  const warmZones={'montees-genoux':'genou','cercles-bras':'epaule','rotations-bassin':'hanche','chat-vache':'dos','chat-vache-debout':'dos'};
+  warm.filter(([id])=>!z.includes(warmZones[id])).forEach(([id,sec])=>{ const m=mobById(id), e=SP_EX[id];
+    if(m)out.push([id,m[1],'Échauffement',sec+' s',sec,m[5],m[6],m[7]||'',sec,'Prépare doucement les articulations.']);
+    else if(e)out.push([id,e[0],'Échauffement',sec+' s',sec,e[5],e[6],e[9]||'',sec,e[7]]) });
   const units=[];
   spIds(p).forEach(id=>{
     const e=SP_EX[id]; if(!e)return;
@@ -4047,11 +4044,11 @@ function spItems(p){
       sides.forEach(side=>{
         const label=e[0]+(side?' · côté '+side:'');
         const instruction=e[5]+(side?' Concentre-toi sur le côté '+side+'.':'');
-        units.push([id,label,e[1],sec+' s',sec,instruction,e[6],'',sec,e[7]]);
+        units.push([id,label,e[1],sec+' s',sec,instruction,e[6],e[9]||'',sec,e[7]]);
       });
     }else{
       const duration=60;
-      units.push([id,e[0],e[1],e[3],0,e[5],e[6],'',duration,e[7]]);
+      units.push([id,e[0],e[1],e[3],0,e[5],e[6],e[9]||'',duration,e[7]]);
     }
   });
   // Calcule sur la durée réelle de chaque mouvement (x[8]), pas sur le temps de tenue seul.
@@ -4064,7 +4061,7 @@ function spItems(p){
       if(k<units.length-1||r<rounds-1)out.push(['pause','Récupération','Transition','10 s',10,'Relâche les muscles, respire tranquillement et prépare le mouvement suivant.','Aucune douleur.','',10,'Une courte pause pour garder des mouvements propres.']);
     });
   }
-  if(!(p.zones||[]).includes('dos'))out.push(['chat-vache','Retour au calme · Chat-vache','Colonne','40 s',40,'À quatre pattes, arrondis doucement le dos en expirant, puis ouvre la poitrine en inspirant. Enchaîne lentement pendant 40 secondes.','Ne force pas l’amplitude.','',40,'Termine en douceur et retrouve une respiration calme.']);
+  if(!(p.zones||[]).includes('dos'))out.push(p.debout?['chat-vache-debout','Retour au calme · Chat-vache debout','Colonne','40 s',40,'Debout, genoux pliés, mains sur les cuisses : arrondis doucement le dos en expirant, puis ouvre la poitrine en inspirant. Enchaîne lentement pendant 40 secondes.','Ne force pas l’amplitude.','',40,'Termine en douceur et retrouve une respiration calme.']:['chat-vache','Retour au calme · Chat-vache','Colonne','40 s',40,'À quatre pattes, arrondis doucement le dos en expirant, puis ouvre la poitrine en inspirant. Enchaîne lentement pendant 40 secondes.','Ne force pas l’amplitude.','Cat_Stretch',40,'Termine en douceur et retrouve une respiration calme.']);
   return out;
 }
 const spMin=p=>Math.max(5,Math.round(spItems(p).reduce((a,x)=>a+x[8],0)/60));
@@ -4080,7 +4077,7 @@ function spAdapt(p){
   return out;
 }
 function spDraft(){
-  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),mode:p.mode||'auto',mur:p.mur===true,test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],mode:'auto',mur:false,test:''} }
+  if(!S.spd){ const p=R.reg.soup; S.spd=p&&S.spEdit?{obj:p.obj,age:String(p.age),niv:p.niv,jours:p.jours,zones:(p.zones||[]).slice(),mode:p.mode||'auto',debout:p.debout===true,test:''}:{obj:'orteils',age:'',niv:'deb',jours:3,zones:[],mode:'auto',debout:false,test:''} }
   return S.spd;
 }
 function spGrab(){ spDraft(); const a=$('#sp-age'), t=$('#sp-test'); if(a)S.spd.age=a.value; if(t)S.spd.test=t.value }
@@ -4088,8 +4085,8 @@ function spCreate(){
   spGrab(); const d=S.spd, age=Math.round(num(d.age));
   if(!(age>=10&&age<=100)){ toast('Indique ton âge (entre 10 et 100 ans).'); const a=$('#sp-age'); if(a)a.focus(); return }
   const old=R.reg.soup, same=S.spEdit&&old&&old.obj===d.obj, tv=num(d.test);
-  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',mur:d.mur===true})
-    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',mur:d.mur===true,debut:today(),tests:[],fait:[]};
+  const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debout:d.debout===true})
+    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debout:d.debout===true,debut:today(),tests:[],fait:[]};
   if(isFinite(tv))p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v:tv}]);
   R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
   toast(same?'Programme mis à jour.':'Ton programme de souplesse est prêt.');
@@ -4114,7 +4111,7 @@ function spSetup(){
     <div class="fld"><span>Séances par semaine (10 à 15 min)</span><div class="seg">${[2,3,4].map(n=>`<button type="button" data-act="sp-jours" data-v="${n}" aria-pressed="${d.jours===n}">${n}</button>`).join('')}</div></div>
     <div class="fld"><span>Zones sensibles (facultatif)</span><div class="seg">${SP_ZONES.map(([k,l])=>`<button type="button" data-act="sp-zone" data-v="${k}" aria-pressed="${d.zones.includes(k)}">${l}</button>`).join('')}</div></div>
     <p class="small muted" style="margin:0">Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p>
-    <div class="fld"><span>Ton espace de pratique</span><div class="seg"><button type="button" data-act="sp-mur" data-v="1" aria-pressed="${d.mur===true}">J'ai un mur et de l'espace</button><button type="button" data-act="sp-mur" data-v="0" aria-pressed="${d.mur!==true}">Sans mur / espace limité</button></div><span class="small muted">L'exercice « Jambes écartées au mur » ne sera proposé que si tu disposes d'un mur et d'un espace dégagé.</span></div></div>
+    <div class="fld"><span>Où pratiques-tu ?</span><div class="seg"><button type="button" data-act="sp-lieu" data-v="0" aria-pressed="${d.debout!==true}">Partout, au sol possible</button><button type="button" data-act="sp-lieu" data-v="1" aria-pressed="${d.debout===true}">Debout uniquement</button></div><span class="small muted">Aucun matériel n'est jamais nécessaire. « Debout uniquement » remplace les mouvements assis ou allongés par leur version debout : pratique dehors ou sur un sol mouillé.</span></div></div>
   <div class="card"><div><h2>3. Ta préférence de séance</h2><p class="sub">Tu pourras changer ce choix quand tu veux.</p></div>
     <div class="list">${[['auto','Laisse FERRO choisir','Un équilibre entre routine et variété, selon les semaines.'],['routine','Routine évolutive','Les mêmes exercices de base, avec une progression graduelle.'],['varie','Séances variées','Des exercices qui changent au fil des entraînements.']].map(([k,n,dsc])=>`<button type="button" class="item tabadd" data-act="sp-mode" data-v="${k}" aria-pressed="${(d.mode||'auto')===k}"><div class="tx"><b>${n}</b><span>${dsc}</span></div></button>`).join('')}</div></div>
   <div class="card"><div><h2>4. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
@@ -4362,7 +4359,7 @@ function onbRender(){
   const dots=`<div class="onb-dots" aria-hidden="true">${st.map((x,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
   const nav=(next,lab)=>`<div class="row">${i>0?'<button class="btn" data-act="onb-back">Retour</button>':''}<button class="btn lime" data-act="onb-next"${next?'':' disabled'}>${lab||'Suivant'}</button></div>`;
   let b='';
-  if(o.st===0)b=`<div class="onb-logo" aria-hidden="true">F</div><div><h2>Bienvenue sur Ferro</h2><p class="sub">Ton carnet d'entraînement : musculation, course, vélo, natation et CrossFit. Tout reste sur ton téléphone, sans compte.</p></div>
+  if(o.st===0)b=`<img class="onb-logo" src="icons/icon-192.png" alt="" aria-hidden="true"><div><h2>Bienvenue sur Ferro</h2><p class="sub">Ton carnet d'entraînement : musculation, course, vélo, natation et CrossFit. Tout reste sur ton téléphone, sans compte.</p></div>
     <div class="row"><button class="btn lime" data-act="onb-next">C'est parti</button><button class="btn" data-act="onb-skip">Passer</button></div>`;
   else if(o.st===1)b=`<div><h2>Tu pratiques quoi ?</h2><p class="sub">Choisis tout ce qui te concerne. Tu pourras changer plus tard.</p></div>
     <div class="seg onb-seg">${ONB_SP.map(([k,l])=>`<button type="button" data-act="onb-sp" data-v="${k}" aria-pressed="${o.sp.includes(k)}">${l}</button>`).join('')}</div>${nav(o.sp.length)}`;
@@ -4785,9 +4782,9 @@ Presse à cuisses|Leg_Press|Dos et fesses collés au siège, pieds largeur d'ép
 Fentes|Dumbbell_Lunges|Debout, fais un grand pas en avant. / Descends le genou arrière près du sol. / Repousse sur la jambe avant pour revenir.|Genou avant qui dépasse largement les orteils.|Stand tall and take a big step forward. / Lower your back knee close to the floor. / Push off the front leg to return.|Front knee shooting far past the toes.
 Fentes marchées|Bodyweight_Walking_Lunge|Fais une fente vers l'avant. / Remonte en ramenant la jambe arrière devant. / Enchaîne en avançant à chaque pas.|Faire des pas trop courts.|Lunge forward. / Stand up, bringing the back leg forward. / Keep moving forward with each step.|Taking steps that are too short.
 Montées sur banc|Dumbbell_Step_Ups|Pose un pied entier sur le banc. / Monte en poussant sur ce pied, sans t'aider de l'autre. / Redescends sous contrôle.|Pousser sur la jambe du bas.|Place your whole foot on the bench. / Step up by pushing through that foot, without help from the other. / Step down under control.|Pushing off the bottom leg.
-Leg extension|Leg_Extensions.svg|Assis, dos contre le dossier, rouleau sur les chevilles. / Tends les jambes. / Redescends lentement.|Donner des coups pour monter la charge.|Sit back, pad on your ankles. / Straighten your legs. / Lower slowly.|Kicking the weight up.
+Leg extension|Leg_Extensions|Assis, dos contre le dossier, rouleau sur les chevilles. / Tends les jambes. / Redescends lentement.|Donner des coups pour monter la charge.|Sit back, pad on your ankles. / Straighten your legs. / Lower slowly.|Kicking the weight up.
 Leg curl|Lying_Leg_Curls|Rouleau derrière les chevilles. / Plie les genoux pour ramener les talons vers les fesses. / Reviens lentement.|Décoller les hanches.|Pad behind your ankles. / Bend your knees to bring your heels toward your glutes. / Return slowly.|Lifting your hips.
-Leg curl assis|Seated_Leg_Curl.svg|Assis, cuisses bloquées, rouleau derrière les chevilles. / Plie les genoux vers le bas. / Reviens lentement.|Aller trop vite en retour.|Seated, thighs locked in, pad behind your ankles. / Bend your knees down. / Return slowly.|Letting it snap back too fast.
+Leg curl assis|Seated_Leg_Curl|Assis, cuisses bloquées, rouleau derrière les chevilles. / Plie les genoux vers le bas. / Reviens lentement.|Aller trop vite en retour.|Seated, thighs locked in, pad behind your ankles. / Bend your knees down. / Return slowly.|Letting it snap back too fast.
 Leg curl couché|Lying_Leg_Curls|Allongé sur le ventre, rouleau derrière les chevilles. / Ramène les talons vers les fesses. / Redescends lentement.|Cambrer le bas du dos.|Lie face down, pad behind your ankles. / Curl your heels toward your glutes. / Lower slowly.|Arching your lower back.
 Hip thrust|Barbell_Hip_Thrust|Haut du dos contre un banc, barre sur les hanches. / Monte les hanches jusqu'à l'alignement épaules-genoux. / Serre les fessiers en haut puis redescends.|Cambrer le bas du dos au lieu de serrer les fessiers.|Upper back on a bench, bar across your hips. / Drive your hips up until shoulders and knees line up. / Squeeze your glutes at the top, then lower.|Arching your lower back instead of squeezing your glutes.
 Pont fessier|Barbell_Glute_Bridge|Allongé sur le dos, genoux pliés, pieds au sol. / Monte les hanches en serrant les fessiers. / Redescends lentement.|Pousser avec les pointes de pied.|Lie on your back, knees bent, feet flat. / Lift your hips, squeezing your glutes. / Lower slowly.|Pushing through your toes.
@@ -4988,7 +4985,7 @@ const ACT={
   'sp-niv':b=>{ spGrab(); S.spd.niv=b.dataset.v; renderSouplesse() },
   'sp-jours':b=>{ spGrab(); S.spd.jours=+b.dataset.v; renderSouplesse() },
   'sp-zone':b=>{ spGrab(); const z=b.dataset.v, l=S.spd.zones; S.spd.zones=l.includes(z)?l.filter(x=>x!==z):l.concat([z]); renderSouplesse() },
-  'sp-mur':b=>{ spGrab(); S.spd.mur=b.dataset.v==='1'; renderSouplesse() },
+  'sp-lieu':b=>{ spGrab(); S.spd.debout=b.dataset.v==='1'; renderSouplesse() },
   'sp-mode':b=>{ spGrab(); S.spd.mode=b.dataset.v; renderSouplesse() },
   'sp-create':()=>spCreate(),
   'cel-close':()=>{ const el=$('#celsheet'); if(el)el.hidden=true },
@@ -5173,6 +5170,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='w-ref'){ wodKeep(); S.wodRef=t.value; if(S.wd){ S.wd.cap=undefined } renderSports() }
   else if(t.id==='g-voix'){ R.reg.gpsVoix=t.checked; saveReg() }
   else if(t.id==='t-auto'||t.id==='r-auto'){ R.reg.auto=t.checked; saveReg(); drawTimer(true) }
+  else if(t.id==='t-pre'){ R.reg.preBip=t.checked; saveReg(); if(T.running)tSched(); drawTimer(true) }
   else if(t.id==='r-repos'){ const v=Math.round(num(t.value)); if(v>=5&&v<=3600)setDur(v); else t.value=R.reg.repos||90 }
   else if(t.id==='t-min'||t.id==='t-sec'){ const m=Math.round(num($('#t-min').value))||0, s=Math.round(num($('#t-sec').value))||0; setDur(m*60+s) }
   else if(t.id==='c-bg'||t.id==='c-ink'||t.id==='c-acc'){ const c=readColors(), d=THEMES[0]; R.reg.theme=c; if(c.bg===d.bg&&c.ink===d.ink&&c.acc===d.acc)delete R.reg.theme; applyTheme(); saveReg(); renderReglages() }

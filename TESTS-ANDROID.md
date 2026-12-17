@@ -25,7 +25,16 @@ Cette liste distingue les contrôles du code et les essais qui nécessitent un v
 - [ ] Essayer un fichier JSON invalide et vérifier le message d'erreur.
 - [ ] Vérifier qu'une sauvegarde volumineuse est refusée proprement.
 
+## Chrono de repos
+- [ ] Lancer un repos de 30 s : un petit bip double sonne 5 s avant la fin, puis la sonnerie de fin.
+- [ ] Décocher « Petit bip 5 s avant la fin » : seul le son de fin reste.
+- [ ] Lancer un repos, verrouiller le téléphone : le bip et la sonnerie doivent s'entendre écran éteint.
+- [ ] Même essai avec de la musique (Spotify, YouTube…) : la musique ne doit pas s'arrêter.
+- [ ] Mettre en pause puis reprendre un repos : aucun son ne doit sonner pendant la pause.
+
 ## Souplesse
+- [ ] Aucun exercice ne demande de matériel (mur, serviette, chaise, coussin…).
+- [ ] Choisir « Debout uniquement » : aucun exercice assis ou allongé, même à l'échauffement et au retour au calme.
 - [ ] Créer un programme avec une zone sensible sélectionnée.
 - [ ] Vérifier que les exercices ciblant cette zone sont exclus, y compris si la liste principale est vide.
 - [ ] Vérifier que les adaptations selon l'âge et le niveau sont cohérentes.
@@ -43,7 +52,7 @@ Cette liste distingue les contrôles du code et les essais qui nécessitent un v
 **Statut actuel :** corrections du code publiées ; cette liste n'est pas une preuve de tests exécutés. Les essais Android restent à effectuer sur un appareil réel.
 
 ## Installation de la PWA sur Android
-1. Ouvrir https://petitlu3617.github.io/Fonte/v2/ dans Chrome.
+1. Ouvrir https://petitlu3617.github.io/FerroV2/ dans Chrome.
 2. Attendre la fin du chargement initial pour mettre en cache les ressources et illustrations.
 3. Dans le menu ⋮ de Chrome, choisir « Installer l'application » ou « Ajouter à l'écran d'accueil » selon la version de Chrome.
 4. Confirmer puis lancer FERRO depuis l'icône créée.

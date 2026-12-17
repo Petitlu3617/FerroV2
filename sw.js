@@ -1,5 +1,5 @@
 /* Ferro : fonctionne hors connexion après la première ouverture */
-const CACHE='ferro-v2-cache-v81';
+const CACHE='ferro-v2-cache-v82';
 const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png','./assets/ferro-kangourou.svg'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP))); self.skipWaiting() });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ferro-v2-cache-')&&x!==CACHE).map(x=>caches.delete(x))))); self.clients.claim() });

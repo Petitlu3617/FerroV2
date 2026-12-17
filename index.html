@@ -2328,11 +2328,11 @@ function renderAccueil(){
 const METRICS_=()=>({max:['Charge ('+wU()+')',wU(),s=>wv(s.maxKg)],reps:['Répétitions (meilleure série)','reps',s=>s.maxReps],vol:['Volume ('+wU()+')',wU(),s=>Math.round(wLb()?s.vol/LB:s.vol)],e1:['1RM estimé ('+wU()+')',wU(),s=>wv(Math.round(s.e1*10)/10)]});
 function renderHistorique(){
   const el=$('#tab-historique'), all=realSessions().slice().reverse(), ex=index().ex;
-  if(!all.length){ el.innerHTML='<div><button class="link" data-act="tab" data-t="accueil">← Vue d\'ensemble</button></div>'+loadingOr("Tes séances terminées, tes courbes et tes records s'afficheront ici."); return }
+  if(!all.length){ el.innerHTML='<div><button class="link" data-act="tab" data-t="accueil">← Vue d\'ensemble</button></div>'+fProgressCard()+loadingOr("Tes séances terminées, tes courbes et tes records s'afficheront ici."); return }
   const noms=[...new Set(all.map(s=>s.nom||'Séance'))];
   if(S.filtre&&!noms.includes(S.filtre))S.filtre='';
   const l=S.filtre?all.filter(s=>(s.nom||'Séance')===S.filtre):all;
-  let h=`<div><button class="link" data-act="tab" data-t="accueil">← Vue d'ensemble</button></div><div class="head"><div><h2>Historique des séances</h2><p class="sub">${l.length} séance${l.length>1?'s':''}. Touche une séance pour voir le détail.</p></div></div>
+  let h=`<div><button class="link" data-act="tab" data-t="accueil">← Vue d'ensemble</button></div>${fProgressCard()}<div class="head"><div><h2>Historique des séances</h2><p class="sub">${l.length} séance${l.length>1?'s':''}. Touche une séance pour voir le détail.</p></div></div>
     <div class="row"><label class="fld grow"><span>Afficher</span><select id="sel-filtre"><option value="">Toutes les séances</option>${noms.map(n=>`<option value="${esc(n)}"${n===S.filtre?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
     </div>
     <div class="list">${l.slice(0,S.histN).map(s=>{const t=sumS(s);return `<details class="s"><summary><span class="badge">${esc(tag(s.nom))}</span><div class="tx"><b>${esc(s.nom||'Séance')} · ${esc(dYear.format(toDate(s.date)))}${s.ouverte?' · en cours':''}</b><span>${t.ex} exercice${t.ex>1?'s':''} · ${t.n} série${t.n>1?'s':''}${s.duree?' · '+durTxt(s.duree):''}${t.n?' · '+kcalTxt(kcalSeance(s)):''}</span></div><span class="vol">${wvol(t.v)} ${wU()}</span></summary>
@@ -3846,11 +3846,16 @@ function fGoalCard(){
   const pct=Math.max(0,Math.min(100,Math.round(done/total*100))), lab=b.m==='mm'?'masse musculaire':'poids';
   return `<div class="card ferro-goal"><div class="head"><div><div class="eyebrow">Objectif physique</div><h3>${b.type==='perte'?'Perte de poids':'Prise de muscle'}</h3></div><b>${pct} %</b></div><p class="small muted">${fmt(now)} → ${fmt(b.cible)} ${wU()} · ${lab}</p><div class="ferro-xp-track"><i style="width:${pct}%"></i></div><p class="small muted">Cet objectif évolue séparément du niveau XP de Ferro.</p></div>`;
 }
+/* Carte de progression (niveau, XP) : affichée dans l'historique, pas sur l'accueil. */
+function fProgressCard(){
+  if(!fOn()||!S.loaded)return '';
+  const p=ferroProgress();
+  return `<div class="card ferro-progress"><div class="ferro-progress-top">${fMasc(p.stage==='elite'?'record':p.stage==='trained'?'muscu':'idle',p.stage)}<div class="ferro-progress-info"><div class="eyebrow">Progression sportive de Ferro</div><h3>Niveau ${p.level} · ${p.names}</h3><div class="ferro-xp-line"><b>${p.within} / 100 XP</b><span>${p.xp} XP au total</span></div><div class="ferro-xp-track"><i style="width:${p.within}%"></i></div><p class="small muted">${p.streak? '🔥 '+p.streak+' jour'+(p.streak>1?'s':'')+' de régularité':'Chaque séance fait grandir Ferro.'}</p></div></div></div>`;
+}
 function fAccueil(l,acts){
   if(!fOn()||!S.loaded)return '';
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];
-  const p=ferroProgress();
-  const body=`<div class="card ferro-progress"><div class="ferro-progress-top">${fMasc(p.stage==='elite'?'record':p.stage==='trained'?'muscu':'idle',p.stage)}<div class="ferro-progress-info"><div class="eyebrow">Progression sportive de Ferro</div><h3>Niveau ${p.level} · ${p.names}</h3><div class="ferro-xp-line"><b>${p.within} / 100 XP</b><span>${p.xp} XP au total</span></div><div class="ferro-xp-track"><i style="width:${p.within}%"></i></div><p class="small muted">${p.streak? '🔥 '+p.streak+' jour'+(p.streak>1?'s':'')+' de régularité':'Chaque séance fait grandir Ferro.'}</p></div></div></div>`;
+  const body='';
   if(!last)return body+`<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
   const n=Math.round((toDate(today())-toDate(last))/864e5);
   const greetings=n<=0?[

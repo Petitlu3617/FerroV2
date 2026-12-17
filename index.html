@@ -2493,6 +2493,7 @@ function renderCorps(){
       <div class="mform"><label class="fld"><span>Date</span><input type="date" id="m-date" value="${today()}"></label>
       ${MES.map(([k,l,u])=>`<label class="fld"><span>${l}${u?' ('+mesU(u)+')':''}</span><input type="text" inputmode="decimal" id="m-${k}" autocomplete="off"></label>`).join('')}</div>
       <button class="btn lime" type="submit">Enregistrer la mesure</button></form>`;
+  h=fBodyCard()+h;
   if(!list.length){ el.innerHTML=h+loadingOr("Ton poids et tes mensurations seront suivis ici. Une mesure par mois suffit pour voir une tendance."); return }
   if(R.reg.but&&!S.butEdit)h=butCard(list)+h; else h+=butCard(list);
   h+=`<div class="card"><div><h2>Évolution</h2><p class="sub">${ml}${mu?', en '+mesU(mu):''}</p></div>
@@ -3870,11 +3871,9 @@ function fGoalCard(){
 }
 function fAccueil(l,acts){
   if(!fOn()||!S.loaded)return '';
-  const p=ferroProgress();
-  const progress=`<div class="card ferro-progress"><div class="ferro-progress-top">${fMasc(p.stage==='elite'?'record':p.stage==='trained'?'muscu':'idle',p.stage)}<div class="ferro-progress-info"><div class="eyebrow">Progression sportive de Ferro</div><h3>Niveau ${p.level} · ${p.names}</h3><div class="ferro-xp-line"><b>${p.within} / 100 XP</b><span>${p.xp} XP au total</span></div><div class="ferro-xp-track"><i style="width:${p.within}%"></i></div><p class="small muted">${p.streak? '🔥 '+p.streak+' jour'+(p.streak>1?'s':'')+' de régularité':'Chaque séance fait grandir Ferro.'}</p></div></div></div>`;
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];
-  const body=fBodyCard()+fGoalCard();
-  if(!last)return progress+body+`<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
+  const body=fGoalCard();
+  if(!last)return body+`<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
   const n=Math.round((toDate(today())-toDate(last))/864e5);
   const greetings=n<=0?[
     ['cheer',"Belle régularité aujourd'hui. Pense aussi à récupérer."],
@@ -3894,7 +3893,7 @@ function fAccueil(l,acts){
     ['muscu',"On garde le cap, une séance après l'autre."]
   ];
   const [m,txt]=greetings[(l.length+Math.max(0,n))%greetings.length];
-  return progress+body+`<div class="card">${fSay(m,txt)}</div>`;
+  return body+`<div class="card">${fSay(m,txt)}</div>`;
 }
 const F_SPORT={
 course:["Pars à une allure facile. Tu dois pouvoir parler sans être à bout de souffle.","Relâche les épaules et laisse la foulée venir. Pas besoin d'accélérer dès le départ.","Trouve une allure régulière. Si le souffle devient trop difficile, ralentis ou marche."],

@@ -3409,6 +3409,9 @@ function tSched(){
     // exactement comme dans la V1 (c'est la méthode qui sonne écran verrouillé).
     const at=c.currentTime+left, s={at,pre:null,end:null};
     try{ if(pre&&left>5.3)s.pre=preBip(c,at-5) }catch(e){}
+    // Sonnerie de fin programmée dans Web Audio : elle se superpose à la musique
+    // sans lancer de fichier média susceptible de mettre la musique en pause.
+    try{ s.end=SND.play(c,son,at) }catch(e){}
     T.sched=s;
   }
   if(left>ALARM_MAX||R.reg.lockRing!==true)return; // désactivé par défaut : comme la V1, la sonnerie se mélange à la musique
@@ -3437,7 +3440,7 @@ async function wake(on){
 function tStart(){
   audio(); T.done=false;
   if(T.mode!=='libre'){ if(T.left<=0)T.left=D()*1000; T.end=Date.now()+T.left } else T.t0=Date.now();
-  T.running=true; clearInterval(T.iv); T.iv=setInterval(tick,200); wake(true); tSched(); drawTimer();
+  T.running=true; clearInterval(T.iv); T.iv=setInterval(tick,200); wake(true); keepAlive(true); tSched(); drawTimer();
 }
 function tPause(){
   if(!T.running)return;
@@ -3454,7 +3457,7 @@ function tick(){
     T.hoTimer=setTimeout(playRingFile,Math.max(0,T.end-Date.now()));
   }
   if(T.mode!=='libre'&&T.running&&!T.pre&&R.reg.preBip!==false&&T.end-Date.now()<=5000&&T.end-Date.now()>4000){ T.pre=true; if(!(T.media&&!T.media.el.paused)&&!(T.sched&&T.sched.pre&&T.ctx&&T.ctx.state==='running'))try{preBip(T.ctx,T.ctx.currentTime+.02)}catch(e){} try{navigator.vibrate&&navigator.vibrate(150)}catch(e){} }
-  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ const played=T.handoff||(T.media&&!T.media.el.paused); T.running=false; clearInterval(T.iv); T.sched=null; T.handoff=false; { const m=T.media; T.media=null; if(m)setTimeout(()=>{ if(T.media)return; try{m.el.pause()}catch(e){} try{URL.revokeObjectURL(m.url)}catch(e){} },4500) } setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000); T.left=D()*1000; T.done=true; wake(false); if(played){ try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){} } else beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
+  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ const played=T.handoff||(T.media&&!T.media.el.paused)||!!(T.sched&&T.sched.end); T.running=false; clearInterval(T.iv); T.sched=null; T.handoff=false; { const m=T.media; T.media=null; if(m)setTimeout(()=>{ if(T.media)return; try{m.el.pause()}catch(e){} try{URL.revokeObjectURL(m.url)}catch(e){} },4500) } setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000); T.left=D()*1000; T.done=true; wake(false); if(played){ try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){} } else beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
   drawTimer();
 }
 function setDur(s){

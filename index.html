@@ -2303,9 +2303,9 @@ function renderAccueil(){
   S.det.reg=`<div class="card"><div class="head"><div><h2>Régularité</h2><p class="sub">Jours d'entraînement · 16 dernières semaines</p></div>
     <span class="step"><button data-act="obj" data-d="-1" aria-label="Baisser l'objectif hebdomadaire">−</button><b class="num">${obj?obj+' / sem.':'–'}</b><button data-act="obj" data-d="1" aria-label="Augmenter l'objectif hebdomadaire">+</button></span></div>
     <div class="heat" role="img" aria-label="Calendrier des jours d'entraînement">${cells}</div></div>`;
-  if(!l.length&&!acts.length){ el.innerHTML=h+loadingOr("Tes statistiques apparaîtront ici dès ta première séance. Ouvre l'onglet « + » pour commencer."); { const ds=$('#volsheet'); if(ds&&!ds.hidden&&S.detOpen)smDetFill() } return }
   if(progs.length)h+=`<div class="card"><div><h2>Raccourcis</h2><p class="sub">Reprends là où tu en es</p></div>
     ${progs.map((p,i)=>{const prev=l.filter(s=>key(s.nom)===key(p.nom)).pop();return `<div class="item"><span class="badge">${esc(tag(p.nom))}</span><div class="tx"><b>${esc(p.nom)}</b><span>${(p.exos||[]).length} exercices${prev?' · dernière le '+esc(dShort.format(toDate(prev.date))):''}</span></div><button class="btn sm" data-act="lancer" data-p="${i}">Démarrer</button></div>`}).join('')}</div>`;
+  if(!l.length&&!acts.length){ el.innerHTML=h+loadingOr("Tes statistiques apparaîtront ici dès ta première séance. Ouvre l'onglet « + » pour commencer."); { const ds=$('#volsheet'); if(ds&&!ds.hidden&&S.detOpen)smDetFill() } return }
   const bst=bdgState(); S.det.badges=bdgAll(bst); S.det.yoy=yoyHtml();
   h+=bdgCard(bst)+smCards(l);
   const lastN=l.slice(-12), mx=Math.max(1,...lastN.map(s=>sumS(s).v));

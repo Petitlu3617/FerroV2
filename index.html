@@ -2286,7 +2286,7 @@ function renderAccueil(){
   const cw=wk(m0), w0=iso(m0); let streak=obj&&cw>=obj?1:0; for(let w=addDays(m0,-7),g=0;obj&&g<520&&wk(w)>=obj;w=addDays(w,-7),g++)streak++;
   const volW=l.filter(s=>s.date>=w0).reduce((a,s)=>a+sumS(s).v,0), rec=lastRecord();
   const progs=R.prog.seances||[];
-  let h=tabsHint()+bakCard()+fAccueil(l,acts)+((l.length||acts.length)&&S.loaded?nudgeCard(l,acts):'')+`<div class="tiles">
+  let h=bakCard()+fAccueil(l,acts)+((l.length||acts.length)&&S.loaded?nudgeCard(l,acts):'')+`<div class="tiles">
     <div class="tile tap" data-act="tab" data-t="historique" role="button" tabindex="0" aria-label="Voir l'historique des séances"><div class="l"><span>Séances enregistrées</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${l.length}</div><div class="d">${l.length?'Depuis le '+esc(dYear.format(toDate(l[0].date))):'Aucune pour l\'instant'}</div></div>
     <div class="tile tap" data-act="det" data-k="reg" role="button" tabindex="0" aria-label="Voir la régularité"><div class="l"><span>Cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${cw}${obj?`<small> / ${obj} séances</small>`:''}</div><div class="d">${!obj?'<button class="link" data-act="det" data-k="reg">Fixer un objectif</button>':streak>0?streak+' semaine'+(streak>1?'s':'')+" d'affilée à l'objectif":'Objectif pas encore atteint'}</div></div>
     <div class="tile tap" data-act="det" data-k="vol" role="button" tabindex="0" aria-label="Voir le volume d'entraînement"><div class="l"><span>Volume cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${wvol(volW)}<small> ${wU()}</small></div><div class="d">Charge × répétitions</div></div>
@@ -4904,7 +4904,6 @@ function exoSheet(n){
     ${I.img?'<p class="small muted" style="margin:0">Photos : Free Exercise DB (domaine public). Les deux positions s\'enchaînent en boucle.</p>':''}</div>`;
   el.hidden=false;
 }
-const tabsHint=()=>R.reg.tabsHint&&(R.reg.tabsOff||[]).length?`<div class="card"><div><h2>Bienvenue !</h2><p class="sub">Pour commencer, seul l'essentiel est affiché. Tu peux ajouter d'autres onglets (course, vélo, natation, poids et mensurations) avec un appui long sur le « F » en haut.</p></div><div class="row"><button class="btn lime" data-act="nav-add">+ Ajouter un onglet</button><button class="btn" data-act="tabs-hint-ok">Compris</button></div></div>`:'';
 function openSheet(){ $('#tabsheet').hidden=false; renderSheet() }
 function closeSheet(){ const s=$('#tabsheet'); if(s)s.hidden=true }
 function renderSheet(){

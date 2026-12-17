@@ -3370,13 +3370,30 @@ async function alarmFile(left,son,pre){
   SND.play(oc,son,left);
   return wavBlob(await oc.startRendering());
 }
+/* Sonnerie de fin « comme une vraie appli » : jouée comme un court fichier audio (moins de 5 s),
+   Android baisse ta musique le temps de la sonnerie puis la remonte. Le fichier est préparé
+   à l'avance pour chaque son ; si la lecture échoue, on retombe sur le son web habituel. */
+async function prepRing(){
+  const son=sonId(); if(T.ringFor===son&&T.ringEl)return;
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(!O)return;
+  try{ const sr=44100, oc=new O(1,sr*4,sr); SND.play(oc,son,.02); const blob=wavBlob(await oc.startRendering());
+    if(T.ringUrl)try{URL.revokeObjectURL(T.ringUrl)}catch(e){}
+    T.ringUrl=URL.createObjectURL(blob); const el=T.ringEl||(T.ringEl=new Audio()); el.preload='auto'; el.src=T.ringUrl; el.load(); T.ringFor=son }catch(e){}
+}
+function playRingFile(){
+  const el=T.ringEl;
+  const fallback=()=>{ try{ ring(sonId()) }catch(e){} };
+  if(!el||T.ringFor!==sonId()){ fallback(); return }
+  try{ el.currentTime=0 }catch(e){}
+  el.play().catch(fallback);
+}
 function mediaStop(){
   const m=T.media; T.media=null; if(!m)return;
   try{ m.el.pause(); m.el.removeAttribute('src'); m.el.load() }catch(e){}
   try{ URL.revokeObjectURL(m.url) }catch(e){}
 }
 function tUnsched(){
-  T.tok=(T.tok||0)+1; mediaStop();
+  T.tok=(T.tok||0)+1; mediaStop(); clearTimeout(T.hoTimer); T.handoff=false;
   if(T.sched){ [T.sched.pre,T.sched.end].forEach(n=>{ try{n&&n.disconnect()}catch(e){} }); T.sched=null }
 }
 function tSched(){
@@ -3384,6 +3401,7 @@ function tSched(){
   if(T.mode==='libre'||T.mode==='tabata'||!T.running)return;
   const left=(T.end-Date.now())/1000; if(left<=0)return;
   const pre=R.reg.preBip!==false, son=sonId(), tok=T.tok;
+  prepRing();
   if(c){
     const at=c.currentTime+left, s={at,pre:null,end:null};
     try{ if(pre&&left>5.3)s.pre=preBip(c,at-5) }catch(e){}
@@ -3425,8 +3443,14 @@ function tPause(){
 }
 function tReset(){ T.running=false; clearInterval(T.iv); tUnsched(); if(!TB.running)keepAlive(false); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
 function tick(){
+  // Juste avant la fin, si la page est réveillée : on coupe la sonnerie web programmée
+  // et on joue la sonnerie en fichier, pile à l'heure, pour qu'Android baisse la musique.
+  if(T.mode!=='libre'&&T.running&&!T.handoff&&!T.media&&T.ringEl&&T.ringFor===sonId()&&T.end-Date.now()<=450&&T.end-Date.now()>-150){
+    T.handoff=true; if(T.sched&&T.sched.end){ try{T.sched.end.disconnect()}catch(e){} T.sched.end=null }
+    T.hoTimer=setTimeout(playRingFile,Math.max(0,T.end-Date.now()));
+  }
   if(T.mode!=='libre'&&T.running&&!T.pre&&R.reg.preBip!==false&&T.end-Date.now()<=5000&&T.end-Date.now()>4000){ T.pre=true; if(!(T.media&&!T.media.el.paused)&&!(T.sched&&T.sched.pre&&T.ctx&&T.ctx.state==='running'))try{preBip(T.ctx,T.ctx.currentTime+.02)}catch(e){} try{navigator.vibrate&&navigator.vibrate(150)}catch(e){} }
-  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ const played=(T.media&&!T.media.el.paused)||(T.sched&&T.sched.end&&T.ctx&&T.ctx.state==='running'&&T.ctx.currentTime>=T.sched.at-.3); T.running=false; clearInterval(T.iv); T.sched=null; { const m=T.media; T.media=null; if(m)setTimeout(()=>{ if(T.media)return; try{m.el.pause()}catch(e){} try{URL.revokeObjectURL(m.url)}catch(e){} },4500) } setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000); T.left=D()*1000; T.done=true; wake(false); if(played){ try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){} } else beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
+  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ const played=T.handoff||(T.media&&!T.media.el.paused)||(T.sched&&T.sched.end&&T.ctx&&T.ctx.state==='running'&&T.ctx.currentTime>=T.sched.at-.3); T.running=false; clearInterval(T.iv); T.sched=null; T.handoff=false; { const m=T.media; T.media=null; if(m)setTimeout(()=>{ if(T.media)return; try{m.el.pause()}catch(e){} try{URL.revokeObjectURL(m.url)}catch(e){} },4500) } setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000); T.left=D()*1000; T.done=true; wake(false); if(played){ try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){} } else beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
   drawTimer();
 }
 function setDur(s){

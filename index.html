@@ -3872,7 +3872,7 @@ function fGoalCard(){
 function fAccueil(l,acts){
   if(!fOn()||!S.loaded)return '';
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];
-  const body=fGoalCard();
+  const body='';
   if(!last)return body+`<div class="card">${fSay('idle',"Salut, moi c'est <b>Ferro</b> ! Je serai ton coach : lance ta première séance et je t'accompagne.")}</div>`;
   const n=Math.round((toDate(today())-toDate(last))/864e5);
   const greetings=n<=0?[

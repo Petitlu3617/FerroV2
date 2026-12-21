@@ -6,7 +6,7 @@ FERRO est une application web de suivi sportif installable sur téléphone (PWA)
 
 - **Musculation** : séances, historique, records, supersets, programmes, courbes et estimation du 1RM.
 - **Programmes personnalisés** : objectifs, niveau, fréquence et matériel disponible.
-- **Coach kangourou** : mascotte unique (la même pour tout le monde, sans lien avec la morphologie) ; interventions pendant les séances, niveaux et XP.
+- **Coach kangourou** : mascotte unique, interventions discrètes pendant les séances.
 - **Souplesse** : objectifs (grand écart facial ou antéro-postérieur, toucher les orteils, squat profond, épaules/dos/posture et kicks), programme sans aucun matériel (au sol ou debout uniquement, même dehors), adapté à l'âge, au niveau, aux zones sensibles et au choix entre routine et variété.
 - **Autres activités** : course, vélo, natation et CrossFit.
 - **Suivi** : poids, mensurations, records, historique, chrono de repos (avec bip 5 s avant la fin, même écran verrouillé) et Tabata.

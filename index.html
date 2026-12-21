@@ -2352,7 +2352,7 @@ function renderHistorique(){
   const noms=[...new Set(all.map(s=>s.nom||'Séance'))];
   if(S.filtre&&!noms.includes(S.filtre))S.filtre='';
   const l=S.filtre?all.filter(s=>(s.nom||'Séance')===S.filtre):all;
-  let h=`<div><button class="link" data-act="tab" data-t="accueil">← Vue d'ensemble</button></div>${fProgressCard()}<div class="head"><div><h2>Historique des séances</h2><p class="sub">${l.length} séance${l.length>1?'s':''}. Touche une séance pour voir le détail.</p></div></div>
+  let h=`<div><button class="link" data-act="tab" data-t="accueil">← Vue d'ensemble</button></div><div class="head"><div><h2>Historique des séances</h2><p class="sub">${l.length} séance${l.length>1?'s':''}. Touche une séance pour voir le détail.</p></div></div>
     <div class="row"><label class="fld grow"><span>Afficher</span><select id="sel-filtre"><option value="">Toutes les séances</option>${noms.map(n=>`<option value="${esc(n)}"${n===S.filtre?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
     </div>
     <div class="list">${l.slice(0,S.histN).map(s=>{const t=sumS(s);return `<details class="s"><summary><span class="badge">${esc(tag(s.nom))}</span><div class="tx"><b>${esc(s.nom||'Séance')} · ${esc(dYear.format(toDate(s.date)))}${s.ouverte?' · en cours':''}</b><span>${t.ex} exercice${t.ex>1?'s':''} · ${t.n} série${t.n>1?'s':''}${s.duree?' · '+durTxt(s.duree):''}${t.n?' · '+kcalTxt(kcalSeance(s)):''}</span></div><span class="vol">${wvol(t.v)} ${wU()}</span></summary>
@@ -3759,7 +3759,7 @@ function mobDraw(){
 const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['record','Record'],['retour','Retour'],['repos','Repos'],['sleep','Endormi'],['muscu','Muscu'],['course','Course'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['echauffement','Échauffement']];
 function fMasc(m,stage){
   m=m||'idle';
-  const growth=stage||ferroProgress().stage;
+  const growth=stage||'base';
   // Une seule silhouette pour tout le monde : Ferro ne juge pas la morphologie.
   const labels={idle:'Ferro le kangourou, au repos',explain:'Ferro le kangourou explique',cheer:'Ferro le kangourou célèbre',record:'Ferro le kangourou célèbre un record',retour:'Ferro le kangourou accueille le retour',repos:'Ferro le kangourou se repose',sleep:'Ferro le kangourou dort',muscu:'Ferro le kangourou fait de la musculation',course:'Ferro le kangourou court',velo:'Ferro le kangourou fait du vélo',natation:'Ferro le kangourou nage',crossfit:'Ferro le kangourou fait du crossfit',souplesse:'Ferro le kangourou s’étire',echauffement:'Ferro le kangourou s’échauffe'};
   return `<img class="fm fm-${m} fm-stage-${growth}" src="assets/ferro-kangourou.svg" alt="${labels[m]||labels.idle}" loading="lazy" decoding="async">`;

@@ -220,7 +220,7 @@ button.item.onb-go{width:100%;text-align:start;font:inherit;color:inherit;cursor
 .qx{display:inline-grid;place-items:center;width:22px;height:22px;margin-inline-start:8px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink2);font:700 12px/1 inherit;vertical-align:2px;cursor:pointer;padding:0}
 .qx:hover{border-color:var(--lime);color:var(--ink)}
 .exs{max-width:520px;width:100%;max-height:88vh;overflow:auto;gap:14px}
-.exanim{position:relative;width:100%;aspect-ratio:3/2;border-radius:14px;background-color:#fff;background-repeat:no-repeat;background-size:200% 100%;animation:exflip 2.4s steps(1,end) infinite}
+.exanim{position:relative;width:100%;aspect-ratio:3/2;border-radius:14px;background-color:#fff;overflow:hidden}.exanim img{position:absolute;inset:0;width:200%;max-width:none;height:100%;object-fit:fill;animation:eximgflip 2.4s steps(1,end) infinite}.eximgerr{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;padding:16px;color:#555;background:#fff}.eximgerr[hidden]{display:none}@keyframes eximgflip{0%{transform:translateX(0)}50%{transform:translateX(-50%)}}
 @keyframes exflip{0%{background-position:0 0}50%{background-position:100% 0}}
 .exdot{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px}.exdot i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.25)}
 .exdot i:first-child{animation:exd1 2.4s steps(1,end) infinite}.exdot i:last-child{animation:exd2 2.4s steps(1,end) infinite}
@@ -4994,7 +4994,7 @@ function exoSheet(n){
   S.exoN=n; const st=fr?I.fr:T?T.st:I.en, er=fr?I.frE:T?T.er:I.enE;
   let el=$('#exsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="exsheet" hidden></div>'); el=$('#exsheet') }
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(I.nom)}"><div class="head"><div><h2>${esc(I.nom)}</h2><p class="sub">${esc(groupeTxt(I.nom))}</p></div><button class="btn sm" data-act="exo-close">Fermer</button></div>
-    ${I.img?`<div class="exanim" role="img" aria-label="Illustration de ${esc(I.nom)}" style="background-image:url('exos/${encodeURIComponent(I.img)}${I.img.toLowerCase().endsWith('.svg')?'':'.jpg'}')"><span class="exdot"><i></i><i></i></span></div>`: '<div class="exerr"><b>Illustration</b><span>Image à compléter pour cet exercice.</span></div>'}
+    ${I.img?`<div class="exanim" role="img" aria-label="Illustration de ${esc(I.nom)}"><img src="exos/${encodeURIComponent(I.img)}${I.img.toLowerCase().endsWith(".svg")?"":".jpg"}" alt="Mouvement : ${esc(I.nom)}" loading="eager" decoding="async" onerror="this.remove();this.parentElement.querySelector('.eximgerr').hidden=false"><span class="eximgerr" hidden>Illustration indisponible sur cet appareil.</span><span class="exdot"><i></i><i></i></span></div>`: '<div class="exerr"><b>Illustration</b><span>Image à compléter pour cet exercice.</span></div>'}
     <div class="exerr"><b>Muscles sollicités</b><span>${muscles(I.nom).map(([m,w])=>esc(m)+(w===1?' (principal)':' (secondaire)')).join(' · ')}</span></div>
     <div><div class="eyebrow">Exécution</div><ol class="exsteps">${st.map((x,k)=>`<li><b class="num">${k+1}</b><span${fr?'':' translate="no"'}>${esc(x)}</span></li>`).join('')}</ol></div>
     ${benchHtml(I)}

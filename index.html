@@ -2348,7 +2348,7 @@ function renderAccueil(){
 const METRICS_=()=>({max:['Charge ('+wU()+')',wU(),s=>wv(s.maxKg)],reps:['Répétitions (meilleure série)','reps',s=>s.maxReps],vol:['Volume ('+wU()+')',wU(),s=>Math.round(wLb()?s.vol/LB:s.vol)],e1:['1RM estimé ('+wU()+')',wU(),s=>wv(Math.round(s.e1*10)/10)]});
 function renderHistorique(){
   const el=$('#tab-historique'), all=realSessions().slice().reverse(), ex=index().ex;
-  if(!all.length){ el.innerHTML='<div><button class="link" data-act="tab" data-t="accueil">← Vue d\'ensemble</button></div>'+fProgressCard()+loadingOr("Tes séances terminées, tes courbes et tes records s'afficheront ici."); return }
+  if(!all.length){ el.innerHTML='<div><button class="link" data-act="tab" data-t="accueil">← Vue d\'ensemble</button></div>'+loadingOr("Tes séances terminées, tes courbes et tes records s'afficheront ici."); return }
   const noms=[...new Set(all.map(s=>s.nom||'Séance'))];
   if(S.filtre&&!noms.includes(S.filtre))S.filtre='';
   const l=S.filtre?all.filter(s=>(s.nom||'Séance')===S.filtre):all;

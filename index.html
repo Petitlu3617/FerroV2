@@ -3757,28 +3757,8 @@ function mobDraw(){
 }
 /* ---------- Ferro, le kangourou : une silhouette adaptée et une pose par situation ---------- */
 const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['record','Record'],['retour','Retour'],['repos','Repos'],['sleep','Endormi'],['muscu','Muscu'],['course','Course'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['echauffement','Échauffement']];
-function ferroProgress(){
-  const xp=Math.max(0,Math.floor(Number(R.reg.ferroXP)||0));
-  const level=Math.floor(xp/100)+1, within=xp%100;
-  const stage=level>=8?'elite':level>=4?'trained':'base';
-  const names=level>=8?'Athlète confirmé':level>=4?'Kangourou entraîné':'Jeune kangourou';
-  const dates=[...new Set(realSessions().map(x=>x.date).concat(Object.values(R.activites||{}).map(x=>x.date)).filter(Boolean))].sort().reverse();
-  let streak=0, expected=new Date(); expected.setHours(0,0,0,0);
-  const todayKey=today(), yesterday=new Date(expected.getTime()-86400000).toISOString().slice(0,10);
-  if(dates[0]!==todayKey&&dates[0]!==yesterday) expected=null;
-  else if(dates[0]===yesterday) expected=new Date(expected.getTime()-86400000);
-  if(expected) for(const d of dates){const key=expected.toISOString().slice(0,10);if(d!==key)break;streak++;expected=new Date(expected.getTime()-86400000)}
-  return {xp,level,within,stage,names,streak};
-}
-function ferroAward(sessionId,sets){
-  R.reg.ferroAwarded=R.reg.ferroAwarded||[];
-  if(R.reg.ferroAwarded.includes(sessionId))return 0;
-  const gain=20+Math.min(20,Math.floor(Math.max(0,sets)/5));
-  R.reg.ferroAwarded.push(sessionId);
-  R.reg.ferroXP=Math.max(0,Math.floor(Number(R.reg.ferroXP)||0))+gain;
-  saveReg();
-  return gain;
-}
+function ferroProgress(){return {stage:'base'};}
+function ferroAward(){return 0;}
 function fMasc(m,stage){
   m=m||'idle';
   const growth=stage||ferroProgress().stage;
@@ -3945,11 +3925,7 @@ function fGoalCard(){
   return `<div class="card ferro-goal"><div class="head"><div><div class="eyebrow">Objectif physique</div><h3>${b.type==='perte'?'Perte de poids':'Prise de muscle'}</h3></div><b>${pct} %</b></div><p class="small muted">${fmt(now)} → ${fmt(b.cible)} ${wU()} · ${lab}</p><div class="ferro-xp-track"><i style="width:${pct}%"></i></div><p class="small muted">Cet objectif évolue séparément du niveau XP de Ferro.</p></div>`;
 }
 /* Carte de progression (niveau, XP) : affichée dans l'historique, pas sur l'accueil. */
-function fProgressCard(){
-  if(!fOn()||!S.loaded)return '';
-  const p=ferroProgress();
-  return `<div class="card ferro-progress"><div class="ferro-progress-top">${fMasc(p.stage==='elite'?'record':p.stage==='trained'?'muscu':'idle',p.stage)}<div class="ferro-progress-info"><div class="eyebrow">Progression sportive de Ferro</div><h3>Niveau ${p.level} · ${p.names}</h3><div class="ferro-xp-line"><b>${p.within} / 100 XP</b><span>${p.xp} XP au total</span></div><div class="ferro-xp-track"><i style="width:${p.within}%"></i></div><p class="small muted">${p.streak? '🔥 '+p.streak+' jour'+(p.streak>1?'s':'')+' de régularité':'Chaque séance fait grandir Ferro.'}</p></div></div></div>`;
-}
+function fProgressCard(){return '';}
 function fAccueil(l,acts){
   if(!fOn()||!S.loaded)return '';
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];

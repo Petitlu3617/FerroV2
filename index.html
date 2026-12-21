@@ -4961,10 +4961,18 @@ setTimeout(()=>{ try{ if(EXO_TXL.includes(LANG))exoTxLoad(LANG) }catch(e){} },40
 function exoLibraryRender(q=''){
   const el=$('#exolib-list'); if(!el)return;
   const term=na(q);
-  const items=Array.from(EXO_INFO.values()).filter(I=>!term||na(I.nom).includes(term)).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
-  el.innerHTML=items.map(I=>`<button type="button" class="item" data-act="exo-lib-pick" data-n="${esc(I.nom)}" style="width:100%;text-align:left;display:flex;align-items:center;gap:10px">
-    ${I.img?`<img src="exos/${encodeURIComponent(I.img)}${I.img.toLowerCase().endsWith('.svg')?'':'.jpg'}" alt="" loading="lazy" style="width:58px;height:48px;object-fit:contain;border-radius:8px;background:var(--card2)" onerror="this.style.visibility='hidden'">`:'<span style="width:58px;height:48px;display:grid;place-items:center;text-align:center;padding:3px;font-size:10px;color:var(--muted);background:var(--card2);border-radius:8px">Illustration à ajouter</span>'}
-    <span><b>${esc(I.nom)}</b><small style="display:block;color:var(--muted)">${esc(groupeTxt(I.nom))}</small></span></button>`).join('')||'<p class="small muted">Aucun exercice trouvé.</p>';
+  const items=Array.from(EXO_INFO.values()).filter(I=>!term||na(I.nom).includes(term)||na(groupeTxt(I.nom)).includes(term)).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+  el.innerHTML=items.map(I=>{
+    const src=I.img?`exos/${encodeURIComponent(I.img)}${I.img.toLowerCase().endsWith('.svg')?'':'.jpg'}`:null;
+    const ms=muscles(I.nom).map(([m,w])=>m).join(' · ');
+    return `<button type="button" class="item" data-act="exo-lib-pick" data-n="${esc(I.nom)}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:10px">
+      <span style="width:76px;height:68px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:var(--card2)">
+        ${src?`<img src="${src}" alt="Illustration de ${esc(I.nom)}" loading="lazy" style="width:100%;height:100%;object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.hidden=false">`:''}
+        <span ${src?'hidden':''} style="font-size:10px;color:var(--muted);text-align:center;padding:4px">Image indisponible</span>
+      </span>
+      <span style="min-width:0;display:grid;gap:4px"><b>${esc(I.nom)}</b><small style="color:var(--muted)">${esc(ms)}</small><small style="color:var(--lime,#777);font-weight:600">Voir la fiche →</small></span>
+    </button>`;
+  }).join('')||'<p class="small muted">Aucun exercice trouvé.</p>';
 }
 function openExoLibrary(){
   let el=$('#exolib'); if(!el){document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="exolib" hidden><div class="card exs"><div class="head"><div><h2>Bibliothèque d’exercices</h2><p class="sub">${EXO_INFO.size} exercices · ${Array.from(EXO_INFO.values()).filter(I=>!I.img).length} illustrations à ajouter</p></div><button class="btn sm" data-act="exo-lib-close">Fermer</button></div><input id="exolib-search" type="search" placeholder="Rechercher un exercice…" autocomplete="off"><div id="exolib-list" style="display:grid;gap:7px;margin-top:12px"></div></div></div>');el=$('#exolib')}
@@ -4986,7 +4994,8 @@ function exoSheet(n){
   S.exoN=n; const st=fr?I.fr:T?T.st:I.en, er=fr?I.frE:T?T.er:I.enE;
   let el=$('#exsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="exsheet" hidden></div>'); el=$('#exsheet') }
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(I.nom)}"><div class="head"><div><h2>${esc(I.nom)}</h2><p class="sub">${esc(groupeTxt(I.nom))}</p></div><button class="btn sm" data-act="exo-close">Fermer</button></div>
-    ${I.img?`<div class="exanim" role="img" aria-label="Position de départ et position d'arrivée" style="background-image:url('exos/${encodeURIComponent(I.img)}${I.img.toLowerCase().endsWith('.svg')?'':'.jpg'}')"><span class="exdot"><i></i><i></i></span></div>`:''}
+    ${I.img?`<div class="exanim" role="img" aria-label="Illustration de ${esc(I.nom)}" style="background-image:url('exos/${encodeURIComponent(I.img)}${I.img.toLowerCase().endsWith('.svg')?'':'.jpg'}')"><span class="exdot"><i></i><i></i></span></div>`: '<div class="exerr"><b>Illustration</b><span>Image à compléter pour cet exercice.</span></div>'}
+    <div class="exerr"><b>Muscles sollicités</b><span>${muscles(I.nom).map(([m,w])=>esc(m)+(w===1?' (principal)':' (secondaire)')).join(' · ')}</span></div>
     <div><div class="eyebrow">Exécution</div><ol class="exsteps">${st.map((x,k)=>`<li><b class="num">${k+1}</b><span${fr?'':' translate="no"'}>${esc(x)}</span></li>`).join('')}</ol></div>
     ${benchHtml(I)}
     <div class="exerr"><b>Erreur fréquente</b><span${fr?'':' translate="no"'}>${esc(er)}</span></div>

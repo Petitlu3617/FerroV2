@@ -5264,6 +5264,7 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='exolib-group'){exoLibraryRender($('#exolib-search')?.value||'',t.value);return}
   if(t.dataset.f){ if(readSet(+t.dataset.i,+t.dataset.j))saveCur() }
   else if(t.id==='f-date'){ if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)){cur.date=t.value;saveCur();renderEditor()} else t.value=cur.date }
   else if(t.id==='f-nom'){ cur.nom=t.value.trim(); touched=true; if(cur.exos.length)saveCur(); renderEditor() }

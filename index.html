@@ -4960,10 +4960,11 @@ function exoTxLoad(l){
 }
 setTimeout(()=>{ try{ if(EXO_TXL.includes(LANG))exoTxLoad(LANG) }catch(e){} },4000);
 /* ---------- Réglage d'inclinaison du banc dans les fiches ---------- */
-function exoLibraryRender(q=''){
+function exoLibraryRender(q='',group=''){
   const el=$('#exolib-list'); if(!el)return;
   const term=na(q);
-  const items=Array.from(EXO_INFO.values()).filter(I=>!term||na(I.nom).includes(term)||na(groupeTxt(I.nom)).includes(term)).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+  const items=Array.from(EXO_INFO.values()).filter(I=>(!term||na(I.nom).includes(term)||na(groupeTxt(I.nom)).includes(term))&&(!group||muscles(I.nom).some(([m])=>m===group))).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'));
+  const count=$('#exolib-count'); if(count)count.textContent=items.length+' exercice'+(items.length>1?'s':'')+' affiché'+(items.length>1?'s':'')+' sur '+EXO_INFO.size;
   el.innerHTML=items.map(I=>{
     const src=I.img?`exos/${encodeURIComponent(I.img)}${I.img.toLowerCase().endsWith('.svg')?'':'.jpg'}`:null;
     const ms=muscles(I.nom).map(([m,w])=>m).join(' · ');
@@ -4977,8 +4978,8 @@ function exoLibraryRender(q=''){
   }).join('')||'<p class="small muted">Aucun exercice trouvé.</p>';
 }
 function openExoLibrary(){
-  let el=$('#exolib'); if(!el){document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="exolib" hidden><div class="card exs"><div class="head"><div><h2>Bibliothèque d’exercices</h2><p class="sub">${EXO_INFO.size} exercices · ${Array.from(EXO_INFO.values()).filter(I=>!I.img).length} illustrations à ajouter</p></div><button class="btn sm" data-act="exo-lib-close">Fermer</button></div><input id="exolib-search" type="search" placeholder="Rechercher un exercice…" autocomplete="off"><div id="exolib-list" style="display:grid;gap:7px;margin-top:12px"></div></div></div>');el=$('#exolib')}
-  el.hidden=false; const inp=$('#exolib-search'); inp.value=''; exoLibraryRender(''); inp.focus();
+  let el=$('#exolib'); if(!el){document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="exolib" hidden><div class="card exs"><div class="head"><div><h2>Bibliothèque d’exercices</h2><p class="sub">${EXO_INFO.size} exercices · ${Array.from(EXO_INFO.values()).filter(I=>!I.img).length} illustrations à ajouter</p></div><button class="btn sm" data-act="exo-lib-close">Fermer</button></div><input id="exolib-search" type="search" placeholder="Rechercher un exercice…" autocomplete="off"><select id="exolib-group" aria-label="Filtrer par groupe musculaire" style="margin-top:8px"><option value="">Tous les groupes musculaires</option><option value="Pectoraux">Pectoraux</option><option value="Dos">Dos</option><option value="Épaules">Épaules</option><option value="Biceps">Biceps</option><option value="Triceps">Triceps</option><option value="Avant-bras">Avant-bras</option><option value="Trapèzes">Trapèzes</option><option value="Quadriceps">Quadriceps</option><option value="Ischios">Ischios</option><option value="Fessiers">Fessiers</option><option value="Adducteurs">Adducteurs</option><option value="Mollets">Mollets</option><option value="Abdominaux">Abdominaux</option><option value="Lombaires">Lombaires</option><option value="Autres">Autres</option></select><p id="exolib-count" class="small muted" aria-live="polite" style="margin:8px 0 0"></p><div id="exolib-list" style="display:grid;gap:7px;margin-top:8px"></div></div></div>');el=$('#exolib')}
+  el.hidden=false; const inp=$('#exolib-search'); inp.value=''; const grp=$('#exolib-group'); if(grp)grp.value=''; exoLibraryRender('',''); inp.focus();
 }
 const BENCH={"press": {"h": "Inclinaison du banc", "a": [[15, "Le haut des pectoraux travaille déjà plus, sans trop solliciter les épaules. Bon choix si elles sont sensibles."], [30, "Le meilleur réglage pour cibler le haut des pectoraux.", 1], [45, "Les épaules (deltoïdes avant) prennent une grosse part du travail. Prévois une charge plus légère."]]}, "fly": {"h": "Inclinaison du banc", "a": [[0, "Banc plat : tout le pectoral travaille.", 1], [15, "Léger accent sur le haut des pectoraux."], [30, "Cible bien le haut des pectoraux. Prends des haltères un peu plus légers."]]}, "curl": {"h": "Inclinaison du banc", "a": [[60, "Plus facile, les épaules sont à l'aise. Idéal pour découvrir l'exercice."], [45, "Le réglage classique : bel étirement des bras sans gêner les épaules.", 1], [30, "Étirement maximal, donc plus dur : baisse la charge. À éviter si l'avant des épaules tire."]]}, "decl": {"h": "Déclinaison du banc", "a": [[-15, "Le bas des pectoraux est bien ciblé et l'installation reste simple.", 1], [-30, "Accent plus fort sur le bas des pectoraux, mais la tête est plus basse : évite si tu as vite la tête qui tourne."]]}, "sh": {"h": "Angle du dossier (si tu le fais assis)", "a": [[90, "Dossier droit : les épaules font tout le travail, mais attention à ne pas cambrer le bas du dos."], [80, "Le plus confortable : le dos est soutenu et les épaules restent la cible.", 1], [60, "Le haut des pectoraux participe davantage : ça devient un mélange épaules et pectoraux."]]}}, BENCH_EXO=new Map(Object.entries({"Développé incliné": "press", "Développé incliné haltères": "press", "Écarté haltères": "fly", "Curl incliné": "curl", "Curl marteau incliné": "curl", "Développé décliné": "decl", "Développé militaire haltères": "sh", "Développé Arnold": "sh"}).map(([k,v])=>[na(k),v]));
 const BENCH_TIP="Pas de graduation sur ton banc ? Pose ton téléphone à plat sur le dossier et lis l'angle avec une appli de niveau.", BENCH_REC="Conseillé";
@@ -5293,7 +5294,8 @@ document.addEventListener('change',e=>{
   else if(t.id==='r-import'){ const f=t.files&&t.files[0]; if(!f)return; if(f.size>20*1024*1024){toast("Fichier trop volumineux (20 Mo maximum). Tes données actuelles n'ont pas été modifiées.");t.value='';return} const r=new FileReader(); r.onload=()=>importBackup(String(r.result||'')); r.onerror=()=>toast("Impossible de lire ce fichier."); r.readAsText(f); t.value='' }
 });
 document.addEventListener('input',e=>{
-  if(e.target.id==='exolib-search'){exoLibraryRender(e.target.value);return}
+  if(e.target.id==='exolib-search'){exoLibraryRender(e.target.value,$('#exolib-group')?.value||'');return}
+  if(e.target.id==='exolib-group'){exoLibraryRender($('#exolib-search')?.value||'',e.target.value);return}
 
   const t=e.target;
   if(t.id==='c-bg'||t.id==='c-ink'||t.id==='c-acc'){ const c=readColors(); applyTheme(c); const w=$('#c-warn'); if(w)w.hidden=contrast(c.bg,c.ink)>=4; return } if(!t.dataset||!t.dataset.f)return; const i=+t.dataset.i,j=+t.dataset.j, b=t.closest('.set')&&t.closest('.set').querySelector('.dl'); if(!b)return;

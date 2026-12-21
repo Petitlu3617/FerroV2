@@ -2339,6 +2339,7 @@ function renderAccueil(){
   S.det.rep=`<div class="card"><div><h2>Répartition du volume</h2><p class="sub">Points par groupe musculaire · ${lastN.length} dernières séances</p></div>
     <div class="split">${ge.map(([n,c])=>`<span>${esc(n)}</span><span class="tr"><i style="width:${c/gm*100}%"></i></span><b>${fmt(c)}</b>`).join('')}</div>
     <p class="small muted" style="margin:0">1 point par série pour le muscle principal, ½ point pour chaque muscle secondaire (ex. dips : triceps 1, pecs ½, épaules ½).</p></div>`;
+  h+=`<div class="card"><div class="head"><div><h2>Bibliothèque d’exercices</h2><p class="sub">Retrouve tous les exercices, leurs groupes musculaires et leurs fiches explicatives.</p></div></div><button class="btn lime" type="button" data-act="exo-library" style="width:100%">Ouvrir la bibliothèque complète · ${EXO_INFO.size} exercices</button></div>`;
   h+=smBilanCard();
   el.innerHTML=h;
   { const ds=$('#volsheet'); if(ds&&!ds.hidden&&S.detOpen)smDetFill() }
@@ -5066,7 +5067,7 @@ const ACT={
   'exo-close':()=>{ const el=$('#exsheet'); if(el)el.hidden=true },
   'exo-library':()=>openExoLibrary(),
   'exo-lib-close':()=>{const el=$('#exolib');if(el)el.hidden=true},
-  'exo-lib-pick':b=>{const el=$('#exolib');if(el)el.hidden=true;const inp=$('#f-exo');if(inp){inp.value=b.dataset.n;inp.focus()}},
+  'exo-lib-pick':b=>{const inp=$('#f-exo');if(inp){const el=$('#exolib');if(el)el.hidden=true;inp.value=b.dataset.n;inp.focus()}else{const el=$('#exolib');if(el)el.hidden=true;exoSheet(b.dataset.n)}},
 
   'mob-r':b=>{ S.mobR=[cur.id,b.dataset.r]; renderEditor() },
   'mob-go':b=>mobOpen(b.dataset.r||'gen'),

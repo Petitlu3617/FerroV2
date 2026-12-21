@@ -1,5 +1,5 @@
 /* Ferro : fonctionne hors connexion après la première ouverture */
-const CACHE='ferro-v2-cache-v95';
+const CACHE='ferro-v2-cache-v96';
 const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png','./assets/ferro-kangourou.svg'];
 
 async function cacheExerciseImages(cache){
@@ -10,7 +10,7 @@ async function cacheExerciseImages(cache){
     const marker='const EXO_INFO=new Map(`';
     const start=html.indexOf(marker);
     if(start<0)return;
-    const from=start+marker.length, end=html.indexOf('`);',from);
+    const from=start+marker.length, end=html.indexOf('`.split',from);
     if(end<0)return;
     const refs=new Set();
     for(const line of html.slice(from,end).split('\n')){

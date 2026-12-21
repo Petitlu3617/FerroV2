@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+<rect width="900" height="520" rx="28" fill="#f4f5f6"/>
+<g stroke="#25282b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M105 390 H795" stroke="#777" stroke-width="9"/>
+<path d="M610 390 V285 H795 V390" stroke="#777" stroke-width="12"/>
+<path d="M170 385 L250 385 L250 420" stroke="#25282b"/>
+<path d="M250 385 L355 385" stroke="#25282b"/>
+<circle cx="185" cy="285" r="31" fill="#f0bd91"/>
+<path d="M210 310 L330 345 L470 345 L610 285" />
+<path d="M330 345 L270 390"/>
+<path d="M470 345 L560 285 L610 285"/>
+<path d="M610 285 L660 285"/>
+<path d="M250 385 L340 385"/>
+<path d="M340 385 L410 385"/>
+<path d="M610 285 L665 285"/>
+</g>
+<g fill="#f08a24"><circle cx="185" cy="285" r="13"/><path d="M330 333 L470 333 L610 273 L625 294 L475 362 L330 362 Z"/></g>
+<g fill="#25282b" font-family="Arial,sans-serif" font-weight="700" font-size="27"><text x="450" y="75" text-anchor="middle">GAINAGE COPENHAGEN</text><text x="450" y="470" text-anchor="middle" font-size="20" font-weight="400">Pied du dessus sur le banc • Hanches levées • Corps aligné</text></g>
+</svg>

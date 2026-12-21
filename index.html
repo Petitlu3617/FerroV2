@@ -3757,8 +3757,6 @@ function mobDraw(){
 }
 /* ---------- Ferro, le kangourou : une silhouette adaptée et une pose par situation ---------- */
 const F_POSES=[['idle','Accueil'],['explain','Explique'],['cheer','Bravo'],['record','Record'],['retour','Retour'],['repos','Repos'],['sleep','Endormi'],['muscu','Muscu'],['course','Course'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['echauffement','Échauffement']];
-function ferroProgress(){return {stage:'base'};}
-function ferroAward(){return 0;}
 function fMasc(m,stage){
   m=m||'idle';
   const growth=stage||ferroProgress().stage;
@@ -3916,16 +3914,6 @@ function fRestCue(){
 }
 const fOn=()=>R.reg.masc!==false;
 const fSay=(m,html,sm)=>fOn()?`<div class="fm-say${sm?' sm':''}">${fMasc(m)}<div class="fm-bub">${html}</div></div>`:`<p style="margin:0">${html}</p>`;
-function fGoalCard(){
-  const b=R.reg.but; if(!b||!(b.depart>0)||!(b.cible>0))return '';
-  const list=Object.values(R.mesures||{}).filter(x=>x&&x.date).sort((a,c)=>a.date<c.date?-1:1);
-  const cur=lastOf(list,b.m), now=cur&&typeof cur[b.m]==='number'?cur[b.m]:b.depart;
-  const total=Math.abs(b.cible-b.depart)||1, done=b.type==='perte'?b.depart-now:now-b.depart;
-  const pct=Math.max(0,Math.min(100,Math.round(done/total*100))), lab=b.m==='mm'?'masse musculaire':'poids';
-  return `<div class="card ferro-goal"><div class="head"><div><div class="eyebrow">Objectif physique</div><h3>${b.type==='perte'?'Perte de poids':'Prise de muscle'}</h3></div><b>${pct} %</b></div><p class="small muted">${fmt(now)} → ${fmt(b.cible)} ${wU()} · ${lab}</p><div class="ferro-xp-track"><i style="width:${pct}%"></i></div><p class="small muted">Cet objectif évolue séparément du niveau XP de Ferro.</p></div>`;
-}
-/* Carte de progression (niveau, XP) : affichée dans l'historique, pas sur l'accueil. */
-function fProgressCard(){return '';}
 function fAccueil(l,acts){
   if(!fOn()||!S.loaded)return '';
   const ds=l.map(x=>x.date).concat(acts.map(a=>a.date)).filter(Boolean).sort(), last=ds[ds.length-1];
@@ -5106,8 +5094,8 @@ const ACT={
     const awardEligible=!editOld;
     if(cur.ouverte&&cur.debut)cur.duree=Math.round((Date.now()-cur.debut)/1000);
     cur.exos.forEach(e=>{ e.series=e.series.filter(isDone); if(e.warm){ e.warm=e.warm.filter(isDone); e.warm.forEach(w=>delete w.done); if(!e.warm.length)delete e.warm } }); cur.exos=keepExos(cur.exos,e=>e.series.length>0); delete cur.ouverte; cur.exos.forEach(e=>e.series.forEach(x=>{delete x.cible;delete x.done}));
-    const t=sumS(cur); if(!cur.exos.length)cur.note=''; saveCur(); const xpGain=t.n&&awardEligible?ferroAward(cur.id,t.n):0; let pr=false; try{ const r=lastRecord(); pr=!!(r&&r.date===cur.date) }catch(e){}
-    toast(t.n?`Séance enregistrée : ${t.n} série${t.n>1?'s':''}, ${wvol(t.v)} ${wU()}${cur.duree?', '+durTxt(cur.duree):''}, ${kcalTxt(kcalSeance(cur))}.${xpGain?' +'+xpGain+' XP pour Ferro.':''}`:'Séance vide, rien à enregistrer.');
+    const t=sumS(cur); if(!cur.exos.length)cur.note=''; saveCur(); let pr=false; try{ const r=lastRecord(); pr=!!(r&&r.date===cur.date) }catch(e){}
+    toast(t.n?`Séance enregistrée : ${t.n} série${t.n>1?'s':''}, ${wvol(t.v)} ${wU()}${cur.duree?', '+durTxt(cur.duree):''}, ${kcalTxt(kcalSeance(cur))}.`:'Séance vide, rien à enregistrer.');
     cur=blank(); touched=false; editOld=false; showTab(t.n?'accueil':'seance'); if(t.n)fCelebre(pr,t);
   },
   annuler:b=>{

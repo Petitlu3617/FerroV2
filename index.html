@@ -1871,11 +1871,11 @@ Squat|Quadriceps|Fessiers,Abdominaux
 Squat avant|Quadriceps|Fessiers,Abdominaux
 Squat gobelet|Quadriceps|Fessiers,Abdominaux
 Hack squat|Quadriceps|Fessiers
-Squat bulgare|Quadriceps|Fessiers
+Squat bulgare|Quadriceps|Fessiers,Adducteurs
 Pistol squat|Quadriceps|Fessiers,Abdominaux
 Presse à cuisses|Quadriceps|Fessiers
-Fentes|Quadriceps|Fessiers
-Fentes marchées|Quadriceps|Fessiers
+Fentes|Quadriceps|Fessiers,Adducteurs
+Fentes marchées|Quadriceps|Fessiers,Adducteurs
 Montées sur banc|Quadriceps|Fessiers
 Leg extension|Quadriceps|
 Leg curl|Ischios|
@@ -1898,12 +1898,12 @@ Relevés de jambes suspendu|Abdominaux|Avant-bras
 Roue abdominale|Abdominaux|Épaules
 Russian twist|Abdominaux|
 Mountain climbers|Abdominaux|Épaules
-Kettlebell swing à deux mains|Fessiers|Ischios,Lombaires,Abdominaux
+Kettlebell swing à deux mains|Fessiers|Ischios,Lombaires,Abdominaux,Épaules
 Marche du fermier|Avant-bras|Trapèzes,Abdominaux,Épaules
 Squat au poids du corps|Quadriceps|Fessiers
 Squat sauté|Quadriceps|Fessiers,Mollets
 Chaise contre le mur|Quadriceps|Fessiers
-Fentes arrière|Quadriceps|Fessiers
+Fentes arrière|Quadriceps|Fessiers,Adducteurs
 Fentes latérales|Quadriceps|Adducteurs,Fessiers
 Fentes sautées|Quadriceps|Fessiers,Mollets
 Pompes larges|Pectoraux|Épaules,Triceps
@@ -1916,7 +1916,7 @@ Tirage à la serviette|Dos|Biceps
 Superman|Lombaires|Fessiers,Dos
 Y-T-W au sol|Épaules|Dos,Trapèzes
 Curl à la serviette|Biceps|Avant-bras
-Pont fessier une jambe|Fessiers|Ischios
+Pont fessier une jambe|Fessiers|Ischios,Abdominaux
 Nordic curl|Ischios|
 Glissade ischios|Ischios|Fessiers
 Mollets une jambe|Mollets|
@@ -1942,7 +1942,7 @@ Abduction élastique|Fessiers|
 Low row|Dos|Biceps,Épaules
 Extension triceps corde|Triceps|
 Curl marteau incliné|Biceps|Avant-bras
-Swing kettlebell une main|Fessiers|Ischios,Lombaires,Abdominaux,Avant-bras
+Swing kettlebell une main|Fessiers|Ischios,Lombaires,Abdominaux,Avant-bras,Épaules
 Turkish get-up|Épaules|Abdominaux,Fessiers,Trapèzes
 Clean kettlebell|Fessiers|Quadriceps,Ischios,Trapèzes,Épaules
 Snatch kettlebell|Fessiers|Quadriceps,Ischios,Trapèzes,Épaules
@@ -1968,11 +1968,11 @@ Box jump|Quadriceps|Fessiers,Mollets,Abdominaux
 Pompes en équilibre|Épaules|Triceps
 Sumo deadlift high pull|Trapèzes|Fessiers,Quadriceps,Ischios,Adducteurs,Épaules
 Gainage copenhague|Adducteurs|Abdominaux
-Fentes statiques|Quadriceps|Fessiers
-Fentes croisées|Fessiers|Quadriceps,Adducteurs
-Fentes arrière genou levé|Quadriceps|Fessiers,Abdominaux
-Fentes arrière en déficit|Quadriceps|Fessiers
-Squat bulgare sauté|Quadriceps|Fessiers,Mollets
+Fentes statiques|Quadriceps|Fessiers,Adducteurs
+Fentes croisées|Fessiers|Quadriceps,Adducteurs,Abdominaux
+Fentes arrière genou levé|Quadriceps|Fessiers,Abdominaux,Adducteurs
+Fentes arrière en déficit|Quadriceps|Fessiers,Adducteurs
+Squat bulgare sauté|Quadriceps|Fessiers,Mollets,Adducteurs
 Squat cosaque|Adducteurs|Quadriceps,Fessiers
 Squat sumo au poids du corps|Quadriceps|Adducteurs,Fessiers`.trim().split('\n').map(l=>{const[n,p,s]=l.split('|');return{nom:n,m:[[p,1],...(s?s.split(',').map(x=>[x,.5]):[])]}});
 const CAT=new Map(CATALOG.map(e=>[na(e.nom),e.m]));

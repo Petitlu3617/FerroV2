@@ -20,6 +20,7 @@ Tractions australiennes|Túmbate bajo una barra baja, cuerpo recto, talones en e
 Tirage vertical|Siéntate con los muslos sujetos, agarre ancho en la barra. / Lleva la barra a la parte alta del pecho, pecho fuera. / Vuelve despacio hasta estirar los brazos.|Bajar la barra por detrás de la nuca.
 Tirage vertical prise serrée|Siéntate con agarre estrecho en el asa. / Tira hacia la parte alta del pecho, codos hacia abajo. / Vuelve despacio.|Echarte muy atrás para mover más peso.
 Tirage horizontal|Siéntate erguido, pies apoyados, brazos estirados. / Lleva el asa al abdomen juntando las escápulas. / Vuelve despacio hasta estirar los brazos.|Redondear la espalda o balancearte adelante y atrás.
+Rowing câble|Siéntate erguido, pies apoyados, brazos estirados. / Lleva el asa al abdomen juntando las escápulas. / Vuelve despacio hasta estirar los brazos.|Redondear la espalda o balancearte adelante y atrás.
 Rowing barre|Inclínate con la espalda recta, rodillas algo flexionadas. / Lleva la barra al ombligo, codos pegados. / Baja con control.|Redondear la espalda o incorporarte en cada repetición.
 Rowing haltère|Una rodilla y una mano en el banco, espalda recta. / Lleva la mancuerna a la cadera, codo pegado. / Baja despacio hasta estirar el brazo.|Girar el torso para subir la mancuerna.
 Rowing T-bar|Ponte a horcajadas sobre la barra, torso inclinado, espalda recta. / Lleva el agarre al pecho. / Baja con control.|Redondear la zona lumbar.
@@ -51,7 +52,7 @@ Curl poulie|Frente a la polea baja, barra en las manos. / Sube con los codos fij
 Curl concentré|Sentado, codo apoyado en la cara interna del muslo. / Sube la mancuerna hacia el hombro. / Baja despacio.|Mover el brazo.
 Curl inversé|De pie, agarre en pronación (palmas hacia abajo). / Sube la barra flexionando los brazos. / Baja despacio.|Doblar las muñecas.
 Curl poignets|Antebrazos sobre un banco, muñecas fuera del borde. / Sube la barra moviendo solo las muñecas. / Baja despacio.|Mover los antebrazos.
-Extension triceps|Túmbate, barra sobre la frente, brazos estirados. / Flexiona los codos para bajar la barra a la frente. / Estira los brazos.|Abrir los codos.
+Extension triceps|Frente a la polea alta, codos pegados. / Empuja la barra hacia abajo hasta estirar los brazos. / Vuelve a un ángulo recto.|Mover los codos o inclinarte encima.
 Extension triceps poulie|Frente a la polea alta, codos pegados. / Empuja la barra hacia abajo hasta estirar los brazos. / Vuelve a un ángulo recto.|Mover los codos o inclinarte encima.
 Barre au front|Túmbate, barra sujeta con los brazos estirados sobre el pecho. / Bájala a la frente flexionando los codos. / Estira los brazos.|Dejar que los codos se abran.
 Extension nuque|Sujeta una mancuerna con las dos manos por encima de la cabeza. / Bájala por detrás de la cabeza flexionando los codos. / Estira los brazos.|Abrir los codos o arquear la espalda.
@@ -68,7 +69,7 @@ Fentes|De pie, da un paso largo hacia delante. / Baja la rodilla trasera cerca d
 Fentes marchées|Haz una zancada hacia delante. / Sube llevando la pierna trasera adelante. / Sigue avanzando en cada paso.|Dar pasos demasiado cortos.
 Montées sur banc|Apoya todo el pie en el banco. / Sube empujando con ese pie, sin ayudarte con el otro. / Baja con control.|Impulsarte con la pierna de abajo.
 Leg extension|Siéntate bien atrás, rodillo sobre los tobillos. / Estira las piernas. / Baja despacio.|Lanzar el peso con un golpe.
-Leg curl|Rodillo detrás de los tobillos. / Flexiona las rodillas para llevar los talones a los glúteos. / Vuelve despacio.|Levantar la cadera.
+Leg curl|Sentado, muslos sujetos, rodillo detrás de los tobillos. / Flexiona las rodillas hacia abajo. / Vuelve despacio.|Dejar que vuelva demasiado rápido.
 Leg curl assis|Sentado, muslos sujetos, rodillo detrás de los tobillos. / Flexiona las rodillas hacia abajo. / Vuelve despacio.|Dejar que vuelva demasiado rápido.
 Leg curl couché|Túmbate boca abajo, rodillo detrás de los tobillos. / Lleva los talones hacia los glúteos. / Baja despacio.|Arquear la zona lumbar.
 Hip thrust|Parte alta de la espalda en un banco, barra sobre la cadera. / Sube la cadera hasta alinear hombros y rodillas. / Aprieta los glúteos arriba y baja.|Arquear la zona lumbar en lugar de apretar los glúteos.
@@ -88,7 +89,7 @@ Relevés de jambes suspendu|Cuélgate de la barra, cuerpo quieto. / Sube las pie
 Roue abdominale|De rodillas, manos en la rueda. / Rueda hacia delante manteniendo la espalda recta. / Vuelve contrayendo el abdomen.|Dejar que se hunda la zona lumbar.
 Russian twist|Sentado e inclinado atrás, pies en el aire si puedes. / Gira el torso hacia un lado. / Luego hacia el otro, con control.|Mover solo los brazos.
 Mountain climbers|En posición de flexión, brazos estirados. / Lleva una rodilla al pecho. / Alterna rápido.|Subir la cadera.
-Kettlebell swing|Kettlebell entre los pies, cadera atrás, espalda recta. / Lánzala hacia arriba con un golpe de cadera. / Deja que vuelva a pasar entre las piernas.|Subirla con los brazos o haciendo sentadilla.
+Kettlebell swing à deux mains|Kettlebell entre los pies, cadera atrás, espalda recta. / Lánzala hacia arriba con un golpe de cadera. / Deja que vuelva a pasar entre las piernas.|Subirla con los brazos o haciendo sentadilla.
 Marche du fermier|Un peso pesado en cada mano. / Camina erguido, hombros bajos, abdomen firme. / Da pasos cortos y regulares.|Inclinarte hacia un lado.
 Squat au poids du corps|Pies a la anchura de los hombros, brazos al frente. / Baja llevando la cadera atrás. / Sube empujando con los talones.|Levantar los talones.
 Squat sauté|Baja en sentadilla. / Salta lo más alto posible. / Aterriza suave, rodillas flexionadas.|Aterrizar con las piernas rígidas.

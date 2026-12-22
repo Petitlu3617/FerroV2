@@ -20,6 +20,7 @@ Tractions australiennes|Deite sob uma barra baixa, corpo reto, calcanhares no ch
 Tirage vertical|Sente com as coxas presas, pegada aberta na barra. / Puxe a barra até a parte de cima do peito, peito estufado. / Volte devagar até estender os braços.|Puxar a barra por trás da nuca.
 Tirage vertical prise serrée|Sente com pegada fechada no puxador. / Puxe até a parte de cima do peito, cotovelos para baixo. / Volte devagar.|Inclinar muito para trás para puxar mais peso.
 Tirage horizontal|Sente ereto, pés apoiados, braços estendidos. / Puxe o puxador até a barriga contraindo as escápulas. / Volte devagar até estender os braços.|Arredondar as costas ou balançar para a frente e para trás.
+Rowing câble|Sente ereto, pés apoiados, braços estendidos. / Puxe o puxador até a barriga contraindo as escápulas. / Volte devagar até estender os braços.|Arredondar as costas ou balançar para a frente e para trás.
 Rowing barre|Incline-se com as costas retas, joelhos levemente dobrados. / Puxe a barra até o umbigo, cotovelos junto ao corpo. / Desça com controle.|Arredondar as costas ou se endireitar a cada repetição.
 Rowing haltère|Um joelho e uma mão no banco, costas retas. / Puxe o halter até o quadril, cotovelo junto ao corpo. / Desça devagar até estender o braço.|Girar o tronco para subir o halter.
 Rowing T-bar|Fique sobre a barra, tronco inclinado, costas retas. / Puxe a pegada até o peito. / Desça com controle.|Arredondar a lombar.
@@ -51,7 +52,7 @@ Curl poulie|De frente para a polia baixa, barra nas mãos. / Suba com os cotovel
 Curl concentré|Sentado, cotovelo apoiado na parte interna da coxa. / Suba o halter até o ombro. / Desça devagar.|Mexer o braço.
 Curl inversé|Em pé, pegada pronada (palmas para baixo). / Flexione os braços para subir a barra. / Desça devagar.|Dobrar os punhos.
 Curl poignets|Antebraços num banco, punhos para fora da borda. / Suba a barra mexendo só os punhos. / Desça devagar.|Mexer os antebraços.
-Extension triceps|Deite, barra acima da testa, braços estendidos. / Dobre os cotovelos para descer a barra até a testa. / Estenda os braços.|Abrir os cotovelos.
+Extension triceps|De frente para a polia alta, cotovelos junto ao corpo. / Empurre a barra para baixo até estender os braços. / Volte ao ângulo reto.|Mexer os cotovelos ou se debruçar.
 Extension triceps poulie|De frente para a polia alta, cotovelos junto ao corpo. / Empurre a barra para baixo até estender os braços. / Volte ao ângulo reto.|Mexer os cotovelos ou se debruçar.
 Barre au front|Deite, barra com os braços estendidos acima do peito. / Desça até a testa dobrando os cotovelos. / Estenda os braços.|Deixar os cotovelos abrirem.
 Extension nuque|Segure um halter com as duas mãos acima da cabeça. / Desça atrás da cabeça dobrando os cotovelos. / Estenda os braços.|Abrir os cotovelos ou arquear as costas.
@@ -68,7 +69,7 @@ Fentes|Em pé, dê um passo largo à frente. / Desça o joelho de trás perto do
 Fentes marchées|Faça um afundo à frente. / Suba trazendo a perna de trás para a frente. / Continue avançando a cada passo.|Dar passos curtos demais.
 Montées sur banc|Apoie o pé inteiro no banco. / Suba empurrando com esse pé, sem ajuda do outro. / Desça com controle.|Dar impulso com a perna de baixo.
 Leg extension|Sente bem no fundo, rolo sobre os tornozelos. / Estenda as pernas. / Desça devagar.|Jogar o peso num tranco.
-Leg curl|Rolo atrás dos tornozelos. / Dobre os joelhos levando os calcanhares aos glúteos. / Volte devagar.|Levantar o quadril.
+Leg curl|Sentado, coxas presas, rolo atrás dos tornozelos. / Dobre os joelhos para baixo. / Volte devagar.|Deixar voltar rápido demais.
 Leg curl assis|Sentado, coxas presas, rolo atrás dos tornozelos. / Dobre os joelhos para baixo. / Volte devagar.|Deixar voltar rápido demais.
 Leg curl couché|Deite de bruços, rolo atrás dos tornozelos. / Leve os calcanhares em direção aos glúteos. / Desça devagar.|Arquear a lombar.
 Hip thrust|Parte de cima das costas num banco, barra sobre o quadril. / Suba o quadril até alinhar ombros e joelhos. / Contraia os glúteos em cima e desça.|Arquear a lombar em vez de contrair os glúteos.
@@ -88,7 +89,7 @@ Relevés de jambes suspendu|Pendure-se na barra, corpo parado. / Suba as pernas 
 Roue abdominale|Ajoelhado, mãos na roda. / Role para a frente mantendo as costas retas. / Volte contraindo o abdômen.|Deixar a lombar afundar.
 Russian twist|Sentado e inclinado para trás, pés no ar se conseguir. / Gire o tronco para um lado. / Depois para o outro, com controle.|Mexer só os braços.
 Mountain climbers|Em posição de flexão, braços estendidos. / Leve um joelho ao peito. / Alterne rápido.|Subir o quadril.
-Kettlebell swing|Kettlebell entre os pés, quadril para trás, costas retas. / Lance-a com um golpe de quadril. / Deixe-a voltar entre as pernas.|Subir com os braços ou agachando.
+Kettlebell swing à deux mains|Kettlebell entre os pés, quadril para trás, costas retas. / Lance-a com um golpe de quadril. / Deixe-a voltar entre as pernas.|Subir com os braços ou agachando.
 Marche du fermier|Um peso pesado em cada mão. / Caminhe ereto, ombros baixos, abdômen firme. / Dê passos curtos e regulares.|Inclinar para um lado.
 Squat au poids du corps|Pés na largura dos ombros, braços à frente. / Desça levando o quadril para trás. / Suba empurrando com os calcanhares.|Tirar os calcanhares do chão.
 Squat sauté|Desça em agachamento. / Salte o mais alto possível. / Aterrisse suave, joelhos dobrados.|Aterrissar com as pernas rígidas.

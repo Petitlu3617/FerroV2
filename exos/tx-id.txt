@@ -20,6 +20,7 @@ Tractions australiennes|Berbaring di bawah palang rendah, badan lurus, tumit di 
 Tirage vertical|Duduk dengan paha terkunci, pegangan lebar di palang. / Tarik palang ke dada atas, dada membusung. / Kembali perlahan sampai lengan lurus.|Menarik palang ke belakang leher.
 Tirage vertical prise serrée|Duduk dengan pegangan sempit. / Tarik ke dada atas, siku ke bawah. / Kembali perlahan.|Bersandar jauh ke belakang untuk menarik beban lebih berat.
 Tirage horizontal|Duduk tegak, kaki bertumpu, lengan lurus. / Tarik pegangan ke perut sambil merapatkan belikat. / Kembali perlahan sampai lengan lurus.|Membungkukkan punggung atau berayun maju-mundur.
+Rowing câble|Duduk tegak, kaki bertumpu, lengan lurus. / Tarik pegangan ke perut sambil merapatkan belikat. / Kembali perlahan sampai lengan lurus.|Membungkukkan punggung atau berayun maju-mundur.
 Rowing barre|Membungkuk dengan punggung lurus, lutut sedikit ditekuk. / Tarik barbel ke pusar, siku rapat. / Turunkan dengan terkendali.|Membungkukkan punggung atau berdiri tiap repetisi.
 Rowing haltère|Satu lutut dan satu tangan di bangku, punggung lurus. / Tarik dumbel ke pinggul, siku rapat. / Turunkan perlahan sampai lengan lurus.|Memutar badan untuk mengangkat dumbel.
 Rowing T-bar|Mengangkangi barbel, badan condong, punggung lurus. / Tarik pegangan ke dada. / Turunkan dengan terkendali.|Membungkukkan punggung bawah.
@@ -51,7 +52,7 @@ Curl poulie|Menghadap katrol bawah, batang di tangan. / Angkat dengan siku diam.
 Curl concentré|Duduk, siku menempel di paha bagian dalam. / Angkat dumbel ke bahu. / Turunkan perlahan.|Menggerakkan lengan atas.
 Curl inversé|Berdiri dengan pegangan overhand (telapak ke bawah). / Tekuk lengan untuk mengangkat barbel. / Turunkan perlahan.|Menekuk pergelangan.
 Curl poignets|Lengan bawah di bangku, pergelangan melewati tepi. / Angkat barbel hanya dengan pergelangan. / Turunkan perlahan.|Menggerakkan lengan bawah.
-Extension triceps|Berbaring, barbel di atas dahi, lengan lurus. / Tekuk siku untuk menurunkan barbel ke dahi. / Luruskan lengan.|Membuka siku.
+Extension triceps|Menghadap katrol atas, siku rapat. / Dorong batang ke bawah sampai lengan lurus. / Kembali ke sudut siku-siku.|Menggerakkan siku atau membungkuk di atasnya.
 Extension triceps poulie|Menghadap katrol atas, siku rapat. / Dorong batang ke bawah sampai lengan lurus. / Kembali ke sudut siku-siku.|Menggerakkan siku atau membungkuk di atasnya.
 Barre au front|Berbaring, barbel dengan lengan lurus di atas dada. / Turunkan ke dahi dengan menekuk siku. / Luruskan lengan.|Membiarkan siku terbuka.
 Extension nuque|Pegang satu dumbel dengan dua tangan di atas kepala. / Turunkan ke belakang kepala dengan menekuk siku. / Luruskan lengan.|Membuka siku atau melengkungkan punggung.
@@ -68,7 +69,7 @@ Fentes|Berdiri tegak dan melangkah lebar ke depan. / Turunkan lutut belakang men
 Fentes marchées|Lunge ke depan. / Berdiri sambil membawa kaki belakang ke depan. / Terus maju di setiap langkah.|Langkah terlalu pendek.
 Montées sur banc|Letakkan seluruh telapak kaki di bangku. / Naik dengan mendorong kaki itu, tanpa bantuan kaki lain. / Turun dengan terkendali.|Mendorong dengan kaki yang di bawah.
 Leg extension|Duduk ke belakang, bantalan di pergelangan kaki. / Luruskan kaki. / Turunkan perlahan.|Menendang beban ke atas.
-Leg curl|Bantalan di belakang pergelangan kaki. / Tekuk lutut untuk membawa tumit ke bokong. / Kembali perlahan.|Mengangkat pinggul.
+Leg curl|Duduk, paha terkunci, bantalan di belakang pergelangan kaki. / Tekuk lutut ke bawah. / Kembali perlahan.|Membiarkan beban kembali terlalu cepat.
 Leg curl assis|Duduk, paha terkunci, bantalan di belakang pergelangan kaki. / Tekuk lutut ke bawah. / Kembali perlahan.|Membiarkan beban kembali terlalu cepat.
 Leg curl couché|Berbaring telungkup, bantalan di belakang pergelangan kaki. / Tekuk tumit ke arah bokong. / Turunkan perlahan.|Melengkungkan punggung bawah.
 Hip thrust|Punggung atas di bangku, barbel di pinggul. / Dorong pinggul ke atas sampai bahu dan lutut sejajar. / Kencangkan bokong di atas, lalu turun.|Melengkungkan punggung bawah alih-alih mengencangkan bokong.
@@ -88,7 +89,7 @@ Relevés de jambes suspendu|Bergantung di palang, badan diam. / Angkat kaki ke d
 Roue abdominale|Berlutut dengan tangan di roda. / Gulirkan ke depan dengan punggung lurus. / Tarik kembali dengan mengencangkan perut.|Membiarkan punggung bawah melorot.
 Russian twist|Duduk bersandar ke belakang, kaki terangkat jika bisa. / Putar badan ke satu sisi. / Lalu ke sisi lain, dengan terkendali.|Hanya menggerakkan lengan.
 Mountain climbers|Posisi push-up, lengan lurus. / Tarik satu lutut ke dada. / Bergantian dengan cepat.|Pinggul naik.
-Kettlebell swing|Kettlebell di antara kaki, pinggul ke belakang, punggung lurus. / Ayunkan ke atas dengan hentakan pinggul. / Biarkan kembali berayun di antara kaki.|Mengangkat dengan lengan atau dengan squat.
+Kettlebell swing à deux mains|Kettlebell di antara kaki, pinggul ke belakang, punggung lurus. / Ayunkan ke atas dengan hentakan pinggul. / Biarkan kembali berayun di antara kaki.|Mengangkat dengan lengan atau dengan squat.
 Marche du fermier|Beban berat di tiap tangan. / Berjalan tegak, bahu turun, perut kencang. / Melangkah pendek dan teratur.|Condong ke satu sisi.
 Squat au poids du corps|Kaki selebar bahu, lengan ke depan. / Turun dengan pinggul ke belakang. / Berdiri dengan mendorong tumit.|Mengangkat tumit.
 Squat sauté|Turun squat. / Melompat setinggi mungkin. / Mendarat lembut, lutut ditekuk.|Mendarat dengan kaki lurus.

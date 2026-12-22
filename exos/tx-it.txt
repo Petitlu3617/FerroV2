@@ -20,6 +20,7 @@ Tractions australiennes|Sdraiati sotto una sbarra bassa, corpo dritto, talloni a
 Tirage vertical|Siediti con le cosce bloccate, presa larga sulla barra. / Porta la barra alla parte alta del petto, petto in fuori. / Torna lentamente a braccia tese.|Tirare la barra dietro la nuca.
 Tirage vertical prise serrée|Siediti con presa stretta sulla maniglia. / Tira verso la parte alta del petto, gomiti in basso. / Torna lentamente.|Inclinarsi molto indietro per tirare più carico.
 Tirage horizontal|Siediti dritto, piedi in appoggio, braccia tese. / Porta la maniglia all'addome stringendo le scapole. / Torna lentamente a braccia tese.|Incurvare la schiena o dondolare avanti e indietro.
+Rowing câble|Siediti dritto, piedi in appoggio, braccia tese. / Porta la maniglia all'addome stringendo le scapole. / Torna lentamente a braccia tese.|Incurvare la schiena o dondolare avanti e indietro.
 Rowing barre|Piegati in avanti con la schiena piatta, ginocchia leggermente piegate. / Porta il bilanciere all'ombelico, gomiti stretti. / Scendi controllando.|Incurvare la schiena o raddrizzarsi a ogni ripetizione.
 Rowing haltère|Un ginocchio e una mano sulla panca, schiena piatta. / Porta il manubrio all'anca, gomito stretto. / Scendi lentamente a braccio teso.|Ruotare il busto per sollevare il manubrio.
 Rowing T-bar|A cavalcioni del bilanciere, busto inclinato, schiena piatta. / Porta la maniglia al petto. / Scendi controllando.|Incurvare la zona lombare.
@@ -51,7 +52,7 @@ Curl poulie|Di fronte al cavo basso, barra in mano. / Fletti con i gomiti fermi.
 Curl concentré|Seduto, gomito contro l'interno della coscia. / Porta il manubrio verso la spalla. / Scendi lentamente.|Muovere il braccio.
 Curl inversé|In piedi, presa prona (palmi in giù). / Fletti le braccia per sollevare il bilanciere. / Scendi lentamente.|Piegare i polsi.
 Curl poignets|Avambracci su una panca, polsi oltre il bordo. / Solleva il bilanciere muovendo solo i polsi. / Scendi lentamente.|Muovere gli avambracci.
-Extension triceps|Sdraiati, bilanciere sopra la fronte, braccia tese. / Piega i gomiti per portare il bilanciere alla fronte. / Distendi le braccia.|Aprire i gomiti.
+Extension triceps|Di fronte al cavo alto, gomiti vicini al corpo. / Spingi la barra in basso fino a braccia tese. / Torna ad angolo retto.|Muovere i gomiti o sporgerti sopra.
 Extension triceps poulie|Di fronte al cavo alto, gomiti vicini al corpo. / Spingi la barra in basso fino a braccia tese. / Torna ad angolo retto.|Muovere i gomiti o sporgerti sopra.
 Barre au front|Sdraiati, bilanciere a braccia tese sopra il petto. / Portalo alla fronte piegando i gomiti. / Distendi le braccia.|Lasciar aprire i gomiti.
 Extension nuque|Tieni un manubrio con due mani sopra la testa. / Portalo dietro la testa piegando i gomiti. / Distendi le braccia.|Aprire i gomiti o inarcare la schiena.
@@ -68,7 +69,7 @@ Fentes|In piedi, fai un grande passo in avanti. / Porta il ginocchio posteriore 
 Fentes marchées|Fai un affondo in avanti. / Risali portando avanti la gamba dietro. / Continua ad avanzare a ogni passo.|Fare passi troppo corti.
 Montées sur banc|Appoggia tutto il piede sulla panca. / Sali spingendo con quel piede, senza aiutarti con l'altro. / Scendi controllando.|Darsi lo slancio con la gamba a terra.
 Leg extension|Siediti bene in fondo, rullo sulle caviglie. / Distendi le gambe. / Scendi lentamente.|Lanciare il peso con un colpo.
-Leg curl|Rullo dietro le caviglie. / Piega le ginocchia portando i talloni verso i glutei. / Torna lentamente.|Sollevare il bacino.
+Leg curl|Seduto, cosce bloccate, rullo dietro le caviglie. / Piega le ginocchia verso il basso. / Torna lentamente.|Lasciar tornare troppo in fretta.
 Leg curl assis|Seduto, cosce bloccate, rullo dietro le caviglie. / Piega le ginocchia verso il basso. / Torna lentamente.|Lasciar tornare troppo in fretta.
 Leg curl couché|Sdraiati a pancia in giù, rullo dietro le caviglie. / Porta i talloni verso i glutei. / Scendi lentamente.|Inarcare la zona lombare.
 Hip thrust|Parte alta della schiena su una panca, bilanciere sul bacino. / Solleva il bacino fino ad allineare spalle e ginocchia. / Contrai i glutei in alto, poi scendi.|Inarcare la zona lombare invece di contrarre i glutei.
@@ -88,7 +89,7 @@ Relevés de jambes suspendu|Appenditi alla sbarra, corpo fermo. / Solleva le gam
 Roue abdominale|In ginocchio, mani sulla ruota. / Rotola in avanti mantenendo la schiena piatta. / Torna contraendo gli addominali.|Lasciar cedere la zona lombare.
 Russian twist|Seduto e inclinato all'indietro, piedi sollevati se riesci. / Ruota il busto da un lato. / Poi dall'altro, controllando.|Muovere solo le braccia.
 Mountain climbers|In posizione di piegamento, braccia tese. / Porta un ginocchio al petto. / Alterna velocemente.|Sollevare il bacino.
-Kettlebell swing|Kettlebell tra i piedi, glutei indietro, schiena piatta. / Lanciala in avanti con un colpo d'anca. / Lasciala ripassare tra le gambe.|Sollevare con le braccia o facendo squat.
+Kettlebell swing à deux mains|Kettlebell tra i piedi, glutei indietro, schiena piatta. / Lanciala in avanti con un colpo d'anca. / Lasciala ripassare tra le gambe.|Sollevare con le braccia o facendo squat.
 Marche du fermier|Un peso pesante per mano. / Cammina dritto, spalle basse, addominali contratti. / Fai passi corti e regolari.|Inclinarsi da un lato.
 Squat au poids du corps|Piedi alla larghezza delle spalle, braccia in avanti. / Scendi portando i glutei indietro. / Risali spingendo sui talloni.|Staccare i talloni.
 Squat sauté|Scendi in squat. / Salta il più in alto possibile. / Atterra morbido, ginocchia piegate.|Atterrare a gambe rigide.

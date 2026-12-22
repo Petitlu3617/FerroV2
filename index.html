@@ -3746,7 +3746,7 @@ function mobDraw(){
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(x[1])}">
     <div class="head"><div><div class="eyebrow">${MOB.i+1} / ${n} · ${esc(MOB_BL[x[2]]||x[2]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
     <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
-    ${x[0]==='pause'?'<div class="sp-pause">Pause · respire et relâche</div>':(x[7]?'<div class="exanim" role="img" aria-label="Position de départ et position d\'arrivée" style="background-image:url(\'exos/'+x[7]+'.jpg\')"><span class="exdot"><i></i><i></i></span></div>':'')}
+    ${x[0]==='pause'?'<div class="sp-pause">Pause · respire et relâche</div>':(x[7]?'<div class="exanim" role="img" aria-label="Position de départ et position d\'arrivée"><img src="exos/'+x[7]+'.jpg" alt="" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()"><span class="eximgerr" hidden>Illustration indisponible sur cet appareil.</span><span class="exdot"><i></i><i></i></span></div>':'')}
     <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
     <p class="mob-txt">${esc(x[5])}</p>
     ${x[9]?`<p class="small muted" style="margin:0"><b>Pourquoi :</b> ${esc(x[9])}</p>`:''}
@@ -4997,7 +4997,7 @@ function exoSheet(n){
   S.exoN=n; const st=fr?I.fr:T?T.st:I.en, er=fr?I.frE:T?T.er:I.enE;
   let el=$('#exsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="exsheet" hidden></div>'); el=$('#exsheet') }
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(I.nom)}"><div class="head"><div><h2>${esc(I.nom)}</h2><p class="sub">${esc(groupeTxt(I.nom))}</p></div><button class="btn sm" data-act="exo-close">Fermer</button></div>
-    ${I.img?`<div class="exanim${dessin?' fixe':''}" role="img" aria-label="Illustration de ${esc(I.nom)}"><img src="exos/${encodeURIComponent(I.img)}${I.img.toLowerCase().endsWith(".svg")?"":".jpg"}" alt="Mouvement : ${esc(I.nom)}" loading="eager" decoding="async" onerror="this.remove();this.parentElement.querySelector('.eximgerr').hidden=false"><span class="eximgerr" hidden>Illustration indisponible sur cet appareil.</span>${dessin?'':'<span class="exdot"><i></i><i></i></span>'}</div>`: '<div class="exerr"><b>Illustration</b><span>Image à compléter pour cet exercice.</span></div>'}
+    ${I.img?`<div class="exanim${dessin?' fixe':''}" role="img" aria-label="Illustration de ${esc(I.nom)}"><img src="exos/${encodeURIComponent(I.img)}${I.img.toLowerCase().endsWith(".svg")?"":".jpg"}" alt="Mouvement : ${esc(I.nom)}" loading="eager" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()"><span class="eximgerr" hidden>Illustration indisponible sur cet appareil.</span>${dessin?'':'<span class="exdot"><i></i><i></i></span>'}</div>`: '<div class="exerr"><b>Illustration</b><span>Image à compléter pour cet exercice.</span></div>'}
     <div class="exerr"><b>Muscles sollicités</b><span>${muscles(I.nom).map(([m,w])=>esc(m)+(w===1?' (principal)':' (secondaire)')).join(' · ')}</span></div>
     <div><div class="eyebrow">Exécution</div><ol class="exsteps">${st.map((x,k)=>`<li><b class="num">${k+1}</b><span${fr?'':' translate="no"'}>${esc(x)}</span></li>`).join('')}</ol></div>
     ${benchHtml(I)}

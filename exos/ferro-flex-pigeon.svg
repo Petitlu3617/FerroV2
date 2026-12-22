@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150" role="img" aria-label="Pigeon — Jambe avant pliée sous le bassin, jambe arrière allongée">
+<rect width="100" height="150" rx="10" fill="#fafafa"/>
+<path d="M8 124 H92" stroke="#dedede" stroke-width="1.5"/>
+<g fill="none" stroke="#252525" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="42" cy="18" r="9" fill="#252525" stroke="none"/>
+<path d="M42 35 L42 60 L42 79 M42 60 L22 79 L12 96 M42 60 L65 78 L83 78 M42 79 L24 102 L12 102 M42 79 L70 102 L84 102"/>
+</g>
+<path d="M12 132 H88" stroke="#f07822" stroke-width="3" stroke-linecap="round"/>
+<text x="50" y="144" font-family="Arial,sans-serif" font-size="7" text-anchor="middle" fill="#333">Pigeon</text>
+</svg>

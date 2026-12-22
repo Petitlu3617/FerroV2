@@ -1,5 +1,5 @@
 /* Ferro : fonctionne hors connexion après la première ouverture */
-const CACHE='ferro-v2-cache-v106';
+const CACHE='ferro-v2-cache-v107';
 const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png','./assets/ferro-kangourou.svg'];
 
 async function cacheExerciseImages(cache){

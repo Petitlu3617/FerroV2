@@ -185,7 +185,7 @@ details.s .in{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
 .delta b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .delta .up{color:#2e7d4f} .delta .down{color:var(--danger)}
 details.t summary{cursor:pointer;color:var(--ink2);font-size:13px}
-.tw{overflow-x:auto}.rel th:first-child,.rel td:first-child{position:sticky;inset-inline-start:0;background:var(--card);z-index:1}.reld{display:flex;align-items:center;gap:10px}.reld .btn{min-width:40px;min-height:40px;padding:0 10px}
+.tw{overflow-x:auto}.rel th:first-child,.rel td:first-child{position:sticky;inset-inline-start:0;background:var(--card);z-index:1}.rel tbody tr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.rel tbody td{padding-top:14px;padding-bottom:14px}.reld{display:flex;align-items:center;gap:10px}.relm{display:none;position:relative;flex:none;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:var(--danger);cursor:pointer}.relm::before{content:'';position:absolute;inset:-12px}.relm::after{content:'';position:absolute;left:6px;right:6px;top:10px;height:2px;border-radius:1px;background:#fff}tr.relsel .relm{display:block;animation:relin .16s ease-out}@keyframes relin{from{transform:scale(0)}}@media (prefers-reduced-motion:reduce){tr.relsel .relm{animation:none}}
 table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:7px 12px 7px 0;border-top:1px solid var(--line);white-space:nowrap}
 th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:500;border-top:0}
@@ -611,6 +611,7 @@ Il apparaîtra ici|It will appear here|Aparecerá aquí|Apparirà qui|سيظهر
 Nouvelle mesure|New measurement|Nueva medida|Nuova misurazione|قياس جديد|新测量|नया माप|নতুন মাপ|Nova medida|Новый замер|Pengukuran baru
 Remplis seulement ce que tu as mesuré.|Only fill in what you measured.|Rellena solo lo que hayas medido.|Compila solo ciò che hai misurato.|املأ فقط ما قمت بقياسه.|只填写你测量过的项目。|सिर्फ़ वही भरो जो तुमने मापा है।|শুধু যা মেপেছ সেটুকু পূরণ করো।|Preencha só o que você mediu.|Заполни только то, что измерил.|Isi hanya yang kamu ukur.
 Enregistrer la mesure|Save measurement|Guardar medida|Salva misurazione|حفظ القياس|保存测量|माप सेव करें|মাপ সেভ করো|Salvar medida|Сохранить замер|Simpan pengukuran
+Appui long sur un relevé pour le supprimer.|Long-press a record to delete it.|Mantén pulsado un registro para eliminarlo.|Tieni premuta una rilevazione per eliminarla.|اضغط مطولًا على قياس لحذفه.|长按记录即可删除。|रिकॉर्ड मिटाने के लिए उसे देर तक दबाओ।|রেকর্ড মুছতে সেটি চেপে ধরো।|Toque e segure um registro para excluí-lo.|Удерживай запись, чтобы удалить её.|Tekan lama catatan untuk menghapusnya.
 Relevé supprimé.|Record deleted.|Registro eliminado.|Rilevazione eliminata.|تم حذف القياس.|记录已删除。|रिकॉर्ड मिटाया गया।|রেকর্ড মুছে ফেলা হয়েছে।|Registro excluído.|Запись удалена.|Catatan dihapus.
 Relevés|Records|Registros|Rilevazioni|القياسات المسجلة|记录|रिकॉर्ड|রেকর্ড|Registros|Записи|Catatan
 Poids|Weight|Peso|Peso|الوزن|体重|वज़न|ওজন|Peso|Вес|Berat
@@ -2551,8 +2552,8 @@ function renderCorps(){
   h+=`<div class="card"><div><h2>Évolution</h2><p class="sub">${ml}${mu?', en '+mesU(mu):''}</p></div>
     <div class="seg" role="group" aria-label="Mesure affichée">${MES.map(([k,l])=>`<button data-act="mes" data-m="${k}" aria-pressed="${k===mk}">${l}</button>`).join('')}</div>
     ${pts.length?`<div class="chart" id="ch-mes"></div>${deltaLine(pts,mesU(mu))}`:`<div class="small muted">Aucune mesure de ce type pour l'instant.</div>`}</div>
-    <div class="card"><div class="head"><h2>Relevés</h2></div><div class="tw"><table class="rel"><thead><tr><th>Date</th>${MES.map(m=>`<th>${m[1]}</th>`).join('')}</tr></thead><tbody>
-    ${list.slice().reverse().map(x=>`<tr><td><span class="reld"><button class="btn sm red" data-act="del-mes" data-id="${esc(x.date)}" aria-label="Supprimer">✕</button><span>${esc(dYear.format(toDate(x.date)))}</span></span></td>${MES.map(([k,,u])=>`<td>${typeof x[k]==='number'?fmt(mesV(u,x[k]))+(u?' '+mesU(u):''):'<span class="muted">·</span>'}</td>`).join('')}</tr>`).join('')}
+    <div class="card"><div class="head"><h2>Relevés</h2></div><p class="small muted" style="margin:0">Appui long sur un relevé pour le supprimer.</p><div class="tw"><table class="rel"><thead><tr><th>Date</th>${MES.map(m=>`<th>${m[1]}</th>`).join('')}</tr></thead><tbody>
+    ${list.slice().reverse().map(x=>`<tr><td><span class="reld"><button class="relm" data-act="del-mes" data-id="${esc(x.date)}" aria-label="Supprimer"></button><span>${esc(dYear.format(toDate(x.date)))}</span></span></td>${MES.map(([k,,u])=>`<td>${typeof x[k]==='number'?fmt(mesV(u,x[k]))+(u?' '+mesU(u):''):'<span class="muted">·</span>'}</td>`).join('')}</tr>`).join('')}
     </tbody></table></div></div>`;
   el.innerHTML=h; if(pts.length)drawChart($('#ch-mes'),pts,mesU(mu));
 }
@@ -5066,6 +5067,16 @@ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="tabsheet
   document.addEventListener('click',e=>{ if(e.target.id==='tabsheet'){ closeSheet(); return } if(navEditing()&&!e.target.closest('.nav')&&!e.target.closest('#tabsheet'))navEdit(false) });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&navEditing())navEdit(false) });
 })();
+/* Relevés : appui long sur une ligne pour faire apparaître le moins rouge (même geste que les onglets) */
+(()=>{ const box=$('#tab-corps'); let tm=null,x0=0,y0=0,fired=false;
+  const clear=()=>$$('.rel tr.relsel').forEach(r=>r.classList.remove('relsel'));
+  const pick=r=>{ clear(); r.classList.add('relsel'); const w=r.closest('.tw'); if(w)w.scrollLeft=0; try{navigator.vibrate&&navigator.vibrate(25)}catch(x){} };
+  box.addEventListener('pointerdown',e=>{ fired=false; clearTimeout(tm); const r=e.target.closest('.rel tbody tr'); if(!r||e.target.closest('.relm'))return; x0=e.clientX; y0=e.clientY; tm=setTimeout(()=>{ fired=true; pick(r) },500) });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>box.addEventListener(ev,()=>clearTimeout(tm)));
+  box.addEventListener('pointermove',e=>{ if(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10)clearTimeout(tm) });
+  box.addEventListener('contextmenu',e=>{ if(e.target.closest('.rel tbody tr'))e.preventDefault() });
+  document.addEventListener('click',e=>{ if(fired){ fired=false; return } if(!e.target.closest('.relm'))clear() });
+})();
 applyTabs();
 const ACT={
   'cmp-all':()=>{ S.cmpAll=!S.cmpAll; const y=window.scrollY; renderHistorique(); window.scrollTo(0,y) },
@@ -5242,7 +5253,7 @@ const ACT={
     R.prog={seances:coPlan(Object.assign({},R.reg.coach,{sessionStyle:R.reg.sessionStyle||'mixte'})).map(p=>({nom:p.nom,exos:p.exos.map(e=>{const o={nom:coExL(e.nom),series:e.series,reps:e.reps,kg:0}; if(e.ss)o.ss=true; return o})}))};
     saveProg(); toast("Programme enregistré : retrouve-le dans l'onglet Programme."); showTab('programme') },
   mes:b=>{S.mes=b.dataset.m;renderCorps()},
-  'del-mes':b=>{ if(!arm(b))return; delete R.mesures[b.dataset.id]; persist('mesures/'+b.dataset.id,null); renderCorps(); toast('Relevé supprimé.') },
+  'del-mes':b=>{ delete R.mesures[b.dataset.id]; persist('mesures/'+b.dataset.id,null); renderCorps(); toast('Relevé supprimé.') },
   obj:b=>{const v=Math.min(14,Math.max(0,(R.reg.obj||0)+ +b.dataset.d)); if(v)R.reg.obj=v; else delete R.reg.obj; saveReg(); renderTab()},
   't-panel':b=>{const p=$('#t-panel');p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));drawTimer(true)},
   son:b=>{ R.reg.son=b.dataset.s; saveReg(); audio(); try{ring(b.dataset.s)}catch(e){} drawTimer(true); if(S.tab==='reglages')renderReglages() },

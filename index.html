@@ -462,7 +462,50 @@ let LANG=(()=>{ try{ const l=localStorage.getItem('ferro-v2-lang'); if(l&&LOCS[l
   const n=String((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase(); return LOCS[n]?n:'en' })();
 const LOC=()=>LOCS[LANG];
 const LI={en:0,es:1,it:2,ar:3,zh:4,hi:5,bn:6,pt:7,ru:8,id:9}; // colonnes des tables : fr|en|es|it|ar|zh|hi|bn|pt|ru|id
-const DICT=new Map(); `Santé, confidentialité, partage|Health, privacy, sharing|Salud, privacidad, compartir|Salute, privacy, condivisione|الصحة والخصوصية والمشاركة|健康、隐私、分享|सेहत, गोपनीयता, शेयर|স্বাস্থ্য, গোপনীয়তা, শেয়ার|Saúde, privacidade, compartilhar|Здоровье, конфиденциальность, поделиться|Kesehatan, privasi, berbagi
+const DICT=new Map(); `Bâton le long du dos (contact tête, haut du dos, fessiers), genoux légèrement fléchis : penche le buste en reculant les fesses, puis remonte.|Stick along your back (touching head, upper back and glutes), knees slightly bent: lean forward by pushing your hips back, then come up.
+Depuis quatre pattes, ramène un genou derrière le poignet du même côté, tibia en diagonale, jambe arrière tendue : descends doucement le buste.|From all fours, bring one knee behind the wrist on the same side, shin at an angle, back leg straight: slowly lower your torso.
+Dos long, mains au sol de chaque côté du pied avant : penche-toi depuis les hanches.|Long back, hands on the floor on each side of the front foot: lean from the hips.
+La posture de référence du grand écart facial : adducteurs et ischios en même temps.|The key position for the middle split: adductors and hamstrings at the same time.
+La version debout du papillon : elle se fait partout, même sur un sol mouillé.|The standing version of the butterfly: doable anywhere, even on wet ground.
+Ne creuse pas le bas du dos : l'effort vient des fessiers.|Don't arch your lower back: the effort comes from the glutes.
+Ouvre la hanche, l'aine et le haut du dos en un seul mouvement : un classique des sports de combat.|Opens the hip, groin and upper back in a single move: a combat sports classic.
+À quatre pattes, lève un pied et attrape-le avec la main du même côté : rapproche doucement le talon des fesses.|On all fours, lift one foot and grab it with the hand on the same side: gently bring your heel toward your glutes.
+Allongé sur le côté, genou du dessous plié devant toi pour te stabiliser : monte la jambe du dessus vers le plafond et tiens-la derrière le genou.|Lying on your side, bottom knee bent in front of you for stability: raise the top leg toward the ceiling and hold it behind the knee.
+Debout, mains posées sur le bas du dos, doigts vers le bas : ramène doucement les coudes l'un vers l'autre derrière toi.|Standing, hands on your lower back, fingers down: gently bring your elbows toward each other behind you.
+Assis, plantes des pieds l'une contre l'autre, talons près du bassin : laisse les genoux descendre vers le sol, dos long.|Sitting, soles of your feet together, heels near your hips: let your knees sink toward the floor, long back.
+Temps tenu en squat profond, talons au sol (s)|Time held in a deep squat, heels down (s)
+côté droit|right side|lado derecho|lato destro|الجانب الأيمن|右侧|दायाँ तरफ़|ডান দিক|lado direito|правая сторона|sisi kanan
+côté gauche|left side|lado izquierdo|lato sinistro|الجانب الأيسر|左侧|बायाँ तरफ़|বাম দিক|lado esquerdo|левая сторона|sisi kiri
+Concentre-toi sur le côté droit.|Focus on the right side.|Concéntrate en el lado derecho.|Concentrati sul lato destro.|ركز على الجانب الأيمن.|专注右侧。|दाईं तरफ़ पर ध्यान दो।|ডান দিকে মন দাও।|Concentre-se no lado direito.|Сосредоточься на правой стороне.|Fokus pada sisi kanan.
+Concentre-toi sur le côté gauche.|Focus on the left side.|Concéntrate en el lado izquierdo.|Concentrati sul lato sinistro.|ركز على الجانب الأيسر.|专注左侧。|बाईं तरफ़ पर ध्यान दो।|বাম দিকে মন দাও।|Concentre-se no lado esquerdo.|Сосредоточься на левой стороне.|Fokus pada sisi kiri.
+Suivant ›|Next ›|Siguiente ›|Avanti ›|التالي ›|下一个 ›|अगला ›|পরের ›|Próximo ›|Далее ›|Berikutnya ›
+Pourquoi :|Why:|Por qué:|Perché:|لماذا:|原因：|क्यों:|কেন:|Por quê:|Зачем:|Kenapa:
+Fait →|Done →|Hecho →|Fatto →|تم →|完成 →|हो गया →|হয়েছে →|Feito →|Готово →|Selesai →
+Nouveau record|New record|Nuevo récord|Nuovo record|رقم قياسي جديد|新纪录|नया रिकॉर्ड|নতুন রেকর্ড|Novo recorde|Новый рекорд|Rekor baru
+Pompes scapulaires|Scapular push-ups
+Ouverture thoracique (open book)|Open book (upper back)
+Suspension passive|Passive hang
+Rotation thoracique (thread the needle)|Thread the needle (upper back)
+Amplitude progressive, buste stable.|Gradual range, stable torso.
+Bloc commun|Shared block
+Avant de commencer|Before you start
+Accueil|Welcome
+Bravo|Well done
+Endormi|Asleep
+Explique|Explaining
+Muscu|Lifting
+Squat profond tenu|Deep squat hold
+Squat profond|Deep squat
+Toucher ses orteils|Touch your toes
+Aucune douleur.|No pain.
+Zones sensibles (facultatif)|Sensitive areas (optional)
+Laisse FERRO choisir|Let FERRO choose
+Enregistrer|Save|Guardar|Salva|حفظ|保存|सेव करो|সেভ করো|Salvar|Сохранить|Simpan
+Comprendre|Understand
+Objectif souplesse|Flexibility goal
+Nouveau cycle|New cycle
+kcal (montre)|kcal (watch)
+Santé, confidentialité, partage|Health, privacy, sharing|Salud, privacidad, compartir|Salute, privacy, condivisione|الصحة والخصوصية والمشاركة|健康、隐私、分享|सेहत, गोपनीयता, शेयर|স্বাস্থ্য, গোপনীয়তা, শেয়ার|Saúde, privacidade, compartilhar|Здоровье, конфиденциальность, поделиться|Kesehatan, privasi, berbagi
 Ouvrir la bibliothèque complète|Open the full library|Abrir la biblioteca completa|Apri la libreria completa|فتح المكتبة الكاملة|打开完整动作库|पूरी लाइब्रेरी खोलो|পুরো লাইব্রেরি খোলো|Abrir a biblioteca completa|Открыть всю библиотеку|Buka perpustakaan lengkap
 À propos de Ferro|About Ferro|Acerca de Ferro|Informazioni su Ferro|حول Ferro|关于 Ferro|Ferro के बारे में|Ferro সম্পর্কে|Sobre o Ferro|О Ferro|Tentang Ferro
 Ferro est un carnet d'entraînement, pas un dispositif médical : ses programmes, conseils et estimations ne remplacent pas l'avis d'un professionnel de santé. Demande un avis avant de commencer si tu as une maladie, une blessure, si tu es enceinte ou si tu reprends après une longue pause. Arrête-toi en cas de douleur, de malaise ou d'essoufflement inhabituel.|Ferro is a training log, not a medical device: its programs, tips and estimates don't replace advice from a health professional. Ask for advice before you start if you have a condition or an injury, if you're pregnant, or if you're coming back after a long break. Stop if you feel pain, faintness or unusual shortness of breath.|Ferro es un diario de entrenamiento, no un dispositivo médico: sus programas, consejos y estimaciones no sustituyen la opinión de un profesional de la salud. Consulta antes de empezar si tienes una enfermedad o una lesión, si estás embarazada o si vuelves tras una pausa larga. Para si sientes dolor, mareo o una falta de aire inusual.|Ferro è un diario di allenamento, non un dispositivo medico: programmi, consigli e stime non sostituiscono il parere di un professionista sanitario. Chiedi un parere prima di iniziare se hai una malattia o un infortunio, se sei incinta o se riprendi dopo una lunga pausa. Fermati in caso di dolore, malore o fiato corto insolito.|Ferro سجل تدريب وليس جهازًا طبيًا: برامجه ونصائحه وتقديراته لا تغني عن رأي مختص صحي. استشر مختصًا قبل البدء إذا كنت تعاني مرضًا أو إصابة، أو كنتِ حاملًا، أو تعود بعد انقطاع طويل. توقف عند الشعور بألم أو إغماء أو ضيق تنفس غير معتاد.|Ferro 是训练记录工具，不是医疗设备：其计划、建议和估算不能代替专业医疗意见。如果你患病、受伤、怀孕或长期停训后恢复，请先咨询专业人士。如出现疼痛、头晕或异常气短，请立即停止。|Ferro एक ट्रेनिंग डायरी है, चिकित्सा उपकरण नहीं: इसके प्रोग्राम, सुझाव और अनुमान स्वास्थ्य विशेषज्ञ की सलाह की जगह नहीं लेते। अगर तुम्हें कोई बीमारी या चोट है, तुम गर्भवती हो या लंबे ब्रेक के बाद लौट रहे हो, तो शुरू करने से पहले सलाह लो। दर्द, चक्कर या असामान्य साँस फूलने पर रुक जाओ।|Ferro একটি প্রশিক্ষণ ডায়েরি, চিকিৎসা যন্ত্র নয়: এর প্রোগ্রাম, পরামর্শ ও অনুমান স্বাস্থ্য বিশেষজ্ঞের পরামর্শের বিকল্প নয়। কোনো রোগ বা আঘাত থাকলে, গর্ভবতী হলে বা দীর্ঘ বিরতির পর ফিরলে শুরুর আগে পরামর্শ নাও। ব্যথা, মাথা ঘোরা বা অস্বাভাবিক শ্বাসকষ্ট হলে থেমে যাও।|O Ferro é um diário de treino, não um dispositivo médico: seus programas, dicas e estimativas não substituem a orientação de um profissional de saúde. Peça orientação antes de começar se tiver uma doença ou lesão, se estiver grávida ou se estiver voltando após uma longa pausa. Pare se sentir dor, mal-estar ou falta de ar incomum.|Ferro — это дневник тренировок, а не медицинское изделие: его программы, советы и оценки не заменяют консультацию врача. Посоветуйся с врачом перед началом, если у тебя есть заболевание или травма, при беременности или после долгого перерыва. Остановись при боли, дурноте или необычной одышке.|Ferro adalah catatan latihan, bukan alat medis: program, saran, dan perkiraannya tidak menggantikan nasihat tenaga kesehatan. Mintalah nasihat sebelum mulai jika kamu punya penyakit atau cedera, sedang hamil, atau kembali setelah jeda panjang. Berhentilah jika terasa nyeri, pusing, atau sesak napas yang tidak biasa.
@@ -2071,7 +2114,7 @@ Le bas des pectoraux est bien ciblé et l'installation reste simple.|Targets the
 Accent plus fort sur le bas des pectoraux, mais la tête est plus basse : évite si tu as vite la tête qui tourne.|More focus on the lower chest, but your head is lower: avoid it if you get dizzy easily.|Más énfasis en la parte baja del pecho, pero la cabeza queda más baja: evítalo si te mareas con facilidad.|Più enfasi sulla parte bassa del petto, ma la testa è più in basso: evitalo se ti gira facilmente la testa.|تركيز أكبر على أسفل الصدر، لكن الرأس يكون أخفض: تجنّبه إذا كنت تصاب بالدوار بسهولة.|更偏重下胸，但头部更低：容易头晕的话就别用。|निचली छाती पर ज़्यादा ज़ोर, पर सिर ज़्यादा नीचे रहता है: जल्दी चक्कर आते हों तो इससे बचो।|বুকের নিচের অংশে বেশি জোর, তবে মাথা আরও নিচে থাকে: সহজে মাথা ঘুরলে এড়িয়ে চলো।|Mais ênfase na parte de baixo do peito, mas a cabeça fica mais baixa: evite se você fica tonto com facilidade.|Сильнее акцент на низ груди, но голова ниже: избегай, если легко кружится голова.|Fokus lebih besar ke dada bawah, tapi kepala lebih rendah: hindari jika kamu mudah pusing.
 Dossier droit : les épaules font tout le travail, mais attention à ne pas cambrer le bas du dos.|Upright backrest: the shoulders do all the work, but don't arch your lower back.|Respaldo recto: los hombros hacen todo el trabajo, pero no arquees la zona lumbar.|Schienale dritto: le spalle fanno tutto il lavoro, ma non inarcare la zona lombare.|مسند الظهر مستقيم: الكتفان تقومان بكل العمل، لكن لا تقوّس أسفل ظهرك.|靠背竖直：肩部承担全部发力，但注意下背不要反弓。|सीधा बैकरेस्ट: सारा काम कंधे करते हैं, पर कमर के निचले हिस्से को न मोड़ो।|সোজা ব্যাকরেস্ট: সব কাজ কাঁধ করে, তবে কোমরের নিচের অংশ বাঁকিয়ো না।|Encosto reto: os ombros fazem todo o trabalho, mas não arqueie a lombar.|Прямая спинка: работают только плечи, но не прогибай поясницу.|Sandaran tegak: bahu melakukan semua kerja, tapi jangan melengkungkan punggung bawah.
 Le plus confortable : le dos est soutenu et les épaules restent la cible.|The most comfortable: your back is supported and the shoulders stay the target.|El más cómodo: la espalda está apoyada y los hombros siguen siendo el objetivo.|Il più comodo: la schiena è sostenuta e le spalle restano il bersaglio.|الأكثر راحة: الظهر مسنود والكتفان تبقيان الهدف.|最舒适：背部有支撑，肩部仍是主要目标。|सबसे आरामदायक: पीठ को सहारा मिलता है और टारगेट कंधे ही रहते हैं।|সবচেয়ে আরামদায়ক: পিঠে ভর থাকে আর লক্ষ্য থাকে কাঁধই।|O mais confortável: as costas ficam apoiadas e os ombros continuam sendo o alvo.|Самый удобный: спина опирается, а целью остаются плечи.|Paling nyaman: punggung tersangga dan bahu tetap jadi sasaran.
-Le haut des pectoraux participe davantage : ça devient un mélange épaules et pectoraux.|The upper chest joins in more: it becomes a shoulder and chest mix.|La parte alta del pecho participa más: se vuelve una mezcla de hombros y pecho.|La parte alta del petto partecipa di più: diventa un mix di spalle e petto.|يشارك أعلى الصدر أكثر: يصبح مزيجًا بين الكتفين والصدر.|上胸参与更多：变成肩和胸的混合练习。|ऊपरी छाती ज़्यादा जुड़ती है: यह कंधों और छाती का मिला-जुला एक्सरसाइज़ बन जाता है।|বুকের উপরের অংশ বেশি যুক্ত হয়: কাঁধ আর বুকের মিশ্র ব্যায়াম হয়ে যায়।|A parte de cima do peito participa mais: vira uma mistura de ombros e peito.|Верх груди включается сильнее: получается смесь плеч и груди.|Dada atas ikut bekerja lebih banyak: jadi campuran bahu dan dada.`.split('\n').forEach(l=>{ const p=l.split('|'); if(p.length>=2&&!(p.length<5&&DICT.has(p[0])))DICT.set(p[0],p.slice(1)) });
+Le haut des pectoraux participe davantage : ça devient un mélange épaules et pectoraux.|The upper chest joins in more: it becomes a shoulder and chest mix.|La parte alta del pecho participa más: se vuelve una mezcla de hombros y pecho.|La parte alta del petto partecipa di più: diventa un mix di spalle e petto.|يشارك أعلى الصدر أكثر: يصبح مزيجًا بين الكتفين والصدر.|上胸参与更多：变成肩和胸的混合练习。|ऊपरी छाती ज़्यादा जुड़ती है: यह कंधों और छाती का मिला-जुला एक्सरसाइज़ बन जाता है।|বুকের উপরের অংশ বেশি যুক্ত হয়: কাঁধ আর বুকের মিশ্র ব্যায়াম হয়ে যায়।|A parte de cima do peito participa mais: vira uma mistura de ombros e peito.|Верх груди включается сильнее: получается смесь плеч и груди.|Dada atas ikut bekerja lebih banyak: jadi campuran bahu dan dada.`.split('\n').forEach(l=>{ const p=l.split('|'); if(p.length>=2&&!DICT.has(p[0])||p.length>=5&&DICT.get(p[0]).length<4)DICT.set(p[0],p.slice(1)) });
 const EXOS_I18N=new Map(); `Développé couché|Bench press|Press de banca|Panca piana|ضغط البنش|杠铃卧推|बेंच प्रेस|বেঞ্চ প্রেস|Supino reto|Жим лёжа|Bench press
 Développé incliné|Incline bench press|Press inclinado|Panca inclinata|ضغط البنش المائل|上斜卧推|इनक्लाइन बेंच प्रेस|ইনক্লাইন বেঞ্চ প্রেস|Supino inclinado|Жим лёжа на наклонной скамье|Incline bench press
 Développé militaire|Overhead press|Press militar|Lento avanti|الضغط العسكري|站姿推举|ओवरहेड प्रेस|ওভারহেড প্রেস|Desenvolvimento militar|Армейский жим|Overhead press
@@ -2338,7 +2381,10 @@ const PATS=[
   [R_('Jour #'),m=>L4('Day '+m[1],'Día '+m[1],'Giorno '+m[1],'اليوم '+m[1],'第 '+m[1]+' 天','दिन '+m[1],'দিন '+m[1],'Dia '+m[1],'День '+m[1],'Hari '+m[1])],
 ];
 /* Phrases avec parties variables (français|anglais) ; les autres langues affichent l'anglais. */
-const TPL=`{} exercices affichés sur {}|{} of {} exercises shown
+const TPL=`{} (principal)|{} (main)
+{} (secondaire)|{} (secondary)
+{} s par côté|{} s per side
+{} exercices affichés sur {}|{} of {} exercises shown
 {} exercice affiché sur {}|{} of {} exercises shown
 +{} rép. vs dernière fois|+{} reps vs last time
 −{} rép. vs dernière fois|−{} reps vs last time
@@ -2382,6 +2428,7 @@ function trTpl(t){ for(const [re,e] of TPL){ const m=t.match(re); if(m){ let i=0
 function trSeg(t){
   const d=DICT.get(t); if(d)return d[LI[LANG]]||d[0]; // sans traduction : l'anglais
   const x=EXOS_I18N.get(t); if(x)return x[LI[LANG]]||x[0]; // noms d'exercices de la bibliothèque
+  const c=t.match(/^(.+?) (Concentre-toi sur le côté (?:droit|gauche)\.)$/); if(c)return tr(c[1])+' '+tr(c[2]);
   for(const [re,f] of PATS){ const m=t.match(re); if(m){ const r=f(m); if(r!=null)return r } }
   return trTpl(t);
 }
@@ -6002,7 +6049,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v114';
+const FERRO_V='v115';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

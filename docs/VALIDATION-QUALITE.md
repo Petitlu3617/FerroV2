@@ -9,6 +9,7 @@ Ce document distingue les contrôles vérifiés dans le dépôt des tests qui n�
 - La branche de publication est `main`.
 - Le workflow GitHub Actions « Deploy FERRO V2 to GitHub Pages » a exécuté les étapes de validation de la bibliothèque et des ressources PWA, puis le déploiement Pages, avec succès le 22 décembre 2026.
 - Le code de l'application contient une bibliothèque d'exercices, des filtres, un suivi musculaire, un onboarding et un service worker.
+- Contrôle statique effectué le 22 décembre : les 168 entrées de `EXO_INFO` pointent toutes vers un fichier présent dans `exos/` (168/168 chemins résolus). Cela confirme l'existence des fichiers référencés, pas encore leur correspondance visuelle exacte avec chaque mouvement.
 - Le code contient encore des styles et libellés techniques `ferro-xp-*` / `ferro-progress-*`. Leur présence dans le CSS ne prouve pas qu'un système XP est visible ou actif. À vérifier dans le rendu réel avant suppression.
 - Le texte d'accueil de l'onboarding mentionne encore l'ajout d'onglets par appui long sur le « F ». Vérifier que cette consigne correspond toujours à l'interface et au guide actuel.
 
@@ -20,7 +21,7 @@ Ce document distingue les contrôles vérifiés dans le dépôt des tests qui n�
 - Vérifier que chaque fiche s'ouvre et que son illustration correspond exactement au mouvement.
 - Vérifier les filtres par groupe musculaire, recherche, matériel et catégorie.
 - Contrôler les muscles principaux et secondaires, sans attribuer un muscle simplement stabilisateur comme moteur principal.
-- Repérer les images absentes, cassées, dupliquées ou montrant une variante différente.
+- Les 168 chemins d'illustration référencés ont été vérifiés automatiquement : aucun fichier référencé manquant. Reste à contrôler visuellement les variantes, les doublons et le rendu sur téléphone.
 
 ### Séances et suivi
 - Créer, modifier, terminer et supprimer une séance de test.

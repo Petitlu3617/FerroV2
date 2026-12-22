@@ -48,8 +48,19 @@ jobs:
                   errors.append(f"{name}: illustration absente")
                   continue
               filename = image if image.lower().endswith(".svg") else image + ".jpg"
-              if not (root / "exos" / filename).is_file():
+              image_path = root / "exos" / filename
+              if not image_path.is_file():
                   errors.append(f"{name}: fichier exos/{filename} introuvable")
+                  continue
+              try:
+                  data = image_path.read_bytes()
+                  if filename.lower().endswith(".svg"):
+                      import xml.etree.ElementTree as ET
+                      ET.fromstring(data)
+                  elif not (data.startswith(bytes.fromhex("FFD8")) and data.endswith(bytes.fromhex("FFD9"))):
+                      errors.append(f"{name}: JPEG invalide ou incomplet ({filename})")
+              except Exception as exc:
+                  errors.append(f"{name}: image illisible ({filename}): {exc}")
 
           catalog_names = [fields[0] for fields in catalog if len(fields) == 3]
           if len(set(names)) != len(names):

@@ -75,11 +75,11 @@ jobs:
           import re
           sp_entries = re.findall(r"^'([^']+)':\[(.*)\],?$", sp_block, re.M)
           for exercise_id, fields in sp_entries:
-              refs = re.findall(r"'([^']+)'", fields)
-              if not refs:
+              image_match = re.search(r",\\s*'([^']*)'\\]\\s*,?$", fields)
+              image = image_match.group(1).strip() if image_match else ""
+              if not image:
                   errors.append(f"Souplesse {exercise_id}: référence d'illustration absente")
                   continue
-              image = refs[-1]
               filename = image if image.lower().endswith(".svg") else image + ".jpg"
               image_path = root / "exos" / filename
               if not image_path.is_file():

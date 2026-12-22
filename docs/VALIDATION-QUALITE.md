@@ -30,6 +30,8 @@ Ce document distingue les contrôles vérifiés dans le dépôt des tests qui n�
 - Vérifier que les données existantes ne sont pas écrasées par l'onboarding.
 
 ### Souplesse
+- Audit statique du catalogue de souplesse : 49 mouvements déclarés dans `SP_EX`. Aucun des 26 chemins d'illustration renseignés ne pointe vers un fichier manquant. En revanche, 23 mouvements n'ont pas de référence d'illustration dans leurs données : ils sont donc affichés sans image dans le lecteur de séance. C'est un manque identifié à corriger, pas un problème de fichier cassé.
+- La durée estimée est calculée à partir des durées des mouvements, des transitions, de l'échauffement et du retour au calme. Il faut néanmoins chronométrer une séance réelle pour confirmer que le temps annoncé correspond à l'expérience.
 - Vérifier la durée réelle de chaque séance avec les temps de maintien, transitions et répétitions.
 - Vérifier la clarté des consignes et la cohérence de la progression.
 - Vérifier que les exercices ne nécessitent pas de matériel ou d'espace non annoncé.

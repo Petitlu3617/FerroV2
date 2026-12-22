@@ -7,7 +7,7 @@ Ce document distingue les contrôles vérifiés dans le dépôt des tests qui n�
 ## Éléments vérifiés dans le dépôt
 
 - La branche de publication est `main`.
-- Le workflow GitHub Actions « Deploy FERRO V2 to GitHub Pages » a exécuté les étapes de validation de la bibliothèque et des ressources PWA, puis le déploiement Pages, avec succès le 22 décembre 2026.
+- Le workflow GitHub Actions « Deploy FERRO V2 to GitHub Pages » a exécuté les étapes de validation de la bibliothèque et des ressources PWA, puis le déploiement Pages, avec succès le 22 décembre 2026. Le dernier run après l'ajout du présent audit (run `51088740086`) a également terminé avec succès pour les jobs `build` et `deploy`.
 - Le code de l'application contient une bibliothèque d'exercices, des filtres, un suivi musculaire, un onboarding et un service worker.
 - Contrôle statique effectué le 22 décembre : les 168 entrées de `EXO_INFO` pointent toutes vers un fichier présent dans `exos/` (168/168 chemins résolus). Cela confirme l'existence des fichiers référencés, pas encore leur correspondance visuelle exacte avec chaque mouvement.
 - Le code contient encore des styles et libellés techniques `ferro-xp-*` / `ferro-progress-*`. Leur présence dans le CSS ne prouve pas qu'un système XP est visible ou actif. À vérifier dans le rendu réel avant suppression.
@@ -43,6 +43,7 @@ Ce document distingue les contrôles vérifiés dans le dépôt des tests qui n�
 ### Minuteur et Android
 - Tester le minuteur en premier plan, écran éteint, application en arrière-plan et téléphone verrouillé.
 - Tester son, vibration et permissions sur un appareil réel.
+- Le manifeste PWA déclare un affichage `standalone`, une portée `./` et des icônes 192/512 px. Le service worker référence l'accueil, le manifeste, les icônes, la mascotte et les illustrations des 168 fiches. Cela confirme la configuration dans le code, pas l'installation ni le fonctionnement hors connexion sur Android.
 - Vérifier installation, mise à jour, icône, démarrage hors connexion et cache des nouvelles images.
 - Vérifier qu'une mise à jour ne laisse pas une ancienne version en cache.
 

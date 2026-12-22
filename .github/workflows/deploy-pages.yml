@@ -70,6 +70,28 @@ jobs:
           if set(names) != set(catalog_names):
               errors.append("Les noms de CATALOG et EXO_INFO ne correspondent pas")
 
+          # Validate all flexibility exercise illustrations too.
+          sp_block = block("const SP_EX={", "\\n};")
+          import re
+          sp_entries = re.findall(r"^'([^']+)':\\[(.*)\\],?$", sp_block, re.M)
+          for exercise_id, fields in sp_entries:
+              refs = re.findall(r"'([^']+)'", fields)
+              if not refs:
+                  errors.append(f"Souplesse {exercise_id}: référence d'illustration absente")
+                  continue
+              image = refs[-1]
+              filename = image if image.lower().endswith(".svg") else image + ".jpg"
+              image_path = root / "exos" / filename
+              if not image_path.is_file():
+                  errors.append(f"Souplesse {exercise_id}: fichier exos/{filename} introuvable")
+                  continue
+              if filename.lower().endswith(".svg"):
+                  try:
+                      import xml.etree.ElementTree as ET
+                      ET.fromstring(image_path.read_bytes())
+                  except Exception as exc:
+                      errors.append(f"Souplesse {exercise_id}: SVG invalide ({filename}): {exc}")
+
           try:
               json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
           except Exception as exc:

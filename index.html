@@ -285,7 +285,7 @@ table.yoy td.up{color:var(--lime)}table.yoy td.down{color:var(--danger)}table.yo
 .seg button .bdot{margin-inline-end:6px}
 .set.bandrow,.sethead.bandrow{grid-template-columns:18px minmax(0,1.7fr) 10px minmax(0,.8fr) 42px 30px}
 .set select{min-height:40px;font-size:13.5px;font-weight:500;padding:6px 4px;min-width:0;width:100%;text-overflow:ellipsis}
-.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:500;z-index:20;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.maj{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 68px);max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.16);font-size:14.5px;font-weight:500;z-index:40}.maj[hidden]{display:none}.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:500;z-index:20;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .sw{display:inline-flex;align-items:center;gap:7px}
 .sw i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
 .colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -415,6 +415,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 
 <datalist id="exos-list"></datalist>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="maj" id="maj" role="status" hidden><span>Nouvelle version prête</span><button class="btn sm lime" type="button" onclick="location.reload()">Mettre à jour</button></div>
 
 <div class="dockwrap"><section class="dock" id="dock" aria-label="Chronomètre">
   <div class="dock-bar"><i id="t-prog"></i></div>
@@ -612,6 +613,8 @@ Nouvelle mesure|New measurement|Nueva medida|Nuova misurazione|قياس جديد
 Remplis seulement ce que tu as mesuré.|Only fill in what you measured.|Rellena solo lo que hayas medido.|Compila solo ciò che hai misurato.|املأ فقط ما قمت بقياسه.|只填写你测量过的项目。|सिर्फ़ वही भरो जो तुमने मापा है।|শুধু যা মেপেছ সেটুকু পূরণ করো।|Preencha só o que você mediu.|Заполни только то, что измерил.|Isi hanya yang kamu ukur.
 Enregistrer la mesure|Save measurement|Guardar medida|Salva misurazione|حفظ القياس|保存测量|माप सेव करें|মাপ সেভ করো|Salvar medida|Сохранить замер|Simpan pengukuran
 Appui long sur un relevé pour le supprimer.|Long-press a record to delete it.|Mantén pulsado un registro para eliminarlo.|Tieni premuta una rilevazione per eliminarla.|اضغط مطولًا على قياس لحذفه.|长按记录即可删除。|रिकॉर्ड मिटाने के लिए उसे देर तक दबाओ।|রেকর্ড মুছতে সেটি চেপে ধরো।|Toque e segure um registro para excluí-lo.|Удерживай запись, чтобы удалить её.|Tekan lama catatan untuk menghapusnya.
+Nouvelle version prête|New version ready|Nueva versión lista|Nuova versione pronta|نسخة جديدة جاهزة|新版本已就绪|नया संस्करण तैयार|নতুন সংস্করণ প্রস্তুত|Nova versão pronta|Новая версия готова|Versi baru siap
+Mettre à jour|Update|Actualizar|Aggiorna|تحديث|更新|अपडेट करो|আপডেট করো|Atualizar|Обновить|Perbarui
 Relevé supprimé.|Record deleted.|Registro eliminado.|Rilevazione eliminata.|تم حذف القياس.|记录已删除。|रिकॉर्ड मिटाया गया।|রেকর্ড মুছে ফেলা হয়েছে।|Registro excluído.|Запись удалена.|Catatan dihapus.
 Relevés|Records|Registros|Rilevazioni|القياسات المسجلة|记录|रिकॉर्ड|রেকর্ড|Registros|Записи|Catatan
 Poids|Weight|Peso|Peso|الوزن|体重|वज़न|ওজন|Peso|Вес|Berat
@@ -5375,5 +5378,21 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 })();
 </script>
 
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+<script>
+/* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
+const FERRO_V='v113';
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
+  ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));
+  sw.addEventListener('controllerchange',async()=>{
+    if(!had){had=true;return}
+    try{ if((await caches.keys()).every(k=>!/^ferro-v2-cache-v\d+$/.test(k)||+k.slice(16)<=+FERRO_V.slice(1)))return }catch(e){}
+    if(!used&&Date.now()-t0<15000){location.reload();return}
+    document.getElementById('maj').hidden=false;
+  });
+  window.addEventListener('load',()=>sw.register('./sw.js',{updateViaCache:'none'}).then(r=>{
+    document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible')r.update().catch(()=>{}) });
+  }).catch(()=>{}));
+}
+</script>
 </body></html>

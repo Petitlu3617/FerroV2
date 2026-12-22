@@ -105,6 +105,10 @@ jobs:
               errors.append(f"manifest.webmanifest invalide: {exc}")
 
           sw = (root / "sw.js").read_text(encoding="utf-8")
+          v_sw = re.search(r"ferro-v2-cache-(v\d+)", sw)
+          v_page = re.search(r"FERRO_V='(v\d+)'", html)
+          if not v_sw or not v_page or v_sw.group(1) != v_page.group(1):
+              errors.append("Numéro de version différent entre sw.js (CACHE) et index.html (FERRO_V)")
           if "ferro-v2-cache-" not in sw:
               errors.append("Version de cache PWA introuvable dans sw.js")
 

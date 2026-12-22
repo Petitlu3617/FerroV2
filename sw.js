@@ -1,9 +1,11 @@
 /* Ferro : fonctionne hors connexion après la première ouverture */
-const CACHE='ferro-v2-cache-v112';
+const CACHE='ferro-v2-cache-v113'; // même numéro que FERRO_V dans index.html
+const IMG='ferro-v2-cache-img-1'; // à augmenter seulement si une image change sans changer de nom
 const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png','./assets/ferro-kangourou.svg'];
 
-async function cacheExerciseImages(cache){
+async function cacheExerciseImages(){
   try{
+    const cache=await caches.open(IMG);
     const response=await fetch('./index.html',{cache:'no-store'});
     if(!response.ok)return;
     const html=await response.text();
@@ -21,22 +23,21 @@ async function cacheExerciseImages(cache){
       refs.add(path);
     }
     await Promise.all([...refs].map(async path=>{
-      try{const hit=await cache.match(path);if(!hit)await cache.add(path)}catch(_){}
+      try{if(await cache.match(path))return;const old=await caches.match(path);if(old)await cache.put(path,old);else await cache.add(path)}catch(_){}
     }));
   }catch(_){}
 }
 
 self.addEventListener('install',e=>{
-  e.waitUntil((async()=>{
-    const cache=await caches.open(CACHE);
-    await cache.addAll(APP);
-    await cacheExerciseImages(cache);
-    await self.skipWaiting();
-  })());
+  /* cache:'reload' : ne jamais reprendre une ancienne page gardée 10 min par le navigateur */
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ferro-v2-cache-')&&x!==CACHE).map(x=>caches.delete(x)))));
-  self.clients.claim();
+  e.waitUntil((async()=>{
+    await self.clients.claim();
+    await cacheExerciseImages(); // reprend les images déjà sur le téléphone, ne télécharge que les nouvelles
+    for(const k of await caches.keys())if(k.startsWith('ferro-v2-cache-')&&k!==CACHE&&k!==IMG)await caches.delete(k);
+  })());
 });
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
@@ -44,14 +45,14 @@ self.addEventListener('fetch',e=>{
   if(!mine&&!font)return;
   if(mine&&r.mode==='navigate'){
     const app=/\/(index\.html)?$/.test(u.pathname),key=app?'./index.html':r;
-    e.respondWith(fetch(r).then(res=>{
+    e.respondWith((app?fetch(r.url,{cache:'no-cache'}):fetch(r)).then(res=>{
       if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(key,cp))}
       return res;
     }).catch(()=>caches.match(key).then(h=>h||caches.match('./index.html'))));
     return;
   }
   e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{
-    if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}
+    if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(/\/exos\/.*\.jpg$/.test(u.pathname)?IMG:CACHE).then(c=>c.put(r,cp))}
     return res;
   })));
 });

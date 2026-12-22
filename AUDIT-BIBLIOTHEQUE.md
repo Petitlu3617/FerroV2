@@ -29,4 +29,4 @@ Les essais de navigation, de rendu, de son du minuteur écran verrouillé et de 
 
 ## Conclusion
 
-La bibliothèque est complète au niveau du catalogue, des champs de fiche et de l'existence des fichiers d'illustration. Les contrôles automatisés protègent désormais ces éléments contre les régressions lors des prochains déploiements. Les contrôles visuels et biomécaniques approfondis restent distincts et ne sont pas présentés comme déjà validés.
+La bibliothèque est complète au niveau du catalogue, des champs de fiche et de l'existence des fichiers d'illustration. Les contrôles automatisés protègent désormais ces éléments contre les régressions lors des prochains déploiements. Le workflow a été relancé après l'enregistrement de ce rapport afin de publier également cette mise à jour documentaire. Les contrôles visuels et biomécaniques approfondis restent distincts et ne sont pas présentés comme déjà validés.

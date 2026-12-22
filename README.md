@@ -17,7 +17,7 @@ FERRO est une application web de suivi sportif installable sur téléphone (PWA)
 
 Sur la version publiée comme site GitHub Pages/PWA, les données d'entraînement sont enregistrées localement dans le navigateur de l'appareil. Il n'y a pas de compte utilisateur ni de synchronisation distante dans ce mode. Une sauvegarde JSON régulière est recommandée, notamment avant une mise à jour ou un changement de téléphone.
 
-La police Inter est chargée depuis Google Fonts ; le fournisseur peut donc recevoir les informations techniques habituelles d'une requête web, notamment l'adresse IP. La politique détaillée est disponible dans [confidentialite.html](./confidentialite.html).
+La police Inter (licence SIL OFL 1.1, `fonts/`) est servie par l'application : aucune requête vers Google Fonts. La politique détaillée est disponible dans [confidentialite.html](./confidentialite.html).
 
 ## Installation sur GitHub Pages
 

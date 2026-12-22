@@ -1,7 +1,7 @@
 /* Ferro : fonctionne hors connexion après la première ouverture */
-const CACHE='ferro-v2-cache-v113'; // même numéro que FERRO_V dans index.html
+const CACHE='ferro-v2-cache-v114'; // même numéro que FERRO_V dans index.html
 const IMG='ferro-v2-cache-img-1'; // à augmenter seulement si une image change sans changer de nom
-const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png','./assets/ferro-kangourou.svg'];
+const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png','./assets/ferro-kangourou.svg','./fonts/inter-latin.woff2','./confidentialite.html'];
 
 async function cacheExerciseImages(){
   try{
@@ -41,9 +41,9 @@ self.addEventListener('activate',e=>{
 });
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
-  const u=new URL(r.url),mine=u.origin===location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
-  if(!mine&&!font)return;
-  if(mine&&r.mode==='navigate'){
+  const u=new URL(r.url),mine=u.origin===location.origin;
+  if(!mine)return;
+  if(r.mode==='navigate'){
     const app=/\/(index\.html)?$/.test(u.pathname),key=app?'./index.html':r;
     e.respondWith((app?fetch(r.url,{cache:'no-cache'}):fetch(r)).then(res=>{
       if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(key,cp))}

@@ -10,7 +10,6 @@
 <meta name="description" content="Ferro : suivi de musculation, course, vélo, natation, CrossFit, records, poids et mensurations.">
 </head><body>
 <title>Ferro</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Thème neutre : fond clair, texte graphite, un seul accent bleu ardoise discret, typographie plus fine. */
 :root{
@@ -20,6 +19,9 @@
   --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color-scheme:light;
 }
 *{box-sizing:border-box}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -285,7 +287,7 @@ table.yoy td.up{color:var(--lime)}table.yoy td.down{color:var(--danger)}table.yo
 .seg button .bdot{margin-inline-end:6px}
 .set.bandrow,.sethead.bandrow{grid-template-columns:18px minmax(0,1.7fr) 10px minmax(0,.8fr) 42px 30px}
 .set select{min-height:40px;font-size:13.5px;font-weight:500;padding:6px 4px;min-width:0;width:100%;text-overflow:ellipsis}
-.maj{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 68px);max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.16);font-size:14.5px;font-weight:500;z-index:40}.maj[hidden]{display:none}.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:500;z-index:20;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.about a:not(.btn){color:var(--ink3)}.about a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.maj{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 68px);max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.16);font-size:14.5px;font-weight:500;z-index:40}.maj[hidden]{display:none}.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:500;z-index:20;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .sw{display:inline-flex;align-items:center;gap:7px}
 .sw i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.35)}
 .colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -460,7 +462,577 @@ let LANG=(()=>{ try{ const l=localStorage.getItem('ferro-v2-lang'); if(l&&LOCS[l
   const n=String((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase(); return LOCS[n]?n:'en' })();
 const LOC=()=>LOCS[LANG];
 const LI={en:0,es:1,it:2,ar:3,zh:4,hi:5,bn:6,pt:7,ru:8,id:9}; // colonnes des tables : fr|en|es|it|ar|zh|hi|bn|pt|ru|id
-const DICT=new Map(); `Vue d'ensemble|Overview|Resumen|Panoramica|نظرة عامة|概览|सारांश|সারসংক্ষেপ|Visão geral|Обзор|Ringkasan
+const DICT=new Map(); `Santé, confidentialité, partage|Health, privacy, sharing|Salud, privacidad, compartir|Salute, privacy, condivisione|الصحة والخصوصية والمشاركة|健康、隐私、分享|सेहत, गोपनीयता, शेयर|স্বাস্থ্য, গোপনীয়তা, শেয়ার|Saúde, privacidade, compartilhar|Здоровье, конфиденциальность, поделиться|Kesehatan, privasi, berbagi
+Ouvrir la bibliothèque complète|Open the full library|Abrir la biblioteca completa|Apri la libreria completa|فتح المكتبة الكاملة|打开完整动作库|पूरी लाइब्रेरी खोलो|পুরো লাইব্রেরি খোলো|Abrir a biblioteca completa|Открыть всю библиотеку|Buka perpustakaan lengkap
+À propos de Ferro|About Ferro|Acerca de Ferro|Informazioni su Ferro|حول Ferro|关于 Ferro|Ferro के बारे में|Ferro সম্পর্কে|Sobre o Ferro|О Ferro|Tentang Ferro
+Ferro est un carnet d'entraînement, pas un dispositif médical : ses programmes, conseils et estimations ne remplacent pas l'avis d'un professionnel de santé. Demande un avis avant de commencer si tu as une maladie, une blessure, si tu es enceinte ou si tu reprends après une longue pause. Arrête-toi en cas de douleur, de malaise ou d'essoufflement inhabituel.|Ferro is a training log, not a medical device: its programs, tips and estimates don't replace advice from a health professional. Ask for advice before you start if you have a condition or an injury, if you're pregnant, or if you're coming back after a long break. Stop if you feel pain, faintness or unusual shortness of breath.|Ferro es un diario de entrenamiento, no un dispositivo médico: sus programas, consejos y estimaciones no sustituyen la opinión de un profesional de la salud. Consulta antes de empezar si tienes una enfermedad o una lesión, si estás embarazada o si vuelves tras una pausa larga. Para si sientes dolor, mareo o una falta de aire inusual.|Ferro è un diario di allenamento, non un dispositivo medico: programmi, consigli e stime non sostituiscono il parere di un professionista sanitario. Chiedi un parere prima di iniziare se hai una malattia o un infortunio, se sei incinta o se riprendi dopo una lunga pausa. Fermati in caso di dolore, malore o fiato corto insolito.|Ferro سجل تدريب وليس جهازًا طبيًا: برامجه ونصائحه وتقديراته لا تغني عن رأي مختص صحي. استشر مختصًا قبل البدء إذا كنت تعاني مرضًا أو إصابة، أو كنتِ حاملًا، أو تعود بعد انقطاع طويل. توقف عند الشعور بألم أو إغماء أو ضيق تنفس غير معتاد.|Ferro 是训练记录工具，不是医疗设备：其计划、建议和估算不能代替专业医疗意见。如果你患病、受伤、怀孕或长期停训后恢复，请先咨询专业人士。如出现疼痛、头晕或异常气短，请立即停止。|Ferro एक ट्रेनिंग डायरी है, चिकित्सा उपकरण नहीं: इसके प्रोग्राम, सुझाव और अनुमान स्वास्थ्य विशेषज्ञ की सलाह की जगह नहीं लेते। अगर तुम्हें कोई बीमारी या चोट है, तुम गर्भवती हो या लंबे ब्रेक के बाद लौट रहे हो, तो शुरू करने से पहले सलाह लो। दर्द, चक्कर या असामान्य साँस फूलने पर रुक जाओ।|Ferro একটি প্রশিক্ষণ ডায়েরি, চিকিৎসা যন্ত্র নয়: এর প্রোগ্রাম, পরামর্শ ও অনুমান স্বাস্থ্য বিশেষজ্ঞের পরামর্শের বিকল্প নয়। কোনো রোগ বা আঘাত থাকলে, গর্ভবতী হলে বা দীর্ঘ বিরতির পর ফিরলে শুরুর আগে পরামর্শ নাও। ব্যথা, মাথা ঘোরা বা অস্বাভাবিক শ্বাসকষ্ট হলে থেমে যাও।|O Ferro é um diário de treino, não um dispositivo médico: seus programas, dicas e estimativas não substituem a orientação de um profissional de saúde. Peça orientação antes de começar se tiver uma doença ou lesão, se estiver grávida ou se estiver voltando após uma longa pausa. Pare se sentir dor, mal-estar ou falta de ar incomum.|Ferro — это дневник тренировок, а не медицинское изделие: его программы, советы и оценки не заменяют консультацию врача. Посоветуйся с врачом перед началом, если у тебя есть заболевание или травма, при беременности или после долгого перерыва. Остановись при боли, дурноте или необычной одышке.|Ferro adalah catatan latihan, bukan alat medis: program, saran, dan perkiraannya tidak menggantikan nasihat tenaga kesehatan. Mintalah nasihat sebelum mulai jika kamu punya penyakit atau cedera, sedang hamil, atau kembali setelah jeda panjang. Berhentilah jika terasa nyeri, pusing, atau sesak napas yang tidak biasa.
+Partager Ferro|Share Ferro|Compartir Ferro|Condividi Ferro|مشاركة Ferro|分享 Ferro|Ferro शेयर करो|Ferro শেয়ার করো|Compartilhar o Ferro|Поделиться Ferro|Bagikan Ferro
+Politique de confidentialité|Privacy policy|Política de privacidad|Informativa sulla privacy|سياسة الخصوصية|隐私政策|गोपनीयता नीति|গোপনীয়তা নীতি|Política de privacidade|Политика конфиденциальности|Kebijakan privasi
+Nous écrire|Contact us|Escríbenos|Scrivici|راسلنا|联系我们|हमें लिखो|আমাদের লেখো|Fale conosco|Написать нам|Hubungi kami
+Illustrations :|Illustrations:|Ilustraciones:|Illustrazioni:|الرسوم:|插图：|चित्र:|চিত্র:|Ilustrações:|Иллюстрации:|Ilustrasi:
+Lien copié : colle-le où tu veux.|Link copied: paste it anywhere.|Enlace copiado: pégalo donde quieras.|Link copiato: incollalo dove vuoi.|تم نسخ الرابط: الصقه أينما تريد.|链接已复制，可粘贴到任意位置。|लिंक कॉपी हो गया: जहाँ चाहो पेस्ट करो।|লিংক কপি হয়েছে: যেখানে চাও পেস্ট করো।|Link copiado: cole onde quiser.|Ссылка скопирована: вставь её куда угодно.|Tautan disalin: tempelkan di mana saja.
+Ferro, mon carnet d'entraînement : musculation, course, souplesse. Gratuit et sans compte.|Ferro, my training log: lifting, running, flexibility. Free, no account.|Ferro, mi diario de entrenamiento: musculación, carrera, flexibilidad. Gratis y sin cuenta.|Ferro, il mio diario di allenamento: pesi, corsa, flessibilità. Gratis e senza account.|Ferro، سجل تدريبي: كمال أجسام وجري ومرونة. مجاني وبدون حساب.|Ferro，我的训练日志：力量、跑步、柔韧。免费，无需账号。|Ferro, मेरी ट्रेनिंग डायरी: वेट, दौड़, लचीलापन। मुफ़्त, बिना अकाउंट।|Ferro, আমার প্রশিক্ষণ ডায়েরি: ওয়েট, দৌড়, নমনীয়তা। বিনামূল্যে, অ্যাকাউন্ট ছাড়া।|Ferro, meu diário de treino: musculação, corrida, flexibilidade. Grátis e sem conta.|Ferro, мой дневник тренировок: силовые, бег, гибкость. Бесплатно, без аккаунта.|Ferro, catatan latihanku: beban, lari, kelenturan. Gratis, tanpa akun.
+Enregistrement local impossible. Vérifie l'espace disponible sur ton téléphone.|Couldn't save on this device. Check the free space on your phone.
+Résultats stables sur trois séances. Vérifie la récupération et la qualité du mouvement avant de modifier quoi que ce soit.|Results have been steady for three workouts. Check your recovery and form before changing anything.
+Baisse observée sur deux séances comparables. Pense à la fatigue, au sommeil et à la récupération ; évite de forcer une hausse de charge.|A dip over two comparable workouts. Think about fatigue, sleep and recovery, and avoid forcing the weight up.
+Ce sont des repères, pas des changements automatiques de ton programme.|These are pointers, not automatic changes to your program.
+la dernière fois|last time
+Décocher|Untick
+Parcourir tous les exercices|Browse all exercises
+Ajoute un premier exercice, et on soulève !|Add a first exercise and let's lift!
+Choisis ta séance du programme, et on soulève !|Pick a workout from your program and let's lift!
+Bibliothèque d’exercices|Exercise library
+Retrouve tous les exercices, leurs groupes musculaires et leurs fiches explicatives.|Find every exercise, its muscle groups and how to do it.
+Aucun exercice pour l'instant. Ajoute le premier ci-dessous.|No exercise yet. Add the first one below.
+Aucune mesure de ce type pour l'instant.|No measurement of this type yet.
+Afficher Ferro, la mascotte|Show Ferro, the mascot
+Des séances plutôt répétitives|Mostly repeating workouts
+Des séances toujours différentes|Workouts that always change
+Ferro utilisera ce choix pour orienter les prochaines propositions.|Ferro will use this choice to guide its next suggestions.
+Proposer un échauffement mobilité guidé au début de la séance|Suggest a guided mobility warm-up at the start of the workout
+Préférence pour les séances|Workout preference
+Un équilibre entre répétition et nouveauté|A balance of repetition and novelty
+Voir toutes les poses de Ferro|See all of Ferro's poses
+Les données sont enregistrées localement dans le navigateur de cet appareil. Elles ne sont pas synchronisées entre appareils.|Data is stored locally in this device's browser. It isn't synced between devices.
+Dernière fois :|Last time:
+C'est parti !|Let's go!
+Sortie enregistrée.|Activity saved.
+« Utiliser ce programme » remplace les séances de ton onglet Programme. Tu pourras ensuite les modifier ou les lancer comme d'habitude. En mode mixte, le premier mouvement de chaque journée reste identique et les exercices suivants sont renouvelés.|“Use this program” replaces the workouts in your Program tab. You can then edit or start them as usual. In mixed mode, the first exercise of each day stays the same and the following ones are renewed.
+Mettre en pause|Pause
+Repos en cours|Resting
+Répétitions|Reps
+Série|Set
+Ce fichier ne contient pas de données de sauvegarde reconnues.|This file doesn't contain recognizable backup data.
+Aucune nouvelle donnée à importer : tes données actuelles n'ont pas été modifiées.|No new data to import: your current data hasn't been changed.
+Debout, monte les genoux à hauteur de hanches en alternance, à rythme soutenu, les bras accompagnent.|Standing, lift your knees to hip height one after the other at a brisk pace, arms moving along.
+Montées de genoux|High knees
+Reste sur l'avant des pieds, buste droit. Variante : jumping jacks.|Stay on the balls of your feet, chest up. Variation: jumping jacks.
+10 avant + 10 arrière|10 forward + 10 backward
+Bras tendus sur les côtés, trace de grands cercles vers l'avant, puis vers l'arrière.|Arms straight out to the sides, draw big circles forward, then backward.
+Cercles de bras|Arm circles
+Commence petit et agrandis progressivement, sans hausser les épaules.|Start small and make them gradually bigger without shrugging.
+10 par sens|10 each way
+Genoux légèrement fléchis, le haut du corps reste calme.|Knees slightly bent, upper body calm.
+Mains sur les hanches, pieds largeur d'épaules, dessine de grands cercles avec le bassin.|Hands on hips, feet shoulder-width apart, draw big circles with your hips.
+Rotations du bassin|Hip circles
+Expire en arrondissant, inspire en creusant.|Breathe out as you round, breathe in as you arch.
+À quatre pattes, arrondis le dos en rentrant le menton, puis creuse-le en levant la tête, lentement.|On all fours, round your back and tuck your chin, then arch it as you lift your head, slowly.
+Pression légère, jamais de douleur.|Light pressure, never pain.
+À quatre pattes, paumes au sol et doigts tournés vers les genoux, fais de petits balancements avant-arrière. Puis retourne les mains, dos au sol.|On all fours, palms down and fingers pointing to your knees, rock gently back and forth. Then flip your hands, backs on the floor.
+Étirement des poignets|Wrist stretch
+Bas du dos plaqué, avant-bras au contact du mur autant que possible.|Lower back flat, forearms touching the wall as much as possible.
+Glissés au mur|Wall slides
+Tête, dos et fesses contre le mur, bras en W contre le mur : glisse-les vers le haut, puis redescends.|Head, back and glutes against the wall, arms in a W against it: slide them up, then back down.
+12 par bras|12 per arm
+Coude collé au flanc et plié à 90°, élastique en main : tourne l'avant-bras vers l'extérieur, puis reviens lentement.|Elbow tucked to your side and bent 90°, band in hand: rotate your forearm outward, then return slowly.
+Le coude ne bouge pas. Élastique léger.|The elbow doesn't move. Light band.
+Rotation externe à l'élastique|Banded external rotation
+Bras toujours tendus : seules les omoplates bougent. Possible sur les genoux.|Arms stay straight: only the shoulder blades move. Can be done on your knees.
+En planche bras tendus, laisse la poitrine descendre en rapprochant les omoplates, puis pousse le sol pour les écarter.|In a straight-arm plank, let your chest sink as your shoulder blades come together, then push the floor to spread them.
+6 par côté|6 per side
+Allongé sur le côté, genoux pliés à 90°, bras tendus devant toi : ouvre le bras du dessus vers l'arrière en suivant la main des yeux.|Lying on your side, knees bent 90°, arms out in front: open the top arm behind you, following your hand with your eyes.
+Les genoux restent collés au sol. Ouvre jusqu'où c'est confortable.|Knees stay on the floor. Open only as far as is comfortable.
+Bras tendus devant toi à hauteur d'épaules, écarte l'élastique jusqu'à la poitrine en serrant les omoplates.|Arms out in front at shoulder height, pull the band apart to your chest, squeezing your shoulder blades.
+Écartés à l'élastique|Band pull-aparts
+Épaules basses, contrôle le retour.|Shoulders down, control the return.
+Garde les pieds au sol ou sur un banc pour alléger si besoin. Arrête si ça pince dans l'épaule.|Keep your feet on the floor or a bench to lighten the load if needed. Stop if your shoulder pinches.
+Suspends-toi à la barre, prise un peu plus large que les épaules, bras tendus, et relâche tout le corps.|Hang from the bar, grip slightly wider than your shoulders, arms straight, and relax your whole body.
+Les coudes ne plient pas : le mouvement vient des omoplates.|Elbows don't bend: the movement comes from the shoulder blades.
+Rétractions scapulaires à la barre|Scapular pulls on the bar
+Suspendu bras tendus, abaisse et serre les omoplates pour monter de quelques centimètres, puis relâche.|Hanging with straight arms, pull your shoulder blades down and together to rise a few centimeters, then release.
+Face pull à l'élastique|Band face pull
+Finis poings à côté des oreilles. Charge légère.|Finish with your fists beside your ears. Light load.
+Élastique fixé à hauteur de visage, tire vers le front en écartant les mains, coudes hauts.|Band fixed at face height, pull toward your forehead, hands apart, elbows high.
+Le bassin reste au-dessus des genoux. Suis la main des yeux.|Hips stay over your knees. Follow your hand with your eyes.
+À quatre pattes, glisse un bras sous ton corps en tournant les épaules, puis ouvre-le vers le plafond.|On all fours, slide one arm under your body as your shoulders turn, then open it toward the ceiling.
+10 avant-arrière + 10 latéraux, par jambe|10 front-back + 10 sideways, per leg
+Balancements de jambes|Leg swings
+Une main en appui au mur, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.|One hand on the wall, swing a leg back and forth, then side to side in front of you.
+10 par côté|10 per side
+En fente face au mur, pied avant à environ 10 cm : pousse le genou vers le mur sans décoller le talon.|In a lunge facing the wall, front foot about 10 cm away: push your knee toward the wall without lifting the heel.
+Genou dans l'axe du 2e orteil. Recule le pied si c'est trop facile.|Knee in line with the second toe. Move your foot back if it's too easy.
+Mobilité de cheville au mur|Ankle mobility at the wall
+Assis au sol, une jambe pliée devant et l'autre sur le côté, toutes deux à 90° : bascule les genoux d'un côté à l'autre.|Sitting on the floor, one leg bent in front and the other to the side, both at 90°: switch your knees from side to side.
+Buste droit. Aide-toi des mains derrière toi au début.|Chest up. Use your hands behind you at first.
+5 par côté|5 per side
+Bassin bas, jambe arrière tendue ou genou posé.|Hips low, back leg straight or knee down.
+En grande fente, pose au sol la main opposée à la jambe avant, descends l'autre coude vers le pied avant, puis ouvre ce bras vers le plafond.|In a deep lunge, put the hand opposite the front leg on the floor, lower the other elbow toward the front foot, then open that arm toward the ceiling.
+Fente avec rotation|Lunge with rotation
+Sur le dos, genoux pliés, pieds à plat : pousse dans les talons pour monter le bassin, serre les fessiers 1 s en haut.|On your back, knees bent, feet flat: push through your heels to lift your hips, squeeze your glutes 1 s at the top.
+Charnière de hanche au bâton|Hip hinge with a stick
+Les 3 contacts restent sur le bâton. Descends tant que le dos reste droit. Prépare le geste du STR.|Keep all 3 contacts on the stick. Go down as long as your back stays straight. It prepares you for the RDL.
+8 reps + 20 s en bas|8 reps + 20 s at the bottom
+Pieds largeur d'épaules, descends en squat profond en poussant les genoux vers l'extérieur, puis remonte. Sur la dernière, reste 20 s en bas.|Feet shoulder-width apart, sink into a deep squat pushing your knees out, then stand up. On the last one, stay 20 s at the bottom.
+Squat avec tenue en bas|Squat with a bottom hold
+Talons au sol, poitrine haute. Une petite cale sous les talons aide au début.|Heels down, chest up. A small wedge under your heels helps at first.
+Général|General
+Échauffement mobilité fait|Mobility warm-up done
+Lancer l'échauffement|Start the warm-up
+Échauffement mobilité|Mobility warm-up
+Bravo. Ce sont les séances répétées, semaine après semaine, qui font les progrès.|Well done. Repeating workouts, week after week, is what makes progress.
+Commencer la séance|Start the workout
+Séance terminée|Workout finished
+Séance terminée !|Workout finished!
+Tu es prêt : place à la séance.|You're ready: time to train.
+Échauffement terminé|Warm-up finished
+Point clé|Key point
+‹ Précédent|‹ Previous
+Illustration indisponible sur cet appareil.|Picture not available on this device.
+Pause · respire et relâche|Pause · breathe and relax
+Ferro le kangourou accueille le retour|Ferro the kangaroo welcomes you back
+Ferro le kangourou court|Ferro the kangaroo running
+Ferro le kangourou célèbre|Ferro the kangaroo celebrating
+Ferro le kangourou célèbre un record|Ferro the kangaroo celebrating a record
+Ferro le kangourou dort|Ferro the kangaroo sleeping
+Ferro le kangourou explique|Ferro the kangaroo explaining
+Ferro le kangourou fait de la musculation|Ferro the kangaroo lifting weights
+Ferro le kangourou fait du crossfit|Ferro the kangaroo doing CrossFit
+Ferro le kangourou fait du vélo|Ferro the kangaroo cycling
+Ferro le kangourou nage|Ferro the kangaroo swimming
+Ferro le kangourou se repose|Ferro the kangaroo resting
+Ferro le kangourou s’échauffe|Ferro the kangaroo warming up
+Ferro le kangourou s’étire|Ferro the kangaroo stretching
+Ferro le kangourou, au repos|Ferro the kangaroo at rest
+Je suis là. Commence avec une charge qui te permet de garder le contrôle.|I'm here. Start with a weight you can keep under control.
+On prend le temps de bien s'installer. Une charge maîtrisée et un mouvement propre, c'est un bon départ.|Take the time to set up properly. A controlled weight and clean form make a good start.
+Pas besoin de se presser. Trouve tes repères, puis lance la première série.|No need to rush. Find your setup, then start the first set.
+Je remarque que plusieurs séries t'ont demandé beaucoup. Réduis légèrement la charge si la technique se dégrade.|Several sets have asked a lot of you. Lower the weight slightly if your form slips.
+L'effort est élevé depuis plusieurs séries. Allonge un peu le repos et garde une marge sur la suite.|Effort has been high for several sets. Rest a little longer and keep some margin.
+La fatigue semble s'installer. Prends le temps de récupérer ; tu n'as rien à prouver sur cette série.|Fatigue seems to be setting in. Take time to recover; you have nothing to prove on this set.
+Cette série t'a demandé beaucoup. Accorde-toi un peu plus de repos ; inutile d'augmenter la charge.|That set asked a lot of you. Take a bit more rest; no need to add weight.
+Grosse intensité. Écoute ce signal : récupère davantage avant de repartir.|High intensity. Listen to that signal: recover more before going again.
+Ça a été costaud. Reprends ton souffle et garde la même exigence sur la technique, pas sur la charge.|That was tough. Catch your breath and stay demanding on form, not on weight.
+Ton rythme a été un peu plus léger ces deux dernières semaines. On peut repartir doucement, sans chercher à rattraper le temps perdu.|Your pace has been a bit lighter these last two weeks. Start again gently, without trying to make up for lost time.
+Ton rythme d'activité augmente. C'est encourageant ; veille simplement à garder une récupération suffisante.|You're getting more active. That's encouraging; just make sure you recover enough.
+C'est suffisamment intense. Reste propre, c'est le plus important.|That's intense enough. Stay clean, that's what matters most.
+L'effort est déjà bien présent. Garde cette charge tant que le geste reste net.|The effort is already there. Keep this weight as long as your form stays sharp.
+Tu es dans une zone exigeante. La prochaine série n'a pas besoin d'être plus lourde.|You're in a demanding zone. The next set doesn't need to be heavier.
+C'est terminé pour aujourd'hui. Prends juste un instant pour faire le point sur tes sensations.|That's it for today. Take a moment to check how you feel.
+Séance bouclée. Pas besoin d'en rajouter : la régularité fera le reste.|Workout done. No need to add more: consistency will do the rest.
+Toutes les séries sont faites. Laisse maintenant le corps récupérer.|All sets are done. Now let your body recover.
+Bien, la séance est lancée. Garde la même attention sur le prochain mouvement.|Good, the workout is under way. Keep the same focus on the next exercise.
+Première série faite. Récupère tranquillement, puis on repart sans précipitation.|First set done. Recover calmly, then go again without rushing.
+Tu as tes premiers repères. Pense à souffler pendant la récupération.|You've found your first bearings. Remember to breathe while you rest.
+Encore quelques séries. La qualité du mouvement reste la priorité.|A few more sets. Movement quality stays the priority.
+La fin approche. Garde de l'amplitude et du contrôle, même si la fatigue arrive.|The end is near. Keep your range and control, even as fatigue builds.
+Tu avances bien. Ne laisse pas la fatigue décider de ta technique.|You're doing well. Don't let fatigue decide your form.
+Continue à ton rythme. Un mouvement maîtrisé vaut mieux qu'une répétition arrachée.|Keep going at your pace. A controlled rep beats a forced one.
+Le rythme est installé. Pense à respirer et garde un peu de réserve.|You're in the rhythm. Remember to breathe and keep a little in reserve.
+Prends ta récupération. Il reste du travail, mais rien ne presse.|Take your rest. There's work left, but no hurry.
+Installe un rythme régulier. Pas besoin de tout donner dès le début.|Settle into a steady rhythm. No need to give everything from the start.
+Les premières séries sont derrière toi. Prends le temps nécessaire avant la suite.|The first sets are behind you. Take the time you need before the next.
+Souffle un peu, replace-toi, puis repars quand tu es prêt.|Catch your breath, reset, then go when you're ready.
+Ferro : le repos est terminé. Toutes les séries sont faites ; tu peux clôturer ta séance.|Ferro: rest is over. All sets are done; you can finish your workout.
+la prochaine série|the next set
+! Je serai ton coach : lance ta première séance et je t'accompagne.|! I'll be your coach: start your first workout and I'll be with you.
+Salut, moi c'est|Hi, I'm
+Belle régularité aujourd'hui. Pense aussi à récupérer.|Great consistency today. Remember to recover too.
+Tu as déjà fait ta part aujourd'hui : la récupération compte aussi.|You've already done your part today: recovery counts too.
+Bonne séance aujourd'hui ! Laisse le temps au corps de s'adapter.|Good workout today! Give your body time to adapt.
+Hier, tu as bougé. Aujourd'hui, écoute ton énergie : séance ou repos, les deux comptent.|You moved yesterday. Today, listen to your energy: training or rest, both count.
+La récupération fait partie de l'entraînement. Repars quand tu te sens prêt.|Recovery is part of training. Start again when you feel ready.
+Un jour après l'effort, on laisse le corps assimiler. Pas besoin de se presser.|The day after an effort, the body adapts. No need to rush.
+On reprend à ton rythme. Pas besoin de compenser les séances manquées.|We pick up at your pace. No need to make up for missed workouts.
+Quand tu seras prêt, on pourra préparer la prochaine séance.|When you're ready, we can prepare the next workout.
+La prochaine séance t'attend, mais prends le temps de récupérer.|The next workout is waiting, but take the time to recover.
+On garde le cap, une séance après l'autre.|We stay on course, one workout at a time.
+Pars à une allure facile. Tu dois pouvoir parler sans être à bout de souffle.|Start at an easy pace. You should be able to talk without gasping.
+Relâche les épaules et laisse la foulée venir. Pas besoin d'accélérer dès le départ.|Relax your shoulders and let your stride come. No need to speed up from the start.
+Trouve une allure régulière. Si le souffle devient trop difficile, ralentis ou marche.|Find a steady pace. If breathing gets too hard, slow down or walk.
+Garde une cadence confortable. Inutile de forcer dans les premières minutes.|Keep a comfortable cadence. No need to push in the first minutes.
+Pense à boire régulièrement et à rester attentif à la circulation.|Drink regularly and stay alert to traffic.
+Vérifie ton casque et ton environnement avant de partir. Ensuite, trouve ton rythme.|Check your helmet and surroundings before you go. Then find your rhythm.
+Commence tranquillement. Cherche une respiration régulière avant d'allonger les longueurs.|Start calmly. Find steady breathing before adding lengths.
+Garde une nage souple. Fais une pause si ta respiration ou ta technique se dégrade.|Swim smoothly. Take a break if your breathing or technique slips.
+Relâche la nuque et souffle dans l'eau. La régularité compte plus que la vitesse.|Relax your neck and breathe out in the water. Consistency matters more than speed.
+Gère ton effort dès le départ. Un rythme tenable vaut mieux qu'un sprint suivi d'un arrêt.|Manage your effort from the start. A pace you can hold beats a sprint followed by a stop.
+La technique passe avant le chrono. Adapte les répétitions ou la charge si nécessaire.|Technique comes before the clock. Adapt the reps or the weight if needed.
+Lis le WOD et choisis une version que tu peux réaliser proprement du début à la fin.|Read the WOD and pick a version you can do cleanly from start to finish.
+Nouveau record sur cet exercice. Note ce qui a bien fonctionné pour pouvoir le retrouver.|New record on this exercise. Note what worked so you can repeat it.
+Tu as dépassé ta meilleure marque. Garde en tête la charge et les sensations de cette séance.|You beat your best mark. Remember the weight and how this workout felt.
+Grosse séance en volume. Hydrate-toi et laisse le temps à ton corps d'assimiler.|Big workout in volume. Hydrate and give your body time to adapt.
+Le volume était conséquent. Prévois une récupération adaptée avant de solliciter à nouveau les mêmes muscles.|That was a lot of volume. Plan enough recovery before training the same muscles again.
+Les séries prévues sont terminées. La régularité compte davantage qu'une performance isolée.|The planned sets are done. Consistency matters more than a single performance.
+Tu as suivi ton travail jusqu'au bout. Pense à récupérer avant la prochaine séance.|You followed through to the end. Remember to recover before the next workout.
+Séance courte, mais elle est faite. Reprends simplement ton rythme habituel la prochaine fois.|A short workout, but it's done. Just go back to your usual rhythm next time.
+Tu as pris un moment pour bouger aujourd'hui. C'est suffisant pour entretenir l'habitude.|You took a moment to move today. That's enough to keep the habit alive.
+Les poses de Ferro|Ferro's poses
+Une tenue par activité, une pose par situation|One outfit per activity, one pose per situation
+Ne force pas les genoux avec les mains : laisse la gravité faire le travail.|Don't push your knees down with your hands: let gravity do the work.
+Ouvre les hanches et étire l'intérieur des cuisses en douceur : la base du grand écart facial.|Opens the hips and gently stretches the inner thighs: the foundation of the middle split.
+Adducteurs sur le côté|Side-lying adductors
+Bassin bien de profil, sans rouler en arrière.|Hips stacked, without rolling back.
+Étire l'intérieur de la cuisse sans aucune charge sur le dos.|Stretches the inner thigh with no load on the back.
+Avant-bras au sol, dos neutre. Écarte moins les genoux si ça appuie dessus.|Forearms on the floor, neutral back. Bring your knees closer if there's pressure on them.
+À quatre pattes, écarte les genoux, chevilles alignées avec les genoux : recule doucement le bassin vers l'arrière.|On all fours, spread your knees, ankles in line with them: gently move your hips back.
+Étire les adducteurs en profondeur, souvent le premier frein du grand écart facial.|Deeply stretches the adductors, often what limits the middle split first.
+Assouplit en mouvement et renforce dans l'amplitude : c'est la souplesse qui sert vraiment.|Builds flexibility in motion and strength through the range: the kind of flexibility you really use.
+Pieds très écartés, descends sur une jambe en gardant l'autre tendue, pointe du pied vers le haut, puis passe de l'autre côté.|Feet very wide, sink onto one leg while keeping the other straight, toes up, then switch sides.
+Talon de la jambe pliée au sol. Au début, descends seulement à mi-hauteur, bras tendus devant toi pour l'équilibre.|Heel of the bent leg on the floor. At first go only halfway down, arms out in front for balance.
+Adducteurs et ischios|Adductors and hamstrings
+Assis, jambes tendues écartées autant que possible, pointes de pieds vers le ciel : penche le buste vers l'avant, dos long.|Sitting, legs straight and as wide as you can, toes to the sky: lean forward with a long back.
+Bascule depuis les hanches, sans arrondir le dos. Mains au sol devant toi.|Tilt from the hips without rounding your back. Hands on the floor in front of you.
+Écart assis|Seated straddle
+Debout, pieds très écartés : plie une jambe et transfère ton poids dessus, l'autre jambe reste tendue, pied à plat.|Standing with feet very wide: bend one leg and shift your weight onto it, the other leg stays straight, foot flat.
+Fente latérale tenue|Side lunge hold
+Fesses vers l'arrière comme pour t'asseoir, buste fier. Mains sur la cuisse pliée.|Hips back as if sitting down, chest proud. Hands on the bent thigh.
+Debout, pieds très écartés et parallèles : penche le buste vers l'avant depuis les hanches et laisse les mains descendre vers le sol.|Standing with feet very wide and parallel: lean forward from the hips and let your hands go down toward the floor.
+Dos long, genoux légèrement déverrouillés. Remonte lentement, mains sur les cuisses.|Long back, knees slightly unlocked. Come up slowly, hands on your thighs.
+Écart debout penché|Standing wide-leg fold
+Étire l'intérieur et l'arrière des cuisses sans t'asseoir : idéal dehors.|Stretches the inner and back thighs without sitting: ideal outdoors.
+Fléchisseurs de hanche (psoas)|Hip flexors (psoas)
+Genou arrière au sol, pied avant devant toi : avance doucement le bassin, buste droit.|Back knee down, front foot ahead of you: gently move your hips forward, chest up.
+Serre le fessier de la jambe arrière pour mieux sentir l'avant de la hanche. Si le sol est dur, fais la fente debout.|Squeeze the glute of the back leg to feel the front of the hip better. If the floor is hard, do the standing lunge.
+Étire le psoas et les fléchisseurs de hanche, raccourcis par la position assise.|Stretches the psoas and hip flexors, shortened by sitting.
+Debout, un grand pas en arrière, talon arrière décollé : plie les deux genoux et pousse doucement le bassin vers l'avant.|Standing, take a big step back, back heel up: bend both knees and gently push your hips forward.
+Fente debout|Standing lunge
+Serre le fessier de la jambe arrière et rentre un peu le ventre, sans cambrer.|Squeeze the glute of the back leg and draw your belly in slightly, without arching.
+Étire l'avant de la hanche sans poser le genou au sol.|Stretches the front of the hip without putting your knee down.
+En grande fente, pose les deux mains au sol à l'intérieur du pied avant, puis ouvre le bras du côté de la jambe avant vers le ciel en suivant la main des yeux.|In a deep lunge, put both hands on the floor inside the front foot, then open the arm on the front-leg side toward the sky, following your hand with your eyes.
+Hanches et haut du dos|Hips and upper back
+Jambe arrière tendue, mouvement lent. Revient au centre entre chaque ouverture.|Back leg straight, slow movement. Return to center between each opening.
+Demi grand écart|Half split
+Depuis la fente basse, recule le bassin au-dessus du genou arrière et tends la jambe avant, pointe de pied vers toi.|From the low lunge, move your hips back over the back knee and straighten the front leg, toes toward you.
+Étire l'arrière de la cuisse, l'autre clé du grand écart antéro-postérieur.|Stretches the back of the thigh, the other key to the front split.
+Bassin face à l'avant, jambe arrière droite. Garde le poids dans les mains pour contrôler la descente.|Hips facing forward, back leg straight. Keep weight in your hands to control the descent.
+Depuis la fente, glisse doucement vers le grand écart antéro-postérieur, mains au sol de chaque côté, et arrête-toi au premier vrai étirement.|From the lunge, slide gently toward the front split, hands on the floor on each side, and stop at the first real stretch.
+Grand écart progressif|Progressive split
+Ischios, psoas et quadriceps|Hamstrings, psoas and quads
+La posture objectif, travaillée à ta hauteur du jour, sans jamais forcer.|The goal position, worked at your height of the day, never forced.
+Quadriceps et hanche|Quads and hip
+Quadriceps à quatre pattes|Quad stretch on all fours
+Ventre légèrement rentré, sans cambrer. Si tu n'attrapes pas le pied, tiens simplement le genou plié.|Belly slightly in, no arching. If you can't reach your foot, just hold the knee bent.
+Étire le quadriceps et l'avant de la hanche, ce qui retient souvent la jambe arrière du grand écart.|Stretches the quad and the front of the hip, which often holds back the rear leg in the split.
+Debout, attrape un pied derrière toi et rapproche le talon des fesses, genoux côte à côte.|Standing, grab one foot behind you and bring your heel to your glutes, knees side by side.
+Fixe un point devant toi pour l'équilibre et serre le fessier. L'autre bras peut rester tendu sur le côté.|Look at a fixed point for balance and squeeze your glute. The other arm can stay out to the side.
+La version debout de l'étirement du quadriceps, faisable partout.|The standing version of the quad stretch, doable anywhere.
+Quadriceps debout|Standing quad stretch
+Allongé sur le dos, un pied au sol, attrape l'autre cuisse à deux mains et tends doucement la jambe vers le ciel.|On your back, one foot on the floor, hold the other thigh with both hands and gently straighten the leg toward the sky.
+Bas du dos au sol. Plie un peu le genou si ça tire derrière le genou plutôt que dans la cuisse.|Lower back on the floor. Bend the knee a little if you feel it behind the knee rather than in the thigh.
+Ischios allongé|Lying hamstring stretch
+Étire l'arrière de la cuisse sans charger le dos : le point de départ le plus sûr.|Stretches the back of the thigh without loading your back: the safest starting point.
+Debout, un pied devant, jambe avant tendue, pointe relevée ; la jambe arrière est un peu pliée. Penche-toi depuis les hanches, mains vers le pied avant.|Standing, one foot in front, front leg straight, toes up; the back leg slightly bent. Lean from the hips, hands toward the front foot.
+Dos long, regard vers le pied. Penche-toi un peu moins si le dos s'arrondit.|Long back, eyes on your foot. Lean a little less if your back rounds.
+Ischios debout|Standing hamstring stretch
+Étire l'arrière de la cuisse sans t'asseoir ni t'allonger.|Stretches the back of the thigh without sitting or lying down.
+Assis, une jambe tendue devant toi, l'autre pied contre l'intérieur de la cuisse : penche-toi depuis les hanches vers la cheville.|Sitting, one leg straight in front, the other foot against the inner thigh: lean from the hips toward your ankle.
+Pense « nombril vers la cuisse », pas « tête vers le genou ».|Think “navel to thigh”, not “head to knee”.
+Pince une jambe|One-leg forward fold
+Travaille l'arrière de la jambe une jambe à la fois, plus facile à doser que les deux ensemble.|Works the back of the leg one side at a time, easier to control than both together.
+Debout pieds joints, genoux fléchis, laisse le buste descendre vers le sol puis tends doucement les jambes.|Standing feet together, knees bent, let your upper body hang down, then gently straighten your legs.
+Pince debout|Standing forward fold
+Relâche la tête et les bras ; remonte en déroulant lentement, genoux fléchis.|Relax your head and arms; roll up slowly, knees bent.
+Tu travailles directement la position du test doigts-sol.|You train the fingers-to-floor test position directly.
+Allongé sur le dos, monte une jambe tendue le plus haut possible sans l'aider avec les mains, puis redescends lentement.|On your back, raise one straight leg as high as you can without using your hands, then lower slowly.
+Levés de jambe actifs|Active leg raises
+Pointe de pied vers toi, l'autre jambe reste plaquée au sol.|Toes toward you, the other leg stays flat on the floor.
+Souplesse active : tes muscles apprennent à utiliser l'amplitude gagnée.|Active flexibility: your muscles learn to use the range you've gained.
+8 par côté|8 per side
+Buste droit, sans élan. Fixe un point devant toi pour l'équilibre.|Chest up, no momentum. Look at a fixed point for balance.
+Debout, monte lentement une jambe tendue devant toi le plus haut possible, tiens 2 s, puis redescends sans la laisser tomber.|Standing, slowly raise a straight leg in front as high as you can, hold 2 s, then lower without dropping it.
+La version debout des levés de jambe : de la souplesse que tu contrôles.|The standing version of leg raises: flexibility you control.
+Levé de jambe avant|Front leg raise
+3 cycles par côté|3 cycles per side
+Allongé, tiens ta cuisse à deux mains, jambe tendue vers le ciel : pousse la jambe contre tes mains 5 s sans bouger, relâche, puis gagne un peu d'amplitude. Fais 3 cycles.|Lying down, hold your thigh with both hands, leg straight to the sky: push the leg into your hands 5 s without moving, relax, then gain a little range. Do 3 cycles.
+Cette méthode aide le système nerveux à accepter plus d'amplitude.|This method helps the nervous system accept more range.
+Contracté-relâché|Contract-relax
+Pousse à environ 30 % de ta force, jamais à fond.|Push at about 30% of your strength, never all out.
+Appuie à environ 30 % de ta force, dos long.|Press at about 30% of your strength, long back.
+Contracté-relâché debout|Standing contract-relax
+Debout, talon devant toi, jambe tendue, penché depuis les hanches : appuie le talon dans le sol 5 s sans bouger, relâche, puis penche-toi un peu plus. Fais 3 cycles.|Standing, heel in front, leg straight, leaning from the hips: press your heel into the floor 5 s without moving, relax, then lean a bit further. Do 3 cycles.
+La même méthode que la version au sol, sans t'allonger.|The same method as the floor version, without lying down.
+Fessiers et rotateurs de hanche|Glutes and hip rotators
+Ouvre les fessiers et les rotateurs de hanche, utiles pour le squat et les kicks.|Opens the glutes and hip rotators, useful for squats and kicks.
+Si le genou tire, rapproche le pied du bassin ou fais plutôt le chiffre 4.|If your knee pulls, bring your foot closer to your hips or do the figure 4 instead.
+Allongé sur le dos, pose une cheville sur le genou opposé et tire la cuisse du dessous vers toi.|On your back, put one ankle on the opposite knee and pull the lower thigh toward you.
+Chiffre 4 allongé|Lying figure 4
+La version douce du pigeon, sans pression sur le genou.|The gentle version of the pigeon, without pressure on the knee.
+Tête et épaules au sol ; pousse doucement le genou croisé vers l'extérieur.|Head and shoulders on the floor; gently push the crossed knee outward.
+Chiffre 4 debout|Standing figure 4
+Debout, pose une cheville sur le genou opposé, puis plie la jambe d'appui comme pour t'asseoir, buste penché vers l'avant.|Standing, put one ankle on the opposite knee, then bend the standing leg as if sitting down, leaning forward.
+Mains jointes devant la poitrine, regard fixe. Descends moins si tu perds l'équilibre.|Hands together at your chest, eyes fixed. Go less deep if you lose balance.
+Étire les fessiers sans t'asseoir au sol, et travaille l'équilibre en prime.|Stretches the glutes without sitting on the floor, and trains balance too.
+Bras tendus devant toi pour faire contrepoids. Si les talons décollent, écarte un peu plus les pieds et ouvre les pointes.|Arms out in front as a counterweight. If your heels lift, widen your feet a bit and turn your toes out.
+Chevilles et hanches|Ankles and hips
+Descends en squat profond, pieds largeur d'épaules, talons au sol, coudes contre l'intérieur des genoux : reste en bas.|Sink into a deep squat, feet shoulder-width, heels down, elbows against the inside of your knees: stay at the bottom.
+Rend la position confortable : chevilles, hanches et dos travaillent ensemble.|Makes the position comfortable: ankles, hips and back work together.
+Des chevilles raides font décoller les talons et arrondir le dos en squat.|Stiff ankles make your heels lift and your back round in the squat.
+En petite fente, mains sur la cuisse avant : pousse le genou avant vers l'avant, au-delà des orteils, sans décoller le talon, puis reviens.|In a short lunge, hands on the front thigh: push the front knee forward past your toes without lifting the heel, then return.
+Genou dans l'axe du 2e orteil. Allonge un peu la fente quand ça devient facile.|Knee in line with the second toe. Lengthen the lunge a little when it gets easy.
+Mobilité de cheville en fente|Ankle mobility in a lunge
+Allongé sur le dos, plie les genoux et pose les pieds au sol. Ouvre les bras sur les côtés en forme de cactus, paumes vers le haut, et laisse la poitrine s'ouvrir doucement.|On your back, knees bent and feet on the floor. Open your arms to the sides in a cactus shape, palms up, and let your chest open gently.
+Garde les côtes relâchées et ne cherche pas à plaquer les épaules au sol.|Keep your ribs relaxed and don't try to pin your shoulders to the floor.
+Ouverture des bras au sol|Floor chest opener
+Ouvre la poitrine sans aucune charge sur les épaules.|Opens the chest with no load on the shoulders.
+Poitrine et épaules|Chest and shoulders
+Assouplit les pectoraux en mouvement, une bonne préparation des épaules.|Loosens the pecs in motion, good preparation for the shoulders.
+Debout, bras tendus devant toi à hauteur d'épaules : ouvre-les largement vers l'arrière, puis ramène-les devant toi.|Standing, arms straight out at shoulder height: open them wide to the back, then bring them in front again.
+Mouvement fluide et contrôlé, sans à-coup ; épaules basses.|Smooth, controlled movement, no jerks; shoulders down.
+Ouverture des bras debout|Standing chest opener
+Coudes vers l'arrière|Elbows back
+Grandis-toi et garde le menton rentré, sans cambrer.|Stand tall and keep your chin tucked, without arching.
+Ouvre la poitrine et l'avant des épaules, tirés vers l'avant par la position assise.|Opens the chest and the front of the shoulders, pulled forward by sitting.
+Arrière de l'épaule|Back of the shoulder
+Bras croisé|Cross-body arm stretch
+Tends un bras devant toi et ramène-le contre la poitrine avec l'autre main, au niveau du coude.|Reach one arm in front and pull it to your chest with the other hand at the elbow.
+Épaule basse, loin de l'oreille.|Shoulder down, away from your ear.
+Étire l'arrière de l'épaule, souvent raide chez ceux qui font beaucoup de tirages.|Stretches the back of the shoulder, often stiff in people who do a lot of pulling.
+Libère l'arrière du bras et les dorsaux pour lever les bras droit au-dessus de la tête.|Frees the back of the arm and the lats so you can raise your arms straight overhead.
+Monte un bras, plie le coude derrière la tête et pousse doucement le coude avec l'autre main.|Raise one arm, bend the elbow behind your head and gently push the elbow with the other hand.
+Triceps derrière la tête|Overhead triceps stretch
+Triceps et dorsaux|Triceps and lats
+Tête droite, ventre légèrement rentré, sans cambrer.|Head straight, belly slightly in, no arching.
+Dos droit, sans cambrer. Ce n'est pas grave si les doigts ne se touchent pas.|Straight back, no arching. It's fine if your fingers don't touch.
+Mains dans le dos|Hands behind the back
+Travaille directement la rotation des épaules mesurée par le test.|Directly trains the shoulder rotation measured by the test.
+Une main passe par-dessus l'épaule, l'autre par en bas dans le dos : rapproche doucement les doigts, sans forcer.|One hand goes over the shoulder, the other from below behind your back: gently bring your fingers closer, without forcing.
+Debout, pieds un peu écartés, une main sur la hanche : monte l'autre bras au-dessus de la tête et penche-toi sur le côté.|Standing, feet slightly apart, one hand on your hip: raise the other arm overhead and lean to the side.
+Dorsaux et flancs|Lats and sides
+Inclinaison latérale|Side bend
+Libère les dorsaux et les flancs pour lever les bras droit au-dessus de la tête.|Frees the lats and sides so you can raise your arms straight overhead.
+Reste bien de face, sans tourner le buste vers l'avant.|Stay facing forward, without turning your chest.
+Debout, bras tendus sur les côtés : fais des cercles lents, d'abord petits puis de plus en plus grands.|Standing, arms out to the sides: make slow circles, small at first, then bigger and bigger.
+Mobilise l'épaule sur toute son amplitude, sans bâton ni élastique.|Moves the shoulder through its full range, no stick or band.
+Épaules basses, mouvement contrôlé.|Shoulders down, controlled movement.
+Apprend aux omoplates à bien bouger bras levés, sans mur ni matériel.|Teaches your shoulder blades to move well with arms raised, no wall or equipment.
+Debout, penché en avant dos plat, genoux un peu pliés : lève les bras en Y, puis en T, puis en W, en serrant les omoplates à chaque fois.|Standing, hinged forward with a flat back, knees slightly bent: raise your arms in a Y, then a T, then a W, squeezing your shoulder blades each time.
+Pouces vers le ciel, cou dans le prolongement du dos.|Thumbs to the sky, neck in line with your back.
+Y-T-W debout|Standing Y-T-W
+Debout, doigts croisés, bras tendus devant toi : arrondis le haut du dos et pousse les mains vers l'avant.|Standing, fingers interlaced, arms out in front: round your upper back and push your hands forward.
+Dos rond bras devant|Upper-back rounding stretch
+Haut du dos|Upper back
+Laisse la tête suivre le mouvement et respire dans le dos.|Let your head follow and breathe into your back.
+Étire l'espace entre les omoplates, souvent tendu.|Stretches the space between the shoulder blades, often tense.
+Mobilise chaque vertèbre en douceur.|Gently moves each vertebra.
+Chat-vache debout|Standing cat-cow
+Debout, genoux pliés, mains sur les cuisses : arrondis le dos en rentrant le menton, puis creuse-le en ouvrant la poitrine, lentement.|Standing, knees bent, hands on your thighs: round your back and tuck your chin, then arch it as you open your chest, slowly.
+La version debout du chat-vache, faisable n'importe où.|The standing version of cat-cow, doable anywhere.
+Allongé sur le dos, ramène les deux genoux vers la poitrine en les tenant sous les genoux.|On your back, bring both knees to your chest, holding them under the knees.
+Bas du dos et fessiers|Lower back and glutes
+Détend le bas du dos et les fessiers, en douceur.|Gently relaxes the lower back and glutes.
+Genoux à la poitrine|Knees to chest
+Tête et épaules relâchées au sol. Tu peux te balancer doucement.|Head and shoulders relaxed on the floor. You can rock gently.
+Allongé sur le dos, plie un genou et laisse-le tomber de l'autre côté du corps, bras ouverts, regard vers le bras opposé.|On your back, bend one knee and let it drop to the other side of your body, arms open, looking at the opposite arm.
+Bas et haut du dos|Lower and upper back
+Les épaules restent au sol ; le genou n'a pas besoin de toucher le sol.|Shoulders stay on the floor; the knee doesn't have to touch it.
+Redonne de la rotation au dos, souvent bloqué par la posture assise.|Gives rotation back to a spine often blocked by sitting.
+Torsion allongée|Lying twist
+Debout, pieds largeur de bassin, mains sur les hanches : tourne doucement le buste d'un côté et tiens.|Standing, feet hip-width, hands on your hips: gently turn your torso to one side and hold.
+La rotation du dos sans aller au sol.|Back rotation without going to the floor.
+Le bassin reste de face, seul le buste tourne.|Hips stay facing forward, only the torso turns.
+Rotation du buste debout|Standing torso twist
+Allongé sur le ventre, avant-bras au sol sous les épaules : soulève le buste et laisse le bas du dos se détendre.|Lying on your stomach, forearms under your shoulders: lift your chest and let your lower back relax.
+Bas du dos|Lower back
+Redonne de l'extension à la colonne et compense la position assise.|Gives the spine extension back and offsets sitting.
+Épaules loin des oreilles, fessiers relâchés. Reste sous toute douleur.|Shoulders away from your ears, glutes relaxed. Stay below any pain.
+Debout, tends les bras au-dessus de la tête, paumes jointes, et pousse les mains vers le ciel puis légèrement vers l'arrière.|Standing, reach your arms overhead, palms together, and push your hands to the sky, then slightly back.
+Grandissement bras levés|Overhead reach
+Ouvre le haut du dos pour lever les bras droit au-dessus de la tête.|Opens the upper back so you can raise your arms straight overhead.
+Ventre légèrement rentré : c'est le haut du dos qui s'ouvre, pas le bas qui se creuse.|Belly slightly in: the upper back opens, the lower back doesn't arch.
+Genoux écartés si le ventre gêne. Si les genoux tirent, ne descends pas jusqu'aux talons.|Knees apart if your belly is in the way. If your knees pull, don't go all the way to your heels.
+Posture de l'enfant|Child's pose
+À genoux, fesses vers les talons, bras allongés devant toi : laisse le dos s'étirer et respire lentement.|Kneeling, hips toward your heels, arms stretched out in front: let your back lengthen and breathe slowly.
+Étire le dos et les dorsaux tout en calmant le système nerveux.|Stretches the back and lats while calming the nervous system.
+Corrige la tête en avant liée aux écrans et renforce les muscles profonds du cou.|Corrects the forward head posture caused by screens and strengthens the deep neck muscles.
+Cou|Neck
+Debout ou assis, dos droit : rentre le menton comme pour faire un double menton, tiens 3 s, relâche.|Standing or sitting, back straight: tuck your chin as if making a double chin, hold 3 s, release.
+La tête glisse en arrière, elle ne bascule pas vers le bas.|Your head slides back; it doesn't tilt down.
+Menton rentré|Chin tuck
+10 avant + 10 côté, par jambe|10 forward + 10 sideways, per leg
+Amplitude progressive, buste stable. Fixe un point devant toi ; réduis l'amplitude si tu perds l'équilibre.|Gradual range, stable torso. Look at a fixed point; reduce the range if you lose balance.
+Debout, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.|Standing, swing one leg back and forth, then side to side in front of you.
+Prépare l'amplitude en mouvement, comme un kick contrôlé.|Prepares your range in motion, like a controlled kick.
+Buste droit, pointe du pied vers l'avant. Fixe un point devant toi pour l'équilibre.|Chest up, toes forward. Look at a fixed point for balance.
+Debout, monte la jambe tendue sur le côté le plus haut possible, tiens 2 s, redescends lentement.|Standing, raise a straight leg to the side as high as you can, hold 2 s, lower slowly.
+Développe la force dans l'amplitude : c'est ce qui donne des kicks hauts.|Builds strength through the range: that's what makes high kicks.
+Levé de jambe latéral|Side leg raise
+Armé de kick tenu|Kick chamber hold
+Contrôle sur toute la durée, sans élan. Garde la garde haute pour l'équilibre.|Control all the way, no momentum. Keep your guard up for balance.
+Monte le genou en position d'armé de kick latéral, tends lentement la jambe, tiens 3 s, replie.|Raise your knee into a side-kick chamber, slowly extend the leg, hold 3 s, fold back.
+Renforce la hanche dans la position exacte du kick.|Strengthens the hip in the exact kick position.
+Grand écart facial|Middle split
+Jambes écartées sur les côtés|Legs out to the sides
+Debout, écarte progressivement les jambes sur les côtés. Arrête-toi au premier étirement net, sans forcer. Mesure la distance entre ton entrejambe et le sol.|Standing, gradually slide your legs out to the sides. Stop at the first clear stretch, without forcing. Measure the distance between your crotch and the floor.
+Hauteur entrejambe-sol en écart|Crotch-to-floor height in the straddle
+C'est l'objectif où l'anatomie compte le plus : l'orientation et la profondeur de l'articulation de la hanche varient d'une personne à l'autre. Certaines personnes ne descendront jamais complètement au sol, même en s'entraînant bien.|This is the goal where anatomy matters most: the angle and depth of the hip joint vary from person to person. Some people will never get all the way down, even with good training.
+Le grand écart facial demande surtout de la souplesse des adducteurs (l'intérieur des cuisses) et des ischio-jambiers, avec un bassin qui bascule vers l'avant.|The middle split mostly needs flexible adductors (inner thighs) and hamstrings, with hips that tilt forward.
+Le programme mélange étirements tenus et mouvements contrôlés, notamment la fente cosaque, sans matériel ni installation particulière.|The program mixes held stretches and controlled movements, including the Cossack lunge, with no equipment or special setup.
+Compte plusieurs mois de pratique régulière pour des progrès nets, et souvent bien plus pour un grand écart complet, s'il est possible pour toi. Gagner quelques centimètres est déjà une vraie réussite.|Expect several months of regular practice for clear progress, and often much longer for a full split, if it's possible for you. Gaining a few centimeters is already a real success.
+Grand écart antéro-postérieur|Front split
+Une jambe devant, une derrière|One leg in front, one behind
+Depuis une fente, glisse doucement vers le grand écart sans chercher la douleur. Arrête-toi au premier étirement net. Mesure la distance entre le bas du bassin et le sol, du côté le moins souple.|From a lunge, slide gently toward the split without looking for pain. Stop at the first clear stretch. Measure the distance between your hips and the floor on your less flexible side.
+Hauteur bassin-sol en grand écart (côté le moins souple)|Hip-to-floor height in the split (less flexible side)
+Beaucoup de gens sont bloqués par l'avant de la hanche arrière, raccourci par les heures passées assis : c'est pour ça que le programme travaille autant la fente basse et le quadriceps.|Many people are limited by the front of the rear hip, shortened by hours of sitting: that's why the program works so much on the low lunge and the quads.
+Le grand écart antéro-postérieur combine trois zones : l'arrière de la cuisse de la jambe avant (ischio-jambiers), l'avant de la hanche et le quadriceps de la jambe arrière.|The front split combines three areas: the back of the front thigh (hamstrings), and the front of the hip and quad of the rear leg.
+Ton côté le moins souple fixe ton niveau : travaille les deux côtés, et mesure le moins bon.|Your less flexible side sets your level: work both sides and measure the weaker one.
+Il est souvent plus accessible que le facial, mais compte généralement plusieurs mois, voire plus d'un an, selon ton point de départ.|It's often more accessible than the middle split, but usually takes several months, or even over a year, depending on where you start.
+Souplesse de l’arrière des jambes|Flexible hamstrings
+Debout pieds joints, jambes tendues, penche-toi doucement vers l'avant sans à-coup. Mesure la distance entre le bout de tes doigts et le sol (0 si tu touches).|Standing feet together, legs straight, lean forward gently without jerking. Measure the distance between your fingertips and the floor (0 if you touch).
+Distance doigts-sol, jambes tendues|Fingers-to-floor distance, legs straight
+Le but est de basculer depuis les hanches avec le dos long, pas d'arrondir le dos pour aller chercher le sol à tout prix.|The aim is to tilt from the hips with a long back, not to round your back to reach the floor at all costs.
+Le programme commence par des mouvements contrôlés au sol, puis passe progressivement aux positions assises et debout, sans accessoire.|The program starts with controlled movements on the floor, then gradually moves to sitting and standing positions, with no accessories.
+Ne pas toucher ses orteils vient surtout des ischio-jambiers (l'arrière des cuisses), parfois des mollets et du bas du dos.|Not reaching your toes mostly comes from the hamstrings (back of the thighs), sometimes the calves and lower back.
+C'est l'objectif le plus rapide : beaucoup de gens progressent nettement en 6 à 12 semaines de pratique régulière.|This is the fastest goal: many people clearly improve in 6 to 12 weeks of regular practice.
+Rester accroupi talons au sol|Squat all the way down, heels flat
+Descends en squat profond, pieds largeur d'épaules, talons au sol, sans te tenir. Chronomètre combien de temps tu restes en bas confortablement.|Sink into a deep squat, feet shoulder-width, heels down, without holding on. Time how long you can stay down comfortably.
+Temps tenu en squat profond, talons au sol|Time held in a deep squat, heels down
+Le programme travaille chaque maillon séparément, puis la position elle-même, tenue de plus en plus longtemps.|The program works on each link separately, then on the position itself, held longer and longer.
+Les chevilles sont souvent le vrai frein : si tes talons décollent, c'est probablement elles. La longueur des fémurs joue aussi : certaines morphologies ont besoin de pieds plus écartés ou d'une petite cale.|Ankles are often the real limit: if your heels lift, that's probably why. Thigh length matters too: some builds need wider feet or a small wedge.
+Un squat profond talons au sol demande des chevilles mobiles, des hanches qui se plient bien et un dos qui reste stable.|A deep squat with heels down needs mobile ankles, hips that fold well and a stable back.
+On sent souvent la différence en quelques semaines ; une position vraiment confortable peut prendre quelques mois.|You often feel the difference within a few weeks; a truly comfortable position can take a few months.
+Bras au-dessus de la tête, mains dans le dos|Arms overhead, hands behind the back
+Souplesse des épaules|Shoulder flexibility
+Une main passe par-dessus l'épaule, l'autre par en bas dans le dos : rapproche-les sans forcer et mesure l'écart entre les bouts des doigts (0 s'ils se touchent). Note toujours le même côté.|One hand goes over the shoulder, the other from below behind your back: bring them closer without forcing and measure the gap between your fingertips (0 if they touch). Always record the same side.
+Écart entre les mains dans le dos|Gap between hands behind the back
+Des pectoraux et des dorsaux raides, fréquents avec la muscu sans étirements et la position assise, tirent les épaules vers l'avant.|Stiff pecs and lats, common when lifting without stretching and sitting a lot, pull the shoulders forward.
+Le programme combine des ouvertures douces au sol et de la mobilité contrôlée pour que tu gardes la maîtrise de l'amplitude gagnée.|The program combines gentle floor openers and controlled mobility so you stay in control of the range you gain.
+Lever les bras droit au-dessus de la tête ou rapprocher les mains dans le dos demande des épaules mobiles, mais aussi un haut du dos qui s'ouvre.|Raising your arms straight overhead or bringing your hands together behind your back needs mobile shoulders, but also an upper back that opens.
+Les premiers effets se sentent souvent en quelques semaines ; le test des mains dans le dos évolue plus lentement.|You often feel the first effects within a few weeks; the hands-behind-the-back test changes more slowly.
+Dos et posture|Back and posture
+Un dos mobile et une meilleure posture|A mobile back and better posture
+Allonge-toi sur le dos, jambes pliées et pieds au sol. Tends les bras au-dessus de la tête, sans cambrer. Mesure l'écart entre tes pouces et le sol (0 s'ils le touchent).|Lie on your back, knees bent and feet on the floor. Reach your arms overhead without arching. Measure the gap between your thumbs and the floor (0 if they touch).
+Distance pouces-mur, dos au mur bras levés|Thumb gap, arms overhead
+Le programme travaille la flexion, l'extension et la rotation de la colonne, sans accessoire ni installation particulière.|The program works on bending, extending and rotating the spine, with no accessories or special setup.
+Les étirements aident à retrouver de l'amplitude, mais bouger souvent dans la journée et renforcer le dos et les fessiers comptent autant. Ta muscu fait déjà une partie du travail.|Stretching helps you regain range, but moving often during the day and strengthening your back and glutes matter just as much. Your lifting already does part of the job.
+Si tu as mal au dos de façon persistante, la souplesse n'est pas forcément en cause : parles-en à un médecin ou à un kiné.|If your back hurts persistently, flexibility isn't necessarily the cause: talk to a doctor or physiotherapist.
+Une bonne posture n'est pas une position figée : c'est un dos qui sait bouger dans toutes les directions et des muscles qui tiennent sans effort.|Good posture isn't a fixed position: it's a back that can move in every direction and muscles that hold without effort.
+Le confort revient souvent en quelques semaines. La posture, elle, est une habitude : elle change avec le temps et la régularité.|Comfort often returns within a few weeks. Posture is a habit: it changes with time and consistency.
+Debout sans prendre appui, lève lentement une jambe tendue sur le côté, sans élan ni basculer le buste. Mesure la hauteur atteinte par ton pied depuis le sol.|Standing without support, slowly raise a straight leg to the side, without momentum or leaning. Measure how high your foot gets from the floor.
+Hauteur du pied en levé de jambe latéral|Foot height in the side leg raise
+C'est pour ça que le programme mélange étirements et exercices actifs (levés de jambe, armé tenu), qui apprennent à tes muscles à travailler en position étirée.|That's why the program mixes stretches with active exercises (leg raises, chamber holds), which teach your muscles to work in a stretched position.
+Garde les grands balancements pour l'échauffement, et les étirements longs pour après l'entraînement ou une séance à part.|Keep big swings for the warm-up, and long stretches for after training or a separate session.
+Un kick haut demande de la souplesse (adducteurs, ischios, fessiers), mais surtout de la force dans l'amplitude : savoir monter et tenir la jambe haut, pas seulement y arriver avec l'élan.|A high kick needs flexibility (adductors, hamstrings, glutes), but above all strength through the range: being able to raise and hold the leg high, not just swing it there.
+Compte plusieurs mois pour gagner nettement en hauteur. La souplesse active progresse moins vite que la passive, mais c'est elle qui sert en combat.|Expect several months to clearly gain height. Active flexibility improves more slowly than passive, but it's the one you use in a fight.
+Déjà souple|Already flexible
+Vise une sensation d'étirement d'environ 5 ou 6 sur 10. Une douleur vive, un pincement, des fourmillements ou un engourdissement : tu arrêtes.|Aim for a stretch of about 5 or 6 out of 10. Sharp pain, pinching, tingling or numbness: stop.
+Ça tire, ça ne fait pas mal|It pulls, it doesn't hurt
+La souplesse, c'est d'abord ton cerveau|Flexibility starts in your brain
+Les premières semaines, tes muscles ne s'allongent presque pas : c'est ton système nerveux qui apprend à tolérer l'étirement. Les tissus s'adaptent plus tard, avec des mois de pratique.|In the first weeks your muscles barely lengthen: your nervous system learns to tolerate the stretch. Tissues adapt later, with months of practice.
+2 à 4 séances courtes par semaine valent mieux qu'une grosse séance où tu forces. Et les gains se perdent peu à peu si tu arrêtes longtemps.|2 to 4 short sessions a week beat one big session where you force. And gains fade gradually if you stop for long.
+La régularité bat l'intensité|Consistency beats intensity
+Respire et relâche|Breathe and relax
+Souffle lentement, surtout à l'expiration, et laisse le muscle se détendre. Pas d'à-coups pour aller plus loin.|Breathe slowly, especially out, and let the muscle relax. No jerking to go further.
+Quelques minutes de mouvement avant, ou à la fin de ta séance de muscu. Évite les longs étirements tenus juste avant un effort explosif : garde-les pour après ou pour une séance à part.|A few minutes of movement first, or at the end of your lifting workout. Avoid long held stretches right before an explosive effort: keep them for afterward or a separate session.
+Étire-toi échauffé|Stretch when warm
+Chaque corps est différent|Every body is different
+La forme de tes os, surtout aux hanches, fixe des limites qu'aucun étirement ne change. Compare-toi à toi-même, pas aux photos des réseaux sociaux.|The shape of your bones, especially at the hips, sets limits no stretch can change. Compare yourself to yourself, not to social media photos.
+La souplesse utile, c'est l'amplitude que tu contrôles. Les exercices actifs du programme servent à ça.|Useful flexibility is the range you control. That's what the active exercises in the program are for.
+Souple et fort|Flexible and strong
+Ferro ne remplace pas un avis médical : en cas de douleur, de blessure récente ou de problème de santé, demande conseil à un professionnel.|Ferro doesn't replace medical advice: if you have pain, a recent injury or a health issue, ask a professional.
+Prépare doucement les articulations.|Gently prepares your joints.
+· côté|· side
+Concentre-toi sur le côté|Focus on the side
+Relâche les muscles, respire tranquillement et prépare le mouvement suivant.|Relax your muscles, breathe calmly and get ready for the next move.
+Récupération|Recovery
+Une courte pause pour garder des mouvements propres.|A short break to keep your movements clean.
+Debout, genoux pliés, mains sur les cuisses : arrondis doucement le dos en expirant, puis ouvre la poitrine en inspirant. Enchaîne lentement pendant 40 secondes.|Standing, knees bent, hands on your thighs: gently round your back as you breathe out, then open your chest as you breathe in. Continue slowly for 40 seconds.
+Ne force pas l’amplitude.|Don't force the range.
+Retour au calme · Chat-vache|Cool-down · Cat-cow
+Retour au calme · Chat-vache debout|Cool-down · Standing cat-cow
+Termine en douceur et retrouve une respiration calme.|Finish gently and let your breathing settle.
+À quatre pattes, arrondis doucement le dos en expirant, puis ouvre la poitrine en inspirant. Enchaîne lentement pendant 40 secondes.|On all fours, gently round your back as you breathe out, then open your chest as you breathe in. Continue slowly for 40 seconds.
+La méthode contracté-relâché est retirée : on garde des étirements doux et progressifs.|The contract-relax method is removed: we keep gentle, gradual stretches.
+Indique ton âge (entre 10 et 100 ans).|Enter your age (between 10 and 100).
+Programme mis à jour.|Program updated.
+Ton programme de souplesse est prêt.|Your flexibility program is ready.
+Entre ton résultat en chiffres.|Enter your result as a number.
+Test enregistré.|Test saved.
+Séance de souplesse enregistrée.|Flexibility session saved.
+! Choisis un objectif de souplesse : je te prépare un programme adapté à ton âge, ton niveau et tes points sensibles, et je t'explique chaque étape.|! Pick a flexibility goal: I'll prepare a program suited to your age, level and sensitive areas, and explain every step.
+1. Ton objectif|1. Your goal
+3. Ta préférence de séance|3. Your session preference
+4. Ton point de départ|4. Your starting point
+Aucun matériel n'est jamais nécessaire. « Debout uniquement » remplace les mouvements assis ou allongés par leur version debout : pratique dehors ou sur un sol mouillé.|No equipment is ever needed. “Standing only” replaces sitting or lying moves with their standing version: handy outdoors or on wet ground.
+Comprendre la souplesse|Understanding flexibility
+Debout uniquement|Standing only
+Délai réaliste|Realistic timeline
+Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.|Exercises that load a sensitive area are removed from the program. If you have pain or an injury, ask a doctor or physiotherapist first.
+Où pratiques-tu ?|Where do you train?
+Partout, au sol possible|Anywhere, floor is fine
+Pour adapter la durée, l'intensité et les exercices|To adapt duration, intensity and exercises
+Séances par semaine (10 à 15 min)|Sessions per week (10 to 15 min)
+Ta souplesse aujourd'hui|Your flexibility today
+Ton âge|Your age
+Tu pourras changer ce choix quand tu veux.|You can change this choice whenever you want.
+Tu pourras faire le test plus tard. Échauffe-toi quelques minutes avant, et ne force jamais pour gagner un centimètre.|You can take the test later. Warm up for a few minutes first, and never force to gain a centimeter.
+À lire avant de commencer|Read before you start
+Changer d'objectif démarre un nouveau programme.|Changing your goal starts a new program.
+Des exercices qui changent au fil des entraînements.|Exercises that change from session to session.
+Les mêmes exercices de base, avec une progression graduelle.|The same core exercises, with gradual progression.
+Routine évolutive|Progressive routine
+Séances variées|Varied sessions
+Un équilibre entre routine et variété, selon les semaines.|A balance of routine and variety, week by week.
+Tes progrès|Your progress
+. Pas d'inquiétude : ça varie d'un jour à l'autre, regarde la tendance sur plusieurs tests.|. Don't worry: it varies from day to day, look at the trend over several tests.
+: ça progresse !|: you're improving!
+Même résultat qu'au premier test : la souplesse avance par paliers, continue.|Same result as your first test: flexibility improves in steps, keep going.
+Pas encore de test. Fais-le une première fois pour avoir ton point de départ.|No test yet. Take it once to get your starting point.
+Ça fait 2 semaines : c'est le moment de refaire ton test.|It's been 2 weeks: time to take your test again.
+Comment faire le test|How to take the test
+Fais-le toujours dans les mêmes conditions, après l'échauffement. Les chiffres varient d'un jour à l'autre (heure, fatigue, température) : compare la tendance, pas une seule mesure.|Always take it in the same conditions, after warming up. Numbers vary from day to day (time, fatigue, temperature): compare the trend, not a single measurement.
+Ton cycle est terminé. Reprends tes mesures dans les mêmes conditions pour comparer calmement.|Your cycle is finished. Measure again in the same conditions to compare calmly.
+Tu arrives au bout du programme. Un nouveau test permettra de voir ce qui a changé.|You're reaching the end of the program. A new test will show what has changed.
+Cela fait un moment. Reprends avec une amplitude confortable, sans chercher à rattraper les séances manquées.|It's been a while. Start again with a comfortable range, without trying to make up missed sessions.
+On reprend progressivement. Aujourd'hui, cherche surtout des sensations faciles et contrôlées.|We ease back in. Today, look for easy, controlled sensations.
+Le programme de la semaine est fait. La récupération fait partie du travail.|This week's program is done. Recovery is part of the work.
+Tu as atteint le rythme prévu cette semaine. Laisse aux tissus le temps de récupérer.|You've hit this week's target. Give your tissues time to recover.
+Le programme est prêt. Commence doucement et prends le temps d'apprendre les positions.|The program is ready. Start gently and take time to learn the positions.
+Pour la première séance, privilégie le confort et la respiration plutôt que l'amplitude.|For the first session, favor comfort and breathing over range.
+C'est fait pour aujourd'hui. Inutile d'ajouter de l'intensité.|Done for today. No need to add intensity.
+La séance du jour est enregistrée. Laisse maintenant le corps assimiler le travail.|Today's session is saved. Now let your body absorb the work.
+La séance du jour dure environ|Today's session lasts about
+Prévois environ|Allow about
+minutes. Entre dans chaque posture progressivement, sans forcer.|minutes. Ease into each position without forcing.
+minutes. Respire calmement et reste dans une amplitude maîtrisée.|minutes. Breathe calmly and stay within a range you control.
+Adapté à toi|Adapted to you
+Arrêter le programme|Stop the program
+Au programme|Coming up
+Changer d'objectif ou mes infos|Change my goal or info
+Les règles d'or pour bien s'étirer|Golden rules for good stretching
+· séance du jour faite ✓|· today's session done ✓
+Adapter mes réglages|Adjust my settings
+Lancer la séance|Start the session
+Refaire une séance|Do another session
+Aucun exercice ne correspond aux réglages actuels. Pour respecter tes précautions, ajuste ton objectif ou tes zones sensibles avant de lancer une séance.|No exercise matches the current settings. To respect your precautions, adjust your goal or sensitive areas before starting a session.
+par côté|per side
+Je t'explique ce qui se passe dans ton corps, pour que tu saches pourquoi tu fais chaque exercice.|I explain what happens in your body, so you know why you do each exercise.
+Voir la fiche →|View details →
+Aucun exercice trouvé.|No exercise found.
+Filtrer par groupe musculaire|Filter by muscle group
+Rechercher un exercice…|Search for an exercise…
+Tous les groupes musculaires|All muscle groups
+Muscles sollicités|Muscles worked
+Nouveau cycle lancé.|New cycle started.
+Programme de souplesse arrêté.|Flexibility program stopped.
+Touche encore pour confirmer|Tap again to confirm
+Superset : enchaîne avec|Superset: go straight into
+Les mouvements principaux sont conservés ; les accessoires changent.|The main exercises are kept; the accessories change.
+Nouvelle proposition avec des exercices renouvelés.|New suggestion with renewed exercises.
+Ton programme habituel est conservé.|Your usual program is kept.
+Préférence de séances enregistrée.|Workout preference saved.
+Fichier trop volumineux (20 Mo maximum). Tes données actuelles n'ont pas été modifiées.|File too large (20 MB maximum). Your current data hasn't been changed.
+Papillon|Butterfly
+Grenouille|Frog
+Pigeon|Pigeon
+Sphinx|Sphinx
+Raide|Stiff
+Moyenne|Average
+fondations|foundations
+progression|progression
+approfondissement|deepening
+Conseil de Ferro|Ferro's tip
+Colonne|Spine
+Chevilles|Ankles
+Omoplates|Shoulder blades
+Ischio-jambiers|Hamstrings
+Fente basse|Low lunge
+Fente cosaque|Cossack lunge
+Chat-vache|Cat-cow
+Kicks hauts|High kicks
+Genoux|Knees
+MMA, boxe pieds-poings, arts martiaux|MMA, kickboxing, martial arts
+2. Toi|2. You
+Vue d'ensemble|Overview|Resumen|Panoramica|نظرة عامة|概览|सारांश|সারসংক্ষেপ|Visão geral|Обзор|Ringkasan
 Séance|Workout|Sesión|Allenamento|الحصة|训练|वर्कआउट|ওয়ার্কআউট|Treino|Тренировка|Latihan
 Séance en cours|Current workout|Sesión en curso|Allenamento in corso|الحصة الجارية|当前训练|चालू वर्कआउट|চলতি ওয়ার্কআউট|Treino atual|Текущая тренировка|Latihan saat ini
 Historique|History|Historial|Cronologia|السجل|历史|इतिहास|ইতিহাস|Histórico|История|Riwayat
@@ -1499,7 +2071,7 @@ Le bas des pectoraux est bien ciblé et l'installation reste simple.|Targets the
 Accent plus fort sur le bas des pectoraux, mais la tête est plus basse : évite si tu as vite la tête qui tourne.|More focus on the lower chest, but your head is lower: avoid it if you get dizzy easily.|Más énfasis en la parte baja del pecho, pero la cabeza queda más baja: evítalo si te mareas con facilidad.|Più enfasi sulla parte bassa del petto, ma la testa è più in basso: evitalo se ti gira facilmente la testa.|تركيز أكبر على أسفل الصدر، لكن الرأس يكون أخفض: تجنّبه إذا كنت تصاب بالدوار بسهولة.|更偏重下胸，但头部更低：容易头晕的话就别用。|निचली छाती पर ज़्यादा ज़ोर, पर सिर ज़्यादा नीचे रहता है: जल्दी चक्कर आते हों तो इससे बचो।|বুকের নিচের অংশে বেশি জোর, তবে মাথা আরও নিচে থাকে: সহজে মাথা ঘুরলে এড়িয়ে চলো।|Mais ênfase na parte de baixo do peito, mas a cabeça fica mais baixa: evite se você fica tonto com facilidade.|Сильнее акцент на низ груди, но голова ниже: избегай, если легко кружится голова.|Fokus lebih besar ke dada bawah, tapi kepala lebih rendah: hindari jika kamu mudah pusing.
 Dossier droit : les épaules font tout le travail, mais attention à ne pas cambrer le bas du dos.|Upright backrest: the shoulders do all the work, but don't arch your lower back.|Respaldo recto: los hombros hacen todo el trabajo, pero no arquees la zona lumbar.|Schienale dritto: le spalle fanno tutto il lavoro, ma non inarcare la zona lombare.|مسند الظهر مستقيم: الكتفان تقومان بكل العمل، لكن لا تقوّس أسفل ظهرك.|靠背竖直：肩部承担全部发力，但注意下背不要反弓。|सीधा बैकरेस्ट: सारा काम कंधे करते हैं, पर कमर के निचले हिस्से को न मोड़ो।|সোজা ব্যাকরেস্ট: সব কাজ কাঁধ করে, তবে কোমরের নিচের অংশ বাঁকিয়ো না।|Encosto reto: os ombros fazem todo o trabalho, mas não arqueie a lombar.|Прямая спинка: работают только плечи, но не прогибай поясницу.|Sandaran tegak: bahu melakukan semua kerja, tapi jangan melengkungkan punggung bawah.
 Le plus confortable : le dos est soutenu et les épaules restent la cible.|The most comfortable: your back is supported and the shoulders stay the target.|El más cómodo: la espalda está apoyada y los hombros siguen siendo el objetivo.|Il più comodo: la schiena è sostenuta e le spalle restano il bersaglio.|الأكثر راحة: الظهر مسنود والكتفان تبقيان الهدف.|最舒适：背部有支撑，肩部仍是主要目标。|सबसे आरामदायक: पीठ को सहारा मिलता है और टारगेट कंधे ही रहते हैं।|সবচেয়ে আরামদায়ক: পিঠে ভর থাকে আর লক্ষ্য থাকে কাঁধই।|O mais confortável: as costas ficam apoiadas e os ombros continuam sendo o alvo.|Самый удобный: спина опирается, а целью остаются плечи.|Paling nyaman: punggung tersangga dan bahu tetap jadi sasaran.
-Le haut des pectoraux participe davantage : ça devient un mélange épaules et pectoraux.|The upper chest joins in more: it becomes a shoulder and chest mix.|La parte alta del pecho participa más: se vuelve una mezcla de hombros y pecho.|La parte alta del petto partecipa di più: diventa un mix di spalle e petto.|يشارك أعلى الصدر أكثر: يصبح مزيجًا بين الكتفين والصدر.|上胸参与更多：变成肩和胸的混合练习。|ऊपरी छाती ज़्यादा जुड़ती है: यह कंधों और छाती का मिला-जुला एक्सरसाइज़ बन जाता है।|বুকের উপরের অংশ বেশি যুক্ত হয়: কাঁধ আর বুকের মিশ্র ব্যায়াম হয়ে যায়।|A parte de cima do peito participa mais: vira uma mistura de ombros e peito.|Верх груди включается сильнее: получается смесь плеч и груди.|Dada atas ikut bekerja lebih banyak: jadi campuran bahu dan dada.`.split('\n').forEach(l=>{ const p=l.split('|'); if(p.length>=5)DICT.set(p[0],p.slice(1)) });
+Le haut des pectoraux participe davantage : ça devient un mélange épaules et pectoraux.|The upper chest joins in more: it becomes a shoulder and chest mix.|La parte alta del pecho participa más: se vuelve una mezcla de hombros y pecho.|La parte alta del petto partecipa di più: diventa un mix di spalle e petto.|يشارك أعلى الصدر أكثر: يصبح مزيجًا بين الكتفين والصدر.|上胸参与更多：变成肩和胸的混合练习。|ऊपरी छाती ज़्यादा जुड़ती है: यह कंधों और छाती का मिला-जुला एक्सरसाइज़ बन जाता है।|বুকের উপরের অংশ বেশি যুক্ত হয়: কাঁধ আর বুকের মিশ্র ব্যায়াম হয়ে যায়।|A parte de cima do peito participa mais: vira uma mistura de ombros e peito.|Верх груди включается сильнее: получается смесь плеч и груди.|Dada atas ikut bekerja lebih banyak: jadi campuran bahu dan dada.`.split('\n').forEach(l=>{ const p=l.split('|'); if(p.length>=2&&!(p.length<5&&DICT.has(p[0])))DICT.set(p[0],p.slice(1)) });
 const EXOS_I18N=new Map(); `Développé couché|Bench press|Press de banca|Panca piana|ضغط البنش|杠铃卧推|बेंच प्रेस|বেঞ্চ প্রেস|Supino reto|Жим лёжа|Bench press
 Développé incliné|Incline bench press|Press inclinado|Panca inclinata|ضغط البنش المائل|上斜卧推|इनक्लाइन बेंच प्रेस|ইনক্লাইন বেঞ্চ প্রেস|Supino inclinado|Жим лёжа на наклонной скамье|Incline bench press
 Développé militaire|Overhead press|Press militar|Lento avanti|الضغط العسكري|站姿推举|ओवरहेड प्रेस|ওভারহেড প্রেস|Desenvolvimento militar|Армейский жим|Overhead press
@@ -1765,11 +2337,53 @@ const PATS=[
   [R_('# fois'),m=>{const one=toNum(m[1])===1;return L4(m[1]+(one?' time':' times'),m[1]+(one?' vez':' veces'),m[1]+(one?' volta':' volte'),m[1]+' مرة',m[1]+' 次',m[1]+' बार',m[1]+' বার',m[1]+(one?' vez':' vezes'),m[1]+' раз',m[1]+' kali')}],
   [R_('Jour #'),m=>L4('Day '+m[1],'Día '+m[1],'Giorno '+m[1],'اليوم '+m[1],'第 '+m[1]+' 天','दिन '+m[1],'দিন '+m[1],'Dia '+m[1],'День '+m[1],'Hari '+m[1])],
 ];
+/* Phrases avec parties variables (français|anglais) ; les autres langues affichent l'anglais. */
+const TPL=`{} exercices affichés sur {}|{} of {} exercises shown
+{} exercice affiché sur {}|{} of {} exercises shown
++{} rép. vs dernière fois|+{} reps vs last time
+−{} rép. vs dernière fois|−{} reps vs last time
+{}Superset avec le suivant|{}Superset with the next one
+Durée : {}|Duration: {}
+Import terminé : {} séances, {} mesures et {} activités ajoutées. {} doublon(s) ignoré(s) ; tes données existantes sont conservées.|Import complete: {} workouts, {} measurements and {} activities added. {} duplicate(s) ignored; your existing data is kept.
+{} {} : bien plus que ton record ({} {}). Vérifie qu'il n'y a pas de faute de frappe.|{} {}: far above your record ({} {}). Check for a typo.
+Résistance exacte ({})|Exact resistance ({})
+{} mouvements · environ {} min · guidé avec minuteur|{} moves · about {} min · guided with a timer
+{} mouvements, environ {} min, guidés avec minuteur.|{} moves, about {} min, guided with a timer.
+Changement de mouvement : {}. Installe-toi tranquillement avant ta première série.|New exercise: {}. Get settled before your first set.
+Le prochain exercice est {}. Repars avec des repères propres, sans te presser.|The next exercise is {}. Start again with a clean setup, no rush.
+On passe à {}. Prends un instant pour ajuster ton placement et choisir une charge maîtrisée.|Moving on to {}. Take a moment to set your position and pick a weight you control.
+J'ai remarqué que {} est un peu plus difficile sur plusieurs séances. On peut alléger légèrement et revoir la récupération.|I noticed that {} has been a bit harder over several workouts. You could go slightly lighter and look at your recovery.
+Les dernières séances sur {} sont en retrait. Rien d'alarmant : vérifie le sommeil, la récupération et la charge.|The last workouts on {} are down a little. Nothing alarming: check sleep, recovery and weight.
+Cette séance sur {} est un peu en dessous de la précédente. Ça arrive ; observe les prochaines avant d'en tirer une conclusion.|This workout on {} is slightly below the previous one. It happens; watch the next ones before drawing conclusions.
+Un jour avec moins d'énergie, ça arrive. Ne change pas tout sur une seule séance de {}.|A low-energy day happens. Don't change everything over a single workout of {}.
+La comparaison avec ta dernière séance montre une amélioration sur {}. Consolide ce niveau tranquillement.|Compared with your last workout, you improved on {}. Consolidate this level calmly.
+Tu progresses sur {}. Garde la même qualité d'exécution avant de chercher à augmenter encore.|You're progressing on {}. Keep the same quality before trying to add more.
+J'observe moins de jours actifs récemment ({} contre {} sur les deux périodes comparées). Si c'est volontaire, aucun souci ; sinon, on peut reprendre progressivement.|I see fewer active days lately ({} versus {} over the two periods compared). If it's on purpose, no worries; otherwise, let's ease back in.
+Tu as été actif {} jours sur les deux dernières semaines, contre {} sur les deux semaines précédentes. Belle régularité : garde aussi des temps de récupération.|You were active {} days over the last two weeks, versus {} over the two weeks before. Great consistency: keep some recovery time too.
+Le repos est terminé. Replace-toi tranquillement pour {} ; garde le contrôle du mouvement.|Rest is over. Get back in position calmly for {}; keep the movement under control.
+Quand tu es prêt, on reprend avec {}. Pas besoin de te précipiter.|When you're ready, we pick up with {}. No need to rush.
+C'est reparti pour {}. Prends une dernière respiration et soigne ton placement.|Here we go again for {}. Take one last breath and check your position.
+Content de te revoir après {} jours. On reprend tranquillement, sans chercher à rattraper le temps.|Good to see you again after {} days. We start gently, without trying to catch up.
+{} jours de pause ? Aucun souci. Une petite reprise suffit pour relancer l'habitude.|{} days off? No problem. A small restart is enough to get the habit back.
+À {} ans, ton programme dure 2 semaines de plus et les postures sont tenues 10 s de plus, sans forcer : on progresse à tout âge, mais les tissus ont besoin de plus de temps pour s'adapter.|At {}, your program lasts 2 weeks longer and positions are held 10 s longer, without forcing: you can improve at any age, but tissues need more time to adapt.
+À {} ans, ton corps s'adapte vite, mais la souplesse se construit quand même sur des mois : la régularité compte plus que l'intensité.|At {}, your body adapts fast, but flexibility still takes months to build: consistency matters more than intensity.
+Souplesse de départ « {} » : programme de {} semaines en 3 phases (fondations, progression, approfondissement). Les postures passent de {} à {} s.|Starting flexibility “{}”: a {}-week program in 3 phases (foundations, progression, deepening). Holds go from {} to {} s.
+{} séances par semaine : assez pour progresser, avec des jours de repos pour récupérer.|{} sessions a week: enough to progress, with rest days to recover.
+Zones sensibles ({}) : les exercices qui les sollicitent sont retirés. Si une douleur persiste, demande l'avis d'un médecin ou d'un kiné.|Sensitive areas ({}): exercises that load them are removed. If pain persists, see a doctor or physiotherapist.
+Résultat ({}), facultatif|Result ({}), optional
+depuis ton premier test{}|since your first test{}
+Résultat du jour ({})|Today's result ({})
+{} / {} séances cette semaine{}|{} / {} sessions this week{}
+Échauffement ({} mouvements adaptés), puis {} exercices|Warm-up ({} adapted moves), then {} exercises
+Programme de {} semaines terminé|{}-week program completed
+Semaine {} sur {} · phase {} : {}|Week {} of {} · phase {}: {}
+{} exercice{} retiré{} pour s'adapter à ton âge ou à tes zones sensibles.|{1} exercise{2} removed to suit your age or sensitive areas.`.split('\n').map(l=>{ const [f,e]=l.split('|'); return [new RegExp('^'+f.split('{}').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('(.*?)')+'$'),e] });
+function trTpl(t){ for(const [re,e] of TPL){ const m=t.match(re); if(m){ let i=0; return e.replace(/\{(\d?)\}/g,(_,k)=>{ const v=m[k?+k:++i]||''; return v&&/[A-Za-zÀ-ÿ]{2}/.test(v)?tr(v):v }) } } return null }
 function trSeg(t){
   const d=DICT.get(t); if(d)return d[LI[LANG]]||d[0]; // sans traduction : l'anglais
   const x=EXOS_I18N.get(t); if(x)return x[LI[LANG]]||x[0]; // noms d'exercices de la bibliothèque
   for(const [re,f] of PATS){ const m=t.match(re); if(m){ const r=f(m); if(r!=null)return r } }
-  return null;
+  return trTpl(t);
 }
 function tr(s){
   const t=s.trim(); if(!t||!/[A-Za-zÀ-ÿ]/.test(t))return s;
@@ -2580,7 +3194,12 @@ function renderReglages(){
       ${dl?'<button class="btn lime" data-act="backup">Exporter une sauvegarde</button>':''}${S.mode==='local'&&dl?`<p class="small muted" style="margin:0">${R.reg.bak?'<span>Dernière sauvegarde :</span> '+esc(dYear.format(toDate(R.reg.bak))):'Aucune sauvegarde pour l\'instant.'}</p>`:''}
       <label class="btn" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">Importer une sauvegarde<input type="file" id="r-import" accept=".json,application/json" hidden></label>
       ${dl?'<div class="row"><button class="btn sm" data-act="csv">CSV des séances</button><button class="btn sm" data-act="csv-mes">CSV des mesures</button></div>':''}
-      <p class="small muted" style="margin:0">La sauvegarde est un fichier JSON. L'importer ajoute ses séances et mesures à celles déjà présentes, sans rien effacer : c'est aussi le moyen de passer tes données d'un appareil ou d'une version à l'autre.</p></div>`;
+      <p class="small muted" style="margin:0">La sauvegarde est un fichier JSON. L'importer ajoute ses séances et mesures à celles déjà présentes, sans rien effacer : c'est aussi le moyen de passer tes données d'un appareil ou d'une version à l'autre.</p></div>
+    <div class="card about"><div><h2>À propos de Ferro</h2><p class="sub">Santé, confidentialité, partage</p></div>
+      <p class="muted" style="margin:0">Ferro est un carnet d'entraînement, pas un dispositif médical : ses programmes, conseils et estimations ne remplacent pas l'avis d'un professionnel de santé. Demande un avis avant de commencer si tu as une maladie, une blessure, si tu es enceinte ou si tu reprends après une longue pause. Arrête-toi en cas de douleur, de malaise ou d'essoufflement inhabituel.</p>
+      <button class="btn lime" data-act="share-app">Partager Ferro</button>
+      <div class="row"><a class="btn sm" href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a><a class="btn sm" href="mailto:ferrocontact.app@gmail.com">Nous écrire</a></div>
+      <p class="small muted" style="margin:0"><span>Illustrations :</span> <a href="https://repdb.co" target="_blank" rel="noopener" translate="no">Exercise data by RepDB (repdb.co)</a> · <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener" translate="no">Everkinetic</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" translate="no">(CC BY-SA 4.0)</a><br><span translate="no">Ferro ${typeof FERRO_V==='string'?FERRO_V:''} · JApp Studio</span></p></div>`;
 }
 function renderTab(){
   applyTabs();
@@ -5129,6 +5748,9 @@ const ACT={
   'nudge-off':()=>{ R.reg.nudgeOff=today(); saveReg(); renderAccueil() },
   'exo-info':b=>exoSheet(b.dataset.n),
   'exo-close':()=>shBack(),
+  'share-app':async()=>{ const url='https://petitlu3617.github.io/FerroV2/', t0="Ferro, mon carnet d'entraînement : musculation, course, souplesse. Gratuit et sans compte.", text=LANG==='fr'?t0:tr(t0);
+    if(navigator.share){ try{ await navigator.share({title:'Ferro',text,url}); return }catch(e){ if(e&&e.name==='AbortError')return } }
+    try{ await navigator.clipboard.writeText(text+' '+url); toast('Lien copié : colle-le où tu veux.') }catch(e){ toast(url) } },
   'exo-library':()=>openExoLibrary(),
   'exo-lib-close':()=>shBack(),
   'exo-lib-pick':b=>{const inp=$('#f-exo');if(inp&&inp.offsetParent){shBack();inp.value=b.dataset.n;inp.focus()}else{const el=$('#exolib');exoSheet(b.dataset.n);if(el)el.classList.add('under')}},
@@ -5380,7 +6002,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v113';
+const FERRO_V='v114';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

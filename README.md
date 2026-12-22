@@ -44,4 +44,5 @@ Après une mise à jour, le service worker utilise une nouvelle valeur `CACHE` d
 ## Crédits des illustrations
 
 - `exos/ek-*.jpg` : illustrations [Everkinetic](https://github.com/everkinetic/data), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), modifiées (positions assemblées côte à côte, conversion en JPEG, chaise effacée sur le levé de jambe latéral). Ces fichiers restent sous CC BY-SA 4.0.
+- `exos/rd-*.jpg` et `exos/rd1-*.jpg` : [Exercise data by RepDB (repdb.co)](https://repdb.co), licence RepDB Free Tier : usage dans l'application uniquement, redistribution comme base d'images interdite, pas de retouche par IA générative.
 - Autres photos `exos/*.jpg` : issues de free-exercise-db. **Droits non confirmés pour un usage commercial ou public** (le dépôt source le signale) : à remplacer ou à vérifier avant toute publication sur le Play Store.

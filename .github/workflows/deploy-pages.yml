@@ -75,7 +75,7 @@ jobs:
           import re
           sp_entries = re.findall(r"^'([^']+)':\[(.*)\],?$", sp_block, re.M)
           for exercise_id, fields in sp_entries:
-              image_match = re.search(r",\\s*'([^']*)'\\]\\s*,?$", fields)
+              image_match = re.search(r",\s*'([^']*)'\]\s*,?$", fields)
               image = image_match.group(1).strip() if image_match else ""
               if not image:
                   errors.append(f"Souplesse {exercise_id}: référence d'illustration absente")

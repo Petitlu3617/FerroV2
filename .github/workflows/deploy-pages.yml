@@ -38,13 +38,17 @@ jobs:
           catalog = [line.split("|") for line in block("const CATALOG=`", "`.trim().split").splitlines()]
           errors = []
           names = []
+          sans_image = []
           for number, fields in enumerate(info, 1):
               if len(fields) != 6:
                   errors.append(f"EXO_INFO ligne {number}: {len(fields)} champs au lieu de 6")
                   continue
               name, image = fields[0], fields[1]
               names.append(name)
-              if not image or image.strip() == "-":
+              if image.strip() == "-":  # volontairement sans image (dessin faux retiré)
+                  sans_image.append(name)
+                  continue
+              if not image:
                   errors.append(f"{name}: illustration absente")
                   continue
               filename = image if image.lower().endswith(".svg") else image + ".jpg"
@@ -77,6 +81,9 @@ jobs:
           for exercise_id, fields in sp_entries:
               image_match = re.search(r",\s*'([^']*)'\s*$", fields)
               image = image_match.group(1).strip() if image_match else ""
+              if image_match and not image:  # volontairement sans image
+                  sans_image.append(exercise_id)
+                  continue
               if not image:
                   errors.append(f"Souplesse {exercise_id}: référence d'illustration absente")
                   continue
@@ -104,7 +111,8 @@ jobs:
           if errors:
               print("\n".join("ERREUR: " + item for item in errors))
               raise SystemExit(1)
-          print(f"OK: {len(info)} fiches, {len(catalog)} entrées musculaires, toutes les illustrations existent.")
+          print(f"OK: {len(info)} fiches, {len(catalog)} entrées musculaires, toutes les illustrations référencées existent.")
+          print(f"Sans image ({len(sans_image)}) : " + ", ".join(sans_image))
           print("OK: manifest PWA valide et version de cache présente.")
           PY
       - name: Configure GitHub Pages

@@ -71,9 +71,9 @@ jobs:
               errors.append("Les noms de CATALOG et EXO_INFO ne correspondent pas")
 
           # Validate all flexibility exercise illustrations too.
-          sp_block = block("const SP_EX={", "\\n};")
+          sp_block = block("const SP_EX={", "};")
           import re
-          sp_entries = re.findall(r"^'([^']+)':\\[(.*)\\],?$", sp_block, re.M)
+          sp_entries = re.findall(r"^'([^']+)':\[(.*)\],?$", sp_block, re.M)
           for exercise_id, fields in sp_entries:
               refs = re.findall(r"'([^']+)'", fields)
               if not refs:

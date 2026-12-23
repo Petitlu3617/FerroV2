@@ -14,6 +14,8 @@ window.FerroNatif={
   /* Tabata et WOD : toute la suite des bips est donnée d'avance au téléphone. */
   seance:o=>F.seance(o),
   seanceStop(cle){ F.seanceStop({cle}).catch(rien) },
+  /* Dictée des séries : le téléphone ouvre sa fenêtre d'écoute et rend le texte. */
+  ecouter:o=>F.ecouter(o),
   titreSortie:'Sortie en cours', debutSortie:0,
   async enregistrer(o){ const x=String(o.filename).split('.').pop().toLowerCase(); await F.enregistrer({nom:o.filename,mime:MIME[x]||'application/octet-stream',base64:await b64(o.data)}) }
 };

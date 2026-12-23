@@ -85,4 +85,10 @@ await ouvrir(); await dors(1500); const fin=await js(`document.querySelector('#s
 const km=+(fin.match(/([\d,.]+)\s*km/)||[])[1]?.replace(',','.'); if(!(km>1.1&&km<1.45))throw new Error('GPS : distance '+km+' au lieu de 1,35 km environ');
 if(!l.some(x=>/FerroVoix.*1/.test(x)&&!/parti|go/i.test(x)))throw new Error('GPS : pas d\'annonce du premier kilomètre, verrouillé : '+verrouille);
 await clic('[data-act="g-end"]'); await dors(2000); if(adb('shell','dumpsys','activity','services',ID).includes('isForeground=true'))throw new Error('GPS : service encore actif après la fin');
+/* Dictée : le bouton micro ouvre l'écoute du téléphone, ou propose le clavier s'il n'y en a pas ; Ferro reste debout. */
+await js(`document.querySelector('.nav [data-t="seance"]').click()`); await dors(800); await clic('.dit-mic'); await dors(5000);
+console.log('\n== Dictée\ndevant :',adb('shell','dumpsys','activity','activities').split('\n').filter(x=>/ResumedActivity/.test(x)).map(x=>x.trim()).join(' ; '));
+adb('shell','input','keyevent','4'); await dors(1500); await ouvrir(); console.log('message :',await js(`(document.querySelector('#dit-m')||{}).textContent`));
+await js(`(()=>{document.querySelector('#dit-p').hidden=false;document.querySelector('#dit-f').hidden=false;document.querySelector('#dit-t').value='développé couché 60 kilos 10 répétitions';document.querySelector('#dit-f').requestSubmit()})()`); await dors(1500);
+const note=await js(`document.querySelector('#dit-m').innerText`); console.log('noté :',note.replace(/\n/g,' / ')); if(!/60 kg × 10/.test(note))throw new Error('Dictée : série non notée');
 console.log('\nTout fonctionne.');

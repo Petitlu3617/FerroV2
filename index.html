@@ -280,6 +280,16 @@ table.yoy td.up{color:var(--lime)}table.yoy td.down{color:var(--danger)}table.yo
 .ib.lime{background:var(--lime);border-color:var(--lime);color:var(--lime-ink);min-width:48px}
 .dock-main .adj{display:none}
 @media (min-width:480px){.dock-main .adj{display:inline-flex}}
+.dit{display:none;position:absolute;right:max(14px,calc(50% - 346px));bottom:calc(100% + 12px);left:max(14px,calc(50% - 346px));align-items:flex-end;justify-content:flex-end;gap:10px;pointer-events:none}
+.dit>*{pointer-events:auto} html[lang=fr] body:has(#tab-seance:not([hidden])) .dit{display:flex}
+.dit-mic{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.dit-mic svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.decor .dit-mic,.braise .dit-mic{background:var(--fl);color:var(--fl-ink,var(--lime-ink))}
+.dit-mic[aria-pressed=true]{animation:dit 1.3s ease-in-out infinite} @keyframes dit{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--lime) 28%,transparent)}}
+.dit-p{position:relative;flex:1;min-width:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px} .dit-p[hidden]{display:none}
+.dit-m{padding-right:34px;font-size:15px;line-height:1.4;overflow-wrap:anywhere} .dit-f{display:flex;gap:8px} .dit-f[hidden],#dit-b:empty{display:none} .dit-f input{flex:1;min-width:0}
+.dit-x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;color:var(--ink2);font-size:22px;line-height:1}
+@media (prefers-reduced-motion:reduce){.dit-mic[aria-pressed=true]{animation:none;outline:4px solid color-mix(in srgb,var(--lime) 40%,transparent)}}
 .dock-panel{display:flex;flex-direction:column;gap:10px;padding:10px 0 4px}
 .dur{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
 .dur input{width:54px;text-align:center;min-height:38px;padding:4px}
@@ -3031,7 +3041,7 @@ function renderEditor(){
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label><button class="btn sm" type="button" data-act="exo-library">Parcourir tous les exercices</button>${cur.exos.length?`<div class="fld"><span>Type d'exercice</span><div class="seg"><button type="button" data-act="add-mode" data-v="0" aria-pressed="${!S.addSS}">Exercice normal</button><button type="button" data-act="add-mode" data-v="1" aria-pressed="${!!S.addSS}">En superset avec le précédent</button></div></div>`:''}<button class="btn" type="submit">Ajouter l'exercice</button></form>
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
     <p class="small muted" style="margin:0">Astuce : les chiffres en gris sont tes répétitions de la dernière fois. Si tu as fait pareil, coche sans rien saisir ; sinon tape ton nombre : la pastille verte (+) ou rouge (−) te montre en direct si tu fais mieux ou moins bien.</p>`;
-  renderDatalist();
+  renderDatalist(); if(LANG==='fr')Dit.pose(); // la dictée ne comprend que le français pour l'instant
 }
 function renderDatalist(){
   const seen=new Set(), out=[];
@@ -3371,6 +3381,7 @@ function renderTab(){
 }
 function showTab(t){
   if(t==='aide'&&S.tab!=='aide')S.avantAide=S.tab;
+  if($('#dit'))Dit.fermer();
   S.tab=t; $$('main>section').forEach(s=>s.hidden=s.id!=='tab-'+t); $('#title').textContent=TITLES[t];
   $$('.nav button,.help').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   renderTab(); window.scrollTo(0,0);
@@ -4042,6 +4053,7 @@ function renderAide(){
   const B=[['<path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/>','Le principe',"Ferro garde la trace de tes entraînements : musculation, course, vélo, natation, Tabata, poids et mensurations. Tout reste sur ton appareil."],
     ['<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>','1. Prépare ton programme','Dans Programme, crée tes séances types (par exemple Push, Pull, Jambes) avec leurs exercices, séries et répétitions visées.'],
     ['<path d="M12 5v14M5 12h14"/>','2. Fais ta séance',"Dans l'onglet « + », lance une séance, saisis la charge et les répétitions, puis coche chaque série : le repos démarre tout seul. À la fin, touche « Terminer la séance », ou « Annuler la séance » si tu n'as rien fait. Si une charge est bien plus lourde que ton record, la case passe en orange : vérifie qu'il n'y a pas de faute de frappe."],
+    ...(LANG==='fr'?[['<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>','Dicte tes séries',"Pendant la séance, touche le bouton micro et dis par exemple « développé couché, 60 kilos, 10 répétitions ». Pour la série suivante, « 60 kilos, 9 » suffit, ou « pareil ». Ferro note la série, la coche et lance le repos ; « Annuler » efface la dernière dictée."]]:[]),
     ['<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>','3. Suis tes progrès',"La Vue d'ensemble résume ta semaine et chaque tuile s'ouvre d'une touche. « Séances enregistrées » : l'historique et les courbes par exercice ; c'est là qu'on modifie ou supprime une séance. « Cette semaine » : ta régularité. « Volume cette semaine » : la courbe du volume. « Dernier record » : « Depuis le début », ta première fois sur chaque exercice comparée à la plus récente en %, puis tes records."],
     ['<path d="M3 12h4l3-7 4 14 3-7h4"/>','Autres sports',"Dans Sports, choisis Course, Vélo ou Natation. Pour la natation, ou une sortie faite sans le téléphone (tapis de course…), touche « Saisir une sortie à la main » : distance et durée suffisent, l'allure et la vitesse sont calculées."],
     ['<path d="M4 12c0-4 3-7 8-7s8 3 8 7-3 7-8 7"/><path d="M12 19c-3 0-5-2-5-4s2-4 5-4"/>','Élastiques',"Dans Paramètres, « Mes élastiques » : ajoute chaque élastique avec sa couleur et sa résistance (ou un niveau, de très léger à très fort). En séance, sur un exercice à l'élastique, choisis l'élastique au lieu de la charge, ou deux élastiques combinés. L'appli en déduit une charge équivalente pour le volume et les records : c'est une estimation, car un élastique résiste de plus en plus quand on l'étire. Pour un exercice qui n'a pas « élastique » dans son nom, touche « À l'élastique » sous son titre."],
@@ -6109,6 +6121,7 @@ const ACT={
     S.rpeAt=i+'-'+j; s.done=true; saveCur(); renderEditor();
     const nx=cur.exos[i+1]; if(nx&&nx.ss){ toast('Superset : enchaîne avec '+nx.nom+'.'); return } // pas de repos entre deux exercices liés
     if(R.reg.auto&&!(T.mode==='tabata'&&TB.running)){ if(T.running)tPause(); T.mode='repos'; T.left=T.dur*1000; T.acc=0; tStart(); drawTimer(true) } },
+  dit:()=>Dit.ecouter(), 'dit-x':()=>Dit.fermer(), 'dit-undo':()=>Dit.annuler(), 'dit-ici':()=>Dit.ici(), 'dit-neuf':b=>Dit.neuf(b.dataset.n),
   'co-mat':b=>{ let m=coMats(S.co); const v=b.dataset.v;
     m=m.includes(v)?m.replace(v,''):v==='s'?'s':m.replace('s','')+v;
     S.co.mats=m; delete S.co.mat; delete S.co.barre;
@@ -6129,6 +6142,151 @@ const ACT={
   't-preset':b=>setDur(+b.dataset.s),
   't-setmode':b=>{ if(T.mode===b.dataset.m)return; if(T.mode==='tabata'&&TB.running)tbPause(); tPause(); T.mode=b.dataset.m; T.done=false; T.left=D()*1000; T.acc=0; drawTimer(true) }
 };
+/* ---------- Dictée des séries (en français) : « développé couché 60 kilos 10 répétitions » ---------- */
+const Dit=(()=>{
+  const N1={zero:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,vingt:20,vingts:20,trente:30,quarante:40,cinquante:50,soixante:60,cent:100,cents:100};
+  const MOT='(?:'+Object.keys(N1).sort((a,b)=>b.length-a.length).join('|')+')', NB='(\\d+(?:\\.\\d+)?)';
+  const val=t=>{let n=0; for(const w of t.split(/[\s-]+/)){ if(w==='et'||!w)continue; const v=N1[w]; if(v===100)n=(n||1)*100; else if(v===20&&n%100===4)n+=76; else n+=v } return n};
+  /* « soixante deux » fait un seul nombre, « dix dix huit » en fait trois : on ne colle que ce qui se dit vraiment ensemble. */
+  const COMP='(?:(?:(?:deux|trois|quatre|cinq|six|sept|huit|neuf) )?cents?(?: (?:quatre[ -]vingts?|soixante|cinquante|quarante|trente|vingt))?|quatre[ -]vingts?|soixante|cinquante|quarante|trente|vingt)(?:[ -](?:et[ -])?(?:dix[ -](?:sept|huit|neuf)|onze|douze|treize|quatorze|quinze|seize|dix|une?|deux|trois|quatre|cinq|six|sept|huit|neuf))?';
+  const nombres=t=>t.replace(new RegExp('\\b(?:'+COMP+'|dix[ -](?:sept|huit|neuf)|'+MOT+')\\b','g'),m=>String(val(m)));
+  const FAUX=[[/\b(?:kilogrammes?|kilos?|quilos?|kg|kgs|kilo gramme)\b/g,'kg'],[/\b(?:livres?|lbs?|pounds?)\b/g,'lb'],[/\b(?:repetitions?|repetition|reps?|raips?|repets?|repetes?|repetee?s?|petitions?|competitions?)\b/g,'rep'],[/\b(?:series?|serie|seri|ceri|siri|cerises?)\b/g,'serie'],[/\b(?:secondes?|sec)\b/g,'sec'],[/\b(?:minutes?|min|mn)\b/g,'min'],[/×|\*|\b(?<!derniere )fois\b/g,' x '],
+    /* nombres mal entendus, seulement collés à une unité */
+    [/\b(?:dis|dit|dits)(?= (?:kg|rep|serie))/g,'dix'],[/\b(?:si|sis|cis|scie|ci)(?= (?:kg|rep|serie))/g,'six'],[/\b(?:cette|set|sette)(?= (?:kg|rep|serie))/g,'sept'],[/\b(?:vin|vins|vain)(?= (?:kg|rep))/g,'vingt'],[/\b(?:saint|sain|sein)(?= (?:kg|rep|serie))/g,'cinq'],[/\b(?:oui|wit)(?= (?:kg|rep))/g,'huit'],[/\b(?:troie|trop)(?= (?:kg|rep|serie))/g,'trois'],[/\b(?:cans?|camps?|quand|sans)(?= kg)/g,'cent']];
+  /* Noms d'exercices tels que la dictée les entend, ou tels qu'on les dit en salle. */
+  const EXO=[[/\bdeveloppes?\b|\bdevelopper\b|\bdeveloppement\b/g,'developpe'],[/\bcoucher?s?\b|\bcouchee?s?\b/g,'couche'],[/\bd\.? ?c\b|\bbench(?: press)?\b/g,'developpe couche'],[/\b(?:inclinee?s?|incliner)\b/g,'incline'],[/\b(?:declinee?s?|decliner)\b/g,'decline'],[/\b(?:s\.? ?d\.? ?t|dead ?lift|souleve(?:r|e|s)? (?:de )?(?:la )?ter+es?)\b/g,'souleve de terre'],[/\b(?:r\.? ?d\.? ?l|s\.? ?t\.? ?r)\b/g,'souleve de terre roumain'],[/\b(?:scouate?s?|squates?|squad|skwatt?|scott|squatt|squats|squatte|scoot)\b/g,'squat'],[/\b(?:roing|rowings|rouwing|ro wing|roaming|rowin|roween)\b/g,'rowing'],[/\b(?:curls|curle|keurl|kerl|courl|girl|curel|gueule|curly)\b/g,'curl'],[/\b(?:laid|led|les|legue|lait|lec|leg) (?=curl)/g,'leg '],[/\b(?:laid|led|legue|lait|lec|leg|like) (?:extensions?)\b/g,'leg extension'],[/\b(?:dipse?|deeps?|dibs|type)\b/g,'dips'],[/\b(?:fesse|face|faits|fait) ?(?:pull|poule|poules|poul|bull)\b/g,'face pull'],[/\b(?:hip|ip|hippe|heap|type|hype) ?(?:thrust|trust|truste?s?|trost|test)\b/g,'hip thrust'],[/\b(?:peck?|pecs?|peg|bec) ?(?:deck|dec|dek|deque)\b/g,'pec deck'],[/\b(?:cronche|crunche?s?|cranche?s?|crounche?s?)\b/g,'crunch'],[/\bpresse?s?\b(?!.*cuisse)(?! (?:machine|mollet))/g,'presse a cuisses'],[/\b(?:pull ?overs?|poulover)\b/g,'pull over'],[/\b(?:attractions?|tractions?)\b/g,'traction'],[/\b(?:militaires?|military)\b/g,'militaire'],[/\b(?:burpees?|beurpi|burpi)\b/g,'burpees'],[/\b(?:schrugs?|shrugs?|shrug)\b/g,'shrugs'],[/\b(?:mole+t?s?|mollets?)\b/g,'mollets'],[/\b(?:planche|gainages?|gagnage)\b/g,'gainage'],[/\bbarres?\b/g,'barre'],[/\b(?:alteres?|halteres?)\b/g,'haltere'],[/\b(?:pompe|pompes)\b/g,'pompes']];
+  const VIDE=new Set("a la le l les de du d des au aux un une en et avec sur pour par je j ai ait viens fais fait faits faire note notes noter ajoute ajouter mets mettre met valide valider c est ca me mon ma mes maintenant encore rajoute exercice chaque cote bras puis ensuite alors euh donc voila ok ferro x serie rep kg lb sec min charge poids meme facile dur dure lourd leger bien derniere dernier premiere premier plus que juste bon allez charges tout total leste lestes lestee dont kilometre stp merci etait etaient ete ces cela tres vraiment enfin super nickel fatigue crame serieux pas mal fini finie termine terminee".split(' '));
+  const plat=t=>na(t).replace(/[’`]/g,"'").replace(/œ/g,'oe');
+  function prep(b){
+    let t=' '+plat(b).replace(/(\d)[ ]?[,.](?=\d)/g,'$1.').replace(/(\d+)\s*virgule\s*(\d+)/g,'$1.$2').replace(/(\d)(?=[a-z×*])/g,'$1 ').replace(/([a-z×*])(?=\d)/g,'$1 ').replace(/[;:!?…]|[,.](?!\d)/g,' , ').replace(/['’]/g,' ').replace(/-/g,' ')+' ';
+    t=t.replace(/\s+/g,' ');
+    for(const [r,v] of FAUX)t=t.replace(r,v);
+    t=nombres(t).replace(/(\d+) virgule (\d+)/g,'$1.$2').replace(/(\d+)( kg| lb)? et demie?/g,'$1.5$2').replace(/\bdemi kg\b/g,'0.5 kg');
+    return t.replace(/\s+/g,' ');
+  }
+  /* ----- Reconnaître l'exercice ----- */
+  const mots=s=>{ let t=' '+plat(s).replace(/[^a-z0-9]+/g,' ')+' '; t=t.replace(/ (?:deux|2)(?= (?:mains?|kettlebells?) )/g,' double').replace(/ (?:une|1)(?= (?:mains?|jambes?) )/g,' unique'); for(const [r,v] of EXO)t=t.replace(r,v); return t.split(' ').filter(w=>w&&!VIDE.has(w)&&!/^\d/.test(w)).map(w=>w.length>3?w.replace(/[sx]$/,''):w) };
+  const lev=(a,b)=>{ let p=Array.from({length:b.length+1},(_,i)=>i); for(let i=1;i<=a.length;i++){ const q=[i]; for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=q } return p[b.length] };
+  const pareil=(a,b)=>a===b?1:Math.min(a.length,b.length)>=5&&a[0]===b[0]&&lev(a,b)<=(Math.min(a.length,b.length)>=8?2:1)?.85:0;
+  function note(q,c){ if(!q.length||!c.length)return 0; let s=0,tq=0,tc=0; const pris=new Set(); for(const w of q)tq+=w.length; for(const w of c)tc+=w.length;
+    for(const w of q){ let b=0,bi=-1; c.forEach((x,i)=>{ if(pris.has(i))return; const v=pareil(w,x); if(v>b){b=v;bi=i} }); if(bi>=0){ pris.add(bi); s+=b*Math.min(w.length,c[bi].length) } }
+    return 2*s/(tq+tc) }
+  function exo(txt){
+    const q=mots(txt); if(!q.length||q.join()==='elastique')return {nom:null,reste:''};
+    let best=null, autre=0; const vu=new Set(), voir=(nom,bonus)=>{ const k=key(nom); if(vu.has(k))return; vu.add(k); const n=note(q,mots(nom)); if(!n)return; const v=n+bonus-mots(nom).length*.001; if(n<.55-bonus)return; if(!best||v>best.v){ autre=best?best.v:0; best={nom,v,n,bonus} } else if(v>autre)autre=v };
+    cur.exos.forEach(e=>voir(e.nom,.2)); Object.values(index().ex).forEach(o=>voir(o.nom,.06)); (R.prog.seances||[]).forEach(p=>(p.exos||[]).forEach(e=>voir(e.nom,.06))); DEFAULT_EXOS.forEach(n=>voir(n,0));
+    if(best&&!best.bonus&&best.n<.95&&best.v-autre<.03)best=null; // « tirage » tout court : trop d'exercices possibles, on demande
+    return best?{nom:best.nom,reste:''}:{nom:null,reste:q.join(' ')};
+  }
+  /* ----- Lire les chiffres d'un morceau de phrase ----- */
+  function chiffres(t){
+    const o={}, kgDe=(v,u)=>u==='lb'?+v*LB:u==='kg'?+v:wIn(+v); let m;
+    if(/\b(pareil|pareille|idem|rebelote|meme chose|la meme|comme (?:la derniere fois|avant|d habitude))\b/.test(t)&&!/\bla meme charge\b/.test(t))o.pareil=true;
+    t=t.replace(/\brepos (?:de )?\d+(?: min)?(?: \d+)?(?: sec)?/g,' ');
+    if((m=t.match(/\bserie (?:numero )?(\d+)\b(?! (?:kg|lb|rep))/))&&!/\d+ serie/.test(t)&&+m[1]<=20){ o.idx=+m[1]; t=t.replace(m[0],' ') }
+    if((m=t.match(/\b(\d+) (?:eme |ieme |e )?serie\b(?: de\b| a\b| x\b)?/))&&+m[1]>=1&&+m[1]<=20){ o.n=+m[1]; t=t.replace(m[0],' de ') }
+    /* temps tenu (gainage, chaise) : noté en secondes à la place des répétitions */
+    t=t.replace(/(\d+) min(?: (?:et )?(\d+)(?: sec)?)?/g,(_,a,b)=>+a*60+ +(b||0)+' rep').replace(/(\d+) sec\b/g,'$1 rep');
+    if(/\b(?:au poids du corps|poids du corps|pdc|sans poids|sans charge|a vide|sans lest)\b/.test(t))o.kg=0;
+    /* « 62 kilos 5 » suivi d'un autre nombre : c'est 62,5 */
+    t=t.replace(/(\d+) (kg|lb) (5|25|50|75|250|500|750)(?= (?:x |, |et |pour |de |a |en )*\d)/g,(_,a,u,b)=>a+'.'+(b==='5'?'5':b)+' '+u).replace(/(\d+) (kg|lb) (250|500|750)\b(?! rep)/g,'$1.$3 $2');
+    if((m=t.match(new RegExp(NB+' (kg|lb)\\b')))){ o.kg=kgDe(m[1],m[2]); t=t.slice(0,m.index)+' ¤ '+t.slice(m.index+m[0].length).replace(new RegExp(NB+' (kg|lb)\\b','g'),' ') }
+    if(o.kg==null&&!/ rep/.test(t)&&(m=t.match(/\b(\d{4,5})\b/))){ o.kg=kgDe(m[1].slice(0,-2)); t=t.replace(m[0],' '+m[1].slice(-2)+' ') } // « 60 10 » entendu « 6010 »
+    if((m=t.match(/\b(\d+) x (\d+)\b/))){ const a=+m[1],b=+m[2];
+      if(!o.n&&(o.kg!=null||a<=6&&a<b)&&a<=20){ o.n=a; t=t.replace(m[0],' '+b+' ') } else if(o.kg==null){ o.kg=kgDe(a); t=t.replace(m[0],' '+b+' ') } else t=t.replace(m[0],' '+b+' ') }
+    if(o.kg==null&&(m=t.match(new RegExp('\\b(?:a|avec) '+NB+'\\b(?! rep)')))&&t.replace(m[0],' ').match(/\d/)){ o.kg=kgDe(m[1]); t=t.replace(m[0],' ') }
+    let l=[...t.matchAll(/\d+(?:\.\d+)?/g)].map(x=>+x[0]);
+    if(o.kg==null&&l.length>1&&(l[0]%1||l[0]>=15&&l[0]>l[1]*1.5)){ o.kg=kgDe(l[0]); l=l.slice(1) }
+    l=l.filter(x=>x>=1&&x%1===0); if(l.length)o.reps=l;
+    if(/\bechec\b/.test(t))o.echec=true;
+    return o;
+  }
+  function couleurs(t){ const a=[]; for(const c in BCOL)if(new RegExp('\\b'+c+'(?:s|e|es|te|tes)?\\b').test(t))a.push(c); return a }
+  const NOMB=/\b(?:pistol squat|(?:2|1|deux|une?) (?:mains?|kettlebells?|jambes?|bras|halteres?|alteres?))\b/g;
+  function lire(brut){
+    const t=prep(brut), out=[]; let segs=t.split(/ (?:puis|ensuite|et apres|apres ca) /);
+    /* « 60 kg 10 rep 65 kg 8 rep » : une nouvelle charge après des répétitions commence une nouvelle série */
+    segs=segs.flatMap(s=>{ const r=[]; let a=0,vu=0,rp=0; for(const m of s.matchAll(/\d+(?:\.\d+)? (kg|lb|rep)\b|\d+(?:\.\d+)?/g)){ if(m[1]==='kg'||m[1]==='lb'){ if(vu&&rp){ r.push(s.slice(a,m.index)); a=m.index; rp=0 } vu=1 } else rp=1 } r.push(s.slice(a)); return r });
+    for(const s of segs){ const c=' '+s.replace(NOMB,' ').trim()+' ', o=chiffres(c), band=couleurs(c); let e=exo(s.replace(/\b(?:au )?poids du corps\b/,/squat/.test(s)?'$&':' '));
+      if(!e.nom&&band.length)e=exo(s.replace(new RegExp('\\b(?:'+band.join('|')+')\\w*\\b|elastiques?','g'),' '));
+      if(!e.nom&&/^(elastique|pareil|idem|poid|corp|sans|vide|meme|chose|comme|foi|avant|habitude|echec|rebelote|pdc| )+$/.test(e.reste))e.reste='';
+      o.nom=e.nom; o.reste=e.reste; if(band.length)o.band=band; o.vide=o.kg==null&&!o.reps&&!o.pareil&&!o.band;
+      if(o.vide&&!o.nom&&!o.reste)continue; out.push(o) }
+    return out;
+  }
+  /* ----- Où ranger la série quand l'exercice n'est pas dit ----- */
+  const libre=e=>e.series.findIndex(x=>!isDone(x));
+  function courant(){
+    const a=cur.exos, d=S.rpeAt?+String(S.rpeAt).split('-')[0]:-1; if(!a.length)return -1;
+    const bl=blocks(a).find(b=>b.includes(d)), faites=i=>a[i].series.filter(isDone).length;
+    if(bl){ const l=bl.filter(i=>libre(a[i])>=0); if(l.length)return l.sort((x,y)=>faites(x)-faites(y)||x-y)[0] }
+    const i=a.findIndex((e,k)=>k>d&&libre(e)>=0); if(i>=0)return i;
+    const j=a.findIndex(e=>libre(e)>=0); return j>=0?j:d>=0&&a[d]?d:a.length-1;
+  }
+  function ajouter(nom){
+    const pt=progTarget(nom); if(!R.seances[cur.id])cur.ouverte=true; if(cur.ouverte&&!cur.debut)cur.debut=Date.now();
+    cur.exos.push({nom,series:newRows(nom,pt?pt.series:0,pt?pt.reps:0,pt?pt.kg:0)}); return cur.exos.length-1;
+  }
+  let avant=null, attente=null;
+  const lib=(e,x)=>(x.band&&bandName(x.band)||(x.kg>0?wt(x.kg):'poids du corps'))+' × '+x.reps;
+  function ranger(l,force){
+    const inconnu=l.find(o=>!o.nom&&o.reste); if(inconnu&&!force){ attente=l; return demander(inconnu.reste) }
+    if(!l.length||l.every(o=>o.vide&&!o.nom))return dire('Dis par exemple « 60 kilos, 10 répétitions ».',true);
+    if(l.some(o=>o.kg>500||(o.reps||[]).some(r=>r>999)))return dire('Ces chiffres sont trop grands. Redis-les, par exemple « 60 kilos, 10 répétitions ».',true);
+    const garde=clone(cur), rpe=S.rpeAt, bilan=[]; let i=-1, dernier=null, doute='', ouvre=-1;
+    for(const o of l){
+      if(o.nom){ i=cur.exos.findIndex(e=>key(e.nom)===key(o.nom)); if(i<0)i=ajouter(o.nom) } else if(i<0)i=courant();
+      if(i<0){ cur=garde; return dire('Dis aussi le nom de l’exercice, par exemple « développé couché ».',true) }
+      const e=cur.exos[i]; ouvre=i; if(o.vide){ bilan.push(esc(e.nom)+' ajouté'); continue }
+      let j=o.idx?o.idx-1:libre(e); const neuf=()=>{ const p=e.series[e.series.length-1], r={kg:p?p.kg||0:0,reps:null,done:false}; if(p&&p.band)r.band=p.band; if(p&&p.cible)r.cible=p.cible; e.series.push(r) };
+      if(j<0)j=e.series.length; while(e.series.length<=j&&e.series.length<30)neuf();
+      const ref=e.series[j], vieux=ref.kg||0, prec=e.series.slice(0,j).filter(isDone).pop(), der=prevSet(i,j);
+      let kg=o.kg, band=null;
+      if(o.band&&bands().length){ const ids=o.band.map(c=>bands().find(b=>b.c===c)).filter(Boolean).map(b=>b.id); const k=ids.join('+'); if(ids.length&&bandsOf(k)){ band=k; kg=Math.round(bandKg(k)*100)/100; if(!isBandEx(e.nom))(R.reg.bandEx=R.reg.bandEx||[]).push(key(e.nom)),saveReg() } }
+      let reps=o.reps; if(o.pareil&&!reps){ const p=prec||der; if(p){ reps=[p.reps]; if(kg==null){ kg=p.kg||0; if(p.band)band=p.band } } }
+      if(!reps&&o.pareil)return cur=garde,dire('Je n’ai pas de série à recopier. Dis la charge et les répétitions.',true);
+      if(kg!=null){ const max=(index().ex[key(e.nom)]||{sessions:[]}).sessions.filter(x=>x.id!==cur.id).reduce((a,x)=>Math.max(a,x.maxKg),0); if(max>0&&kg>max*1.8&&kg-max>=15)doute=wt(kg)+', c’est bien plus que ton record ('+wt(max)+'). Si c’est juste, coche la série.' }
+      /* la nouvelle charge vaut aussi pour les séries suivantes qui avaient la même */
+      if(kg!=null&&!doute)for(let k=j;k<e.series.length;k++){ const x=e.series[k]; if(k>j&&(isDone(x)||Math.abs((x.kg||0)-vieux)>.01))continue; x.kg=kg; if(band)x.band=band; else if(o.kg!=null)delete x.band }
+      if(doute){ ref.kg=kg; ref.reps=reps?reps[0]:null; continue }
+      if(!reps){ bilan.push('<b>'+esc(e.nom)+'</b> : charge réglée sur '+(band?esc(bandName(band)):kg>0?wt(kg):'poids du corps')); continue }
+      const n=reps.length>1?reps.length:o.n||1, fait=[];
+      for(let k=0;k<n&&j+k<30;k++){ if(e.series.length<=j+k)neuf(); const x=e.series[j+k]; x.kg=ref.kg||0; if(ref.band)x.band=ref.band; else delete x.band; x.reps=reps[Math.min(k,reps.length-1)]; x.done=true; fait.push(x); dernier=[i,j+k] }
+      bilan.push('<b>'+esc(e.nom)+'</b><br>'+(n>1?'Séries '+(j+1)+' à '+(j+n):'Série '+(j+1))+' : '+(new Set(fait.map(x=>x.reps)).size>1?esc(lib(e,fait[0]).split(' × ')[0])+' × '+fait.map(x=>x.reps).join(', '):(n>1?n+' × ':'')+esc(lib(e,fait[0]))));
+    }
+    avant={cur:garde,rpe}; touched=true;
+    if(dernier&&!doute){ cur.exos[dernier[0]].series[dernier[1]].done=false; saveCur(); renderEditor(); ACT.chk({dataset:{i:dernier[0],j:dernier[1]}}) } else { saveCur(); renderEditor() }
+    const c=dernier?$('#kg-'+dernier[0]+'-'+dernier[1]):$('#kg-'+ouvre+'-0'); c&&c.scrollIntoView({block:'center',behavior:'smooth'});
+    if(doute)dire(esc(doute),true,1); else dire(bilan.join('<br>'),false,1);
+  }
+  function annuler(){ if(!avant)return; const chrono=T.running&&T.mode==='repos'; if(R.seances[cur.id]&&!avant.cur.exos.length){ delete R.seances[cur.id]; persist('seances/'+cur.id,null) } cur=avant.cur; S.rpeAt=avant.rpe; avant=null; if(chrono)tReset(); if(cur.exos.length)saveCur(); renderEditor(); dire('Annulé. Rien n’a été noté.') }
+  /* ----- Panneau ----- */
+  let rec=null, tt=0;
+  const P=()=>$('#dit-p'), MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>';
+  function pose(){ if($('#dit'))return; $('.dockwrap').insertAdjacentHTML('afterbegin','<div class="dit" id="dit"><div class="dit-p" id="dit-p" hidden><div class="dit-m" id="dit-m" role="status"></div><form class="dit-f" id="dit-f"><input type="text" id="dit-t" autocomplete="off" maxlength="200" aria-label="Ce que tu as dit" placeholder="60 kilos, 10 répétitions"><button class="btn sm lime" type="submit">OK</button></form><div class="row" id="dit-b"></div><button class="dit-x" type="button" data-act="dit-x" aria-label="Fermer la dictée">×</button></div><button class="dit-mic" type="button" data-act="dit" aria-label="Dicter une série" title="Dicter une série" aria-pressed="false">'+MIC+'</button></div>');
+    $('#dit-f').addEventListener('submit',e=>{ e.preventDefault(); stop(); const v=$('#dit-t').value.trim(); if(v){ $('#dit-t').blur(); comprendre(v) } }); }
+  const ouvrir=()=>{ clearTimeout(tt); P().hidden=false }, fermer=()=>{ clearTimeout(tt); stop(); P().hidden=true; attente=null };
+  function dire(h,err,ann){ ouvrir(); $('#dit-m').innerHTML=h; $('#dit-m').classList.toggle('err',!!err); $('#dit-f').hidden=!err&&!!ann; $('#dit-b').innerHTML=ann?'<button class="btn sm" type="button" data-act="dit-undo">Annuler</button>':''; if(!err&&!rec)tt=setTimeout(fermer,ann?9000:3000) }
+  function demander(r){ dire('Je n’ai pas reconnu l’exercice «\u00a0'+esc(r)+'\u00a0».',true); const i=courant(), n=r.charAt(0).toUpperCase()+r.slice(1); $('#dit-b').innerHTML=(i>=0?'<button class="btn sm lime" type="button" data-act="dit-ici">C’est pour '+esc(cur.exos[i].nom)+'</button>':'')+'<button class="btn sm" type="button" data-act="dit-neuf" data-n="'+esc(n)+'">Ajouter «\u00a0'+esc(n)+'\u00a0»</button>' }
+  const comprendre=v=>{ attente=null; ranger(lire(v)) };
+  function stop(){ if(rec){ const r=rec; rec=null; try{r.abort&&r.abort()}catch(e){} } const b=$('.dit-mic'); b&&b.setAttribute('aria-pressed','false') }
+  function clavier(t){ stop(); dire(t,true); $('#dit-t').focus() }
+  function ecouter(){
+    if(rec){ if(rec.stop)try{rec.stop()}catch(e){stop()} return }
+    ouvrir(); $('#dit-t').value=''; $('#dit-b').innerHTML='';
+    if(NAT&&NAT.ecouter){ const r=rec={}; $('.dit-mic').setAttribute('aria-pressed','true'); dire('Je t’écoute…');
+      NAT.ecouter({langue:'fr-FR',invite:'60 kilos, 10 répétitions'}).then(x=>{ if(rec!==r)return; stop(); const v=String(x&&x.texte||'').trim(); if(!v)return dire('Je n’ai rien entendu. Touche le micro et parle.',true); $('#dit-t').value=v; comprendre(v) },e=>{ if(rec!==r)return; if(e&&e.code==='declined'){stop();return fermer()} clavier(e&&e.code==='echec'?'L’écoute a été interrompue. Réessaie, ou touche le micro de ton clavier.':'Ce téléphone n’a pas de dictée installée. Touche le micro de ton clavier : ça marche pareil.') }); return }
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR)return clavier('Ce navigateur ne sait pas écouter. Touche le micro de ton clavier : ça marche pareil.');
+    const r=rec=new SR(); let mort=false; r.lang='fr-FR'; r.interimResults=true; r.maxAlternatives=1;
+    r.onresult=ev=>{ if(rec===r)$('#dit-t').value=[...ev.results].map(x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim() };
+    r.onerror=ev=>{ if(rec!==r)return; if(ev.error==='no-speech'){ stop(); dire('Je n’ai rien entendu. Touche le micro et parle.',true) } else if(ev.error==='not-allowed')clavier('Le micro est bloqué pour Ferro. Autorise-le dans ton navigateur, ou touche le micro de ton clavier.'); else if(ev.error!=='aborted')clavier('L’écoute ne marche pas ici. Touche le micro de ton clavier : ça marche pareil.') };
+    r.onend=()=>{ if(rec!==r)return; const v=$('#dit-t').value.trim(); stop(); v?comprendre(v):dire('Je n’ai rien entendu. Touche le micro et parle.',true) };
+    $('.dit-mic').setAttribute('aria-pressed','true'); $('#dit-t').blur(); dire('Je t’écoute… Dis la charge et les répétitions.');
+    try{ r.start() }catch(e){ clavier('L’écoute n’a pas démarré. Touche le micro de ton clavier : ça marche pareil.') }
+  }
+  return {lire,pose,ecouter,fermer,annuler,comprendre,
+    ici(){ const l=attente; attente=null; if(l){ l.forEach(o=>o.reste=''); ranger(l,true) } }, neuf(n){ const l=attente; attente=null; if(l){ l.forEach(o=>{ if(!o.nom&&o.reste)o.nom=n }); ranger(l,true) } }};
+})();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]'); if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b,e)});
 document.addEventListener('submit',e=>{
   const f=e.target.closest('[data-form]'); if(!f)return; e.preventDefault();
@@ -6238,7 +6396,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v123';
+const FERRO_V='v124';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

@@ -11,6 +11,7 @@ import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
+import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.util.Base64;
@@ -33,6 +34,7 @@ import com.getcapacitor.annotation.PermissionCallback;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.Locale;
 
 /** Pont entre Ferro (page web) et le téléphone : minuteur, écran allumé, voix, fichiers, partage. */
@@ -268,6 +270,41 @@ public class FerroPlugin extends Plugin {
             .build());
         voix.setLanguage(Locale.forLanguageTag(langue));
         if (voix.speak(texte, TextToSpeech.QUEUE_FLUSH, null, "ferro") != TextToSpeech.SUCCESS) am.abandonAudioFocusRequest(baisse);
+    }
+
+    /* ---------- Dictée : la fenêtre d'écoute du téléphone, sans autorisation micro pour Ferro ---------- */
+
+    @PluginMethod
+    public void ecouter(PluginCall call) {
+        String langue = call.getString("langue", "fr-FR");
+        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, langue)
+            .putExtra(RecognizerIntent.EXTRA_PROMPT, call.getString("invite", ""))
+            .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        try {
+            startActivityForResult(call, i, "dicteeFinie");
+        } catch (RuntimeException e) {
+            call.reject("Aucune dictée sur ce téléphone", "absente");
+        }
+    }
+
+    @ActivityCallback
+    private void dicteeFinie(PluginCall call, ActivityResult r) {
+        if (call == null) return;
+        int code = r.getResultCode();
+        if (code == Activity.RESULT_CANCELED) {
+            call.reject("Annulé", "declined");
+            return;
+        }
+        ArrayList<String> textes = r.getData() == null ? null : r.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+        if (code != Activity.RESULT_OK && code != RecognizerIntent.RESULT_NO_MATCH) {
+            call.reject("Dictée interrompue : " + code, "echec");
+            return;
+        }
+        JSObject o = new JSObject();
+        o.put("texte", textes == null || textes.isEmpty() ? "" : textes.get(0));
+        call.resolve(o);
     }
 
     /* ---------- Fichiers : sauvegardes, CSV, images ---------- */

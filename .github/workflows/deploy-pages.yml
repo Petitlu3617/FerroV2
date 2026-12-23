@@ -119,6 +119,8 @@ jobs:
           print(f"Sans image ({len(sans_image)}) : " + ", ".join(sans_image))
           print("OK: manifest PWA valide et version de cache présente.")
           PY
+      - name: Retirer du site le projet Android
+        run: rm -rf android-app
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

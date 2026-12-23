@@ -1,6 +1,6 @@
 // Essai sur téléphone virtuel : lance un vrai repos dans l'appli et vérifie que la sonnerie native part.
 import {execFileSync} from 'node:child_process';
-const ID='com.jappstudio.ferro.test', adb=(...a)=>execFileSync('adb',a,{encoding:'utf8'}), dors=ms=>new Promise(r=>setTimeout(r,ms));
+const ID='com.jappstudio.ferro.test', adb=(...a)=>execFileSync('adb',a,{encoding:'utf8',maxBuffer:64e6}), dors=ms=>new Promise(r=>setTimeout(r,ms));
 adb('install','-r','-g','android/app/build/outputs/apk/debug/app-debug.apk');
 adb('shell','am','start','-W','-n',ID+'/com.jappstudio.ferro.MainActivity'); await dors(15000);
 async function js(code){
@@ -13,7 +13,7 @@ async function js(code){
 async function repos(nom,ensuite){
   adb('logcat','-c'); await js(`document.querySelector('#t-play').click()`); await dors(2000);
   const actif=adb('shell','dumpsys','activity','services',ID).includes('isForeground=true'); ensuite(); await dors(19000);
-  const j=adb('logcat','-d'), l=j.split('\n').filter(x=>/FerroRepos|minuteur natif|AndroidRuntime/.test(x)); console.log('\n== '+nom+' : service actif='+actif+'\n'+l.join('\n'));
+  const j=adb('logcat','-d','FerroRepos:V','AndroidRuntime:E','Capacitor/Console:E','*:S'), l=j.split('\n').filter(x=>/FerroRepos|minuteur natif|AndroidRuntime/.test(x)); console.log('\n== '+nom+' : service actif='+actif+'\n'+l.join('\n'));
   if(!actif||!l.some(x=>x.includes('bip lecture=true'))||!l.some(x=>x.includes('sonnerie lecture=true')))throw new Error(nom+' : pas de sonnerie');
   if(l.some(x=>/minuteur natif|AndroidRuntime.*FATAL/.test(x)))throw new Error(nom+' : erreur');
 }

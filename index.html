@@ -2711,6 +2711,7 @@ const TITLES={accueil:"Vue d'ensemble",seance:'Séance en cours',historique:'His
 const R={seances:{},mesures:{},activites:{},reg:{repos:90,auto:true,son:'rock'},prog:{seances:[]}};
 let ver=0, idxCache=null, idxVer=-1;
 const S={addSS:false,sport:'course',spm:'dist',pe:null,mode:'loading',loaded:false,tab:'accueil',exo:null,metric:'max',mes:'poids',histN:15,filtre:'',err:''};
+const NAT=window.FerroNatif||null; // présent seulement dans l'appli Android (dossier android-app)
 let db=null, dl=null, working=false; const pending={}, over={}, q=[];
 
 function setStatus(){
@@ -3993,7 +3994,7 @@ function drawTimer(full){
     if(document.activeElement!==$('#t-sec'))$('#t-sec').value=pad(D()%60);
     $('#t-auto').checked=!!R.reg.auto; $('#t-pre').checked=R.reg.preBip!==false; $('#t-lock').checked=R.reg.lockRing===true; $('#t-sons').innerHTML=sonsSeg();
     $$('#t-modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===T.mode)));
-    $('#t-repos-opts').hidden=T.mode==='libre'; $('#t-auto-row').hidden=T.mode!=='repos'; $('#t-tabata-opts').hidden=true;
+    $('#t-repos-opts').hidden=T.mode==='libre'; $('#t-auto-row').hidden=T.mode!=='repos'; $('#t-lock-row').hidden=!!NAT; $('#t-tabata-opts').hidden=true;
     $$('[data-act="t-minus"],[data-act="t-plus"]').forEach(b=>b.disabled=T.mode==='libre');
   }
 }
@@ -4064,6 +4065,7 @@ function ring(son){
    On programme donc les sons directement sur l'horloge audio, et un signal inaudible
    garde l'audio actif pendant le décompte (il se mélange à ta musique sans la couper). */
 function keepAlive(on){
+  if(on&&NAT)return; // appli Android : le minuteur natif s'en charge
   const c=T.ctx;
   if(on){ if(!c||T.ka)return; try{ const o=c.createOscillator(), g=c.createGain(); o.frequency.value=30; g.gain.value=.002; o.connect(g); g.connect(c.destination); o.start(); T.ka={o,g} }catch(e){} return }
   if(T.ka){ try{T.ka.o.stop(); T.ka.g.disconnect()}catch(e){} T.ka=null }
@@ -4119,7 +4121,7 @@ function mediaStop(){
   try{ URL.revokeObjectURL(m.url) }catch(e){}
 }
 function tUnsched(){
-  T.tok=(T.tok||0)+1; mediaStop(); clearTimeout(T.hoTimer); T.handoff=false;
+  T.tok=(T.tok||0)+1; if(NAT)NAT.stop(); mediaStop(); clearTimeout(T.hoTimer); T.handoff=false;
   if(T.sched){ [T.sched.pre,T.sched.end].forEach(n=>{ try{n&&n.disconnect()}catch(e){} }); T.sched=null }
 }
 /* Si une autre appli (YouTube, Spotify…) reprend le son pendant le repos, Android met notre fichier
@@ -4140,6 +4142,7 @@ function tSched(){
   if(T.mode==='libre'||T.mode==='tabata'||!T.running)return;
   const left=(T.end-Date.now())/1000; if(left<=0)return;
   const pre=R.reg.preBip!==false, son=sonId(), tok=T.tok;
+  if(NAT){ const t=T.mode==='minu'?'Minuteur':'Repos en cours'; NAT.repos({fin:T.end,son,bip:pre,titre:LANG==='fr'?t:tr(t)}); return }
   prepRing();
   if(c){
     // Seul le petit bip est programmé à l'avance. La sonnerie de fin est déclenchée au moment voulu,
@@ -4189,12 +4192,12 @@ function tick(){
   // Écran verrouillé, Android bloque le démarrage d'un fichier audio : on garde alors la sonnerie web.
   // Juste avant la fin, si l'écran est allumé : on coupe la sonnerie web programmée
   // et on joue la sonnerie en fichier, pile à l'heure, pour qu'Android baisse la musique.
-  if(T.mode!=='libre'&&T.running&&!T.handoff&&!T.media&&!document.hidden&&T.ringEl&&T.ringFor===sonId()&&T.end-Date.now()<=450&&T.end-Date.now()>-150){
+  if(!NAT&&T.mode!=='libre'&&T.running&&!T.handoff&&!T.media&&!document.hidden&&T.ringEl&&T.ringFor===sonId()&&T.end-Date.now()<=450&&T.end-Date.now()>-150){
     T.handoff=true; if(T.sched&&T.sched.end){ try{T.sched.end.disconnect()}catch(e){} T.sched.end=null }
     T.hoTimer=setTimeout(playRingFile,Math.max(0,T.end-Date.now()));
   }
-  if(T.mode!=='libre'&&T.running&&!T.pre&&R.reg.preBip!==false&&T.end-Date.now()<=5000&&T.end-Date.now()>4000){ T.pre=true; if(!(T.media&&!T.media.el.paused)&&!(T.sched&&T.sched.pre&&T.ctx&&T.ctx.state==='running'))try{preBip(T.ctx,T.ctx.currentTime+.02)}catch(e){} try{navigator.vibrate&&navigator.vibrate(150)}catch(e){} }
-  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ const played=T.handoff||(T.media&&!T.media.el.paused)||!!(T.sched&&T.sched.end); T.running=false; clearInterval(T.iv); T.sched=null; T.handoff=false; { const m=T.media; T.media=null; if(m)setTimeout(()=>{ if(T.media)return; try{m.el.pause()}catch(e){} try{URL.revokeObjectURL(m.url)}catch(e){} },4500) } setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000); T.left=D()*1000; T.done=true; wake(false); if(played){ try{navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){} } else beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
+  if(!NAT&&T.mode!=='libre'&&T.running&&!T.pre&&R.reg.preBip!==false&&T.end-Date.now()<=5000&&T.end-Date.now()>4000){ T.pre=true; if(!(T.media&&!T.media.el.paused)&&!(T.sched&&T.sched.pre&&T.ctx&&T.ctx.state==='running'))try{preBip(T.ctx,T.ctx.currentTime+.02)}catch(e){} try{navigator.vibrate&&navigator.vibrate(150)}catch(e){} }
+  if(T.mode!=='libre'&&T.running&&Date.now()>=T.end){ const played=!!NAT||T.handoff||(T.media&&!T.media.el.paused)||!!(T.sched&&T.sched.end); T.running=false; clearInterval(T.iv); T.sched=null; T.handoff=false; { const m=T.media; T.media=null; if(m)setTimeout(()=>{ if(T.media)return; try{m.el.pause()}catch(e){} try{URL.revokeObjectURL(m.url)}catch(e){} },4500) } setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000); T.left=D()*1000; T.done=true; wake(false); if(played){ try{!NAT&&navigator.vibrate&&navigator.vibrate([400,150,400,150,800])}catch(e){} } else beep(); toast(T.mode==='minu'?'Minuteur terminé.':(fRestCue()||'Repos terminé, série suivante.')) }
   drawTimer();
 }
 function setDur(s){
@@ -6056,6 +6059,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
   else{ S.mode='local'; S.loaded=true; loadLocal(); if(q.length){q.length=0;saveLocal()} initTabsDefault(); syncTimerFromReg(); onData() }
   setStatus();
   try{ dl=C?await C.use('downloads'):null }catch(e){ dl=null }
+  if(NAT)dl={save:NAT.enregistrer};
   if(!dl&&!C)dl={save:async o=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.data],{type:'application/octet-stream'}));a.download=o.filename;document.body.appendChild(a);a.click();a.remove()}};
   if(dl&&(S.tab==='historique'||S.tab==='corps'||S.tab==='reglages'||S.tab==='accueil'))renderTab();
 })();
@@ -6065,7 +6069,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
 const FERRO_V='v116';
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));
   sw.addEventListener('controllerchange',async()=>{

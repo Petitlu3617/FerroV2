@@ -18,7 +18,7 @@ async function js(code){
   if(r.result.exceptionDetails)throw new Error(JSON.stringify(r.result.exceptionDetails)); return r.result.result.value;
 }
 async function repos(nom,ensuite){
-  const debut=adb('shell','date','+%m-%d %H:%M:%S.000').trim();
+  const debut=adb('shell','date','+%s.000').trim();
   await js(`document.querySelector('#t-play').click()`); await dors(2000);
   const actif=adb('shell','dumpsys','activity','services',ID).includes('isForeground=true'); ensuite(); await dors(19000);
   const j=adb('logcat','-d','-T',debut,'FerroRepos:V','AndroidRuntime:E','Capacitor/Console:E','*:S'), l=j.split('\n').filter(x=>/FerroRepos|minuteur natif|AndroidRuntime/.test(x)); console.log('\n== '+nom+' : service actif='+actif+'\n'+l.join('\n'));

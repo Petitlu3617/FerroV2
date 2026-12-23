@@ -7,7 +7,7 @@ const b64=d=>new Promise((ok,ko)=>{ const r=new FileReader(); r.onload=()=>ok(St
 const MIME={json:'application/json',csv:'text/csv',png:'image/png',ics:'text/calendar',gpx:'application/gpx+xml'};
 let arret=0;
 window.FerroNatif={
-  repos(o){ clearTimeout(arret); arret=0; F.repos(o).catch(e=>console.warn('repos',e)) },
+  repos(o){ clearTimeout(arret); arret=0; return F.repos(o) },
   /* L'arrêt attend un instant : quand le repos est seulement modifié, le nouveau départ l'annule. */
   stop(){ if(!arret)arret=setTimeout(()=>{ arret=0; F.reposStop().catch(rien) },0) },
   async enregistrer(o){ const x=String(o.filename).split('.').pop().toLowerCase(); await F.enregistrer({nom:o.filename,mime:MIME[x]||'application/octet-stream',base64:await b64(o.data)}) }

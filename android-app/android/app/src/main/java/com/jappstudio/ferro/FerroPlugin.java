@@ -51,14 +51,14 @@ public class FerroPlugin extends Plugin {
     }
 
     private void demarrer(PluginCall call) {
-        Double fin = call.getDouble("fin");
-        long reste = fin == null ? 0 : fin.longValue() - System.currentTimeMillis();
+        long fin = call.getData().optLong("fin", 0); // getDouble ignore les grands entiers
+        long reste = fin - System.currentTimeMillis();
         if (reste <= 0) {
             call.reject("Repos déjà terminé");
             return;
         }
         Intent i = new Intent(getContext(), ReposService.class)
-            .putExtra("fin", fin.longValue())
+            .putExtra("fin", fin)
             .putExtra("bip", Boolean.TRUE.equals(call.getBoolean("bip", true)))
             .putExtra("son", call.getString("son", "rock"))
             .putExtra("titre", call.getString("titre", "Repos en cours"));

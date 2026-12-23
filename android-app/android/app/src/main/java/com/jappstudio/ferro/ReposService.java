@@ -17,6 +17,7 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.util.Log;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.ServiceCompat;
 
@@ -133,7 +134,9 @@ public class ReposService extends Service {
                 apres.run();
             });
             m.start();
+            Log.i("FerroRepos", (res == R.raw.bip ? "bip" : "sonnerie") + " lecture=" + m.isPlaying());
         } catch (RuntimeException e) {
+            Log.e("FerroRepos", "son impossible", e);
             rendreSon();
             apres.run();
         }

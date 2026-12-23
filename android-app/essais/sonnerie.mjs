@@ -86,6 +86,7 @@ const km=+(fin.match(/([\d,.]+)\s*km/)||[])[1]?.replace(',','.'); if(!(km>1.1&&k
 if(!l.some(x=>/FerroVoix.*1/.test(x)&&!/parti|go/i.test(x)))throw new Error('GPS : pas d\'annonce du premier kilomètre, verrouillé : '+verrouille);
 await clic('[data-act="g-end"]'); await dors(2000); if(adb('shell','dumpsys','activity','services',ID).includes('isForeground=true'))throw new Error('GPS : service encore actif après la fin');
 /* Dictée : le bouton micro ouvre l'écoute du téléphone, ou propose le clavier s'il n'y en a pas ; Ferro reste debout. */
+await js(`localStorage.setItem('ferro-v2-lang','fr'); location.reload()`); await dors(6000); console.log('langue :',await js(`document.documentElement.lang`)); // la dictée n'existe qu'en français
 await js(`document.querySelector('.nav [data-t="seance"]').click()`); await dors(800); await clic('.dit-mic'); await dors(5000);
 console.log('\n== Dictée\ndevant :',adb('shell','dumpsys','activity','activities').split('\n').filter(x=>/ResumedActivity/.test(x)).map(x=>x.trim()).join(' ; '));
 adb('shell','input','keyevent','4'); await dors(1500); await ouvrir(); console.log('message :',await js(`(document.querySelector('#dit-m')||{}).textContent`));

@@ -4,15 +4,24 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.LocationManager;
 import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.util.Base64;
+import android.util.Log;
 import android.view.WindowManager;
 import androidx.activity.result.ActivityResult;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+import androidx.core.location.LocationManagerCompat;
+import com.getcapacitor.JSArray;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -27,7 +36,10 @@ import java.io.OutputStream;
 import java.util.Locale;
 
 /** Pont entre Ferro (page web) et le téléphone : minuteur, écran allumé, voix, fichiers, partage. */
-@CapacitorPlugin(name = "Ferro", permissions = @Permission(alias = "notif", strings = { Manifest.permission.POST_NOTIFICATIONS }))
+@CapacitorPlugin(name = "Ferro", permissions = {
+    @Permission(alias = "notif", strings = { Manifest.permission.POST_NOTIFICATIONS }),
+    @Permission(alias = "gps", strings = { Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION })
+})
 public class FerroPlugin extends Plugin {
 
     private TextToSpeech voix;
@@ -83,6 +95,103 @@ public class FerroPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Prévient un service déjà lancé qu'il doit s'arrêter. */
+    private void arreter(Class<?> service) {
+        Intent i = new Intent(getContext(), service);
+        try {
+            getContext().startService(i.setAction(BaseService.STOP));
+        } catch (RuntimeException e) {
+            getContext().stopService(i);
+        }
+    }
+
+    /* ---------- Tabata et WOD ---------- */
+
+    @PluginMethod
+    public void seance(PluginCall call) {
+        Intent i = new Intent(getContext(), SeanceService.class)
+            .putExtra("fin", call.getData().optLong("fin", 0))
+            .putExtra("sons", String.valueOf(call.getData().optJSONArray("sons")))
+            .putExtra("finale", call.getString("finale", ""))
+            .putExtra("titre", call.getString("titre", "Ferro"));
+        try {
+            ContextCompat.startForegroundService(getContext(), i);
+            SeanceService.active = call.getString("cle", "");
+            call.resolve();
+        } catch (RuntimeException e) {
+            call.reject("Les bips n'ont pas pu démarrer : " + e.getMessage());
+        }
+    }
+
+    @PluginMethod
+    public void seanceStop(PluginCall call) {
+        if (!SeanceService.active.isEmpty() && SeanceService.active.equals(call.getString("cle"))) arreter(SeanceService.class);
+        call.resolve();
+    }
+
+    /* ---------- Sortie GPS ---------- */
+
+    @PluginMethod
+    public void gps(PluginCall call) {
+        if (getPermissionState("gps") != PermissionState.GRANTED && !gpsPermis()) {
+            requestPermissionForAlias("gps", call, "apresGps");
+            return;
+        }
+        lancerGps(call);
+    }
+
+    private boolean gpsPermis() {
+        return ContextCompat.checkSelfPermission(getContext(), Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @PermissionCallback
+    private void apresGps(PluginCall call) {
+        if (gpsPermis()) lancerGps(call);
+        else call.reject("Localisation refusée", "refus");
+    }
+
+    private void lancerGps(PluginCall call) {
+        if (!LocationManagerCompat.isLocationEnabled(getContext().getSystemService(LocationManager.class))) {
+            call.reject("Localisation du téléphone coupée", "eteint");
+            return;
+        }
+        SortieService.nouveau = () -> notifyListeners("gps", new JSObject());
+        Intent i = new Intent(getContext(), SortieService.class)
+            .putExtra("titre", call.getString("titre", "Sortie en cours"))
+            .putExtra("debut", call.getData().optLong("debut", System.currentTimeMillis()));
+        try {
+            ContextCompat.startForegroundService(getContext(), i);
+            SortieService.actif = true;
+            call.resolve();
+        } catch (RuntimeException e) {
+            call.reject("Le GPS n'a pas pu démarrer : " + e.getMessage(), "echec");
+        }
+    }
+
+    @PluginMethod
+    public void gpsLire(PluginCall call) {
+        JSArray a = new JSArray();
+        for (SortieService.Point p : SortieService.depuis(call.getData().optLong("depuis", 0))) {
+            JSObject o = new JSObject();
+            o.put("n", p.n);
+            o.put("t", p.t);
+            o.put("lat", p.lat);
+            o.put("lon", p.lon);
+            if (p.aAlt) o.put("alt", p.alt);
+            o.put("acc", p.precision);
+            a.put(o);
+        }
+        JSObject r = new JSObject();
+        r.put("points", a);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void gpsStop(PluginCall call) {
+        if (SortieService.actif) arreter(SortieService.class);
+        call.resolve();
+    }
+
     /* ---------- Écran allumé ---------- */
 
     @PluginMethod
@@ -119,12 +228,35 @@ public class FerroPlugin extends Plugin {
 
     private void dire(String texte, String langue) {
         if (texte.isEmpty()) return;
+        Log.i("FerroVoix", texte);
+        AudioManager am = getContext().getSystemService(AudioManager.class);
+        AudioFocusRequest baisse = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).build();
+        voix.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override
+            public void onStart(String id) {}
+
+            @Override
+            public void onDone(String id) {
+                am.abandonAudioFocusRequest(baisse);
+            }
+
+            @Override
+            public void onError(String id) {
+                am.abandonAudioFocusRequest(baisse);
+            }
+
+            @Override
+            public void onStop(String id, boolean coupe) {
+                am.abandonAudioFocusRequest(baisse);
+            }
+        });
+        am.requestAudioFocus(baisse);
         voix.setAudioAttributes(new AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
             .build());
         voix.setLanguage(Locale.forLanguageTag(langue));
-        voix.speak(texte, TextToSpeech.QUEUE_FLUSH, null, "ferro");
+        if (voix.speak(texte, TextToSpeech.QUEUE_FLUSH, null, "ferro") != TextToSpeech.SUCCESS) am.abandonAudioFocusRequest(baisse);
     }
 
     /* ---------- Fichiers : sauvegardes, CSV, images ---------- */
@@ -187,6 +319,7 @@ public class FerroPlugin extends Plugin {
 
     @Override
     protected void handleOnDestroy() {
+        SortieService.nouveau = null;
         if (voix != null) voix.shutdown();
         voix = null;
     }

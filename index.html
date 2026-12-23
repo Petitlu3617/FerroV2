@@ -1748,6 +1748,11 @@ Allure moyenne|Average pace|Ritmo medio|Passo medio|متوسط الوتيرة|�
 Vitesse actuelle|Current speed|Velocidad actual|Velocità attuale|السرعة الحالية|当前速度|मौजूदा गति|বর্তমান গতি|Velocidade atual|Текущая скорость|Kecepatan saat ini
 Vitesse moyenne|Average speed|Velocidad media|Velocità media|متوسط السرعة|平均速度|औसत गति|গড় গতি|Velocidade média|Средняя скорость|Kecepatan rata-rata
 Annuler la sortie|Cancel activity|Cancelar la salida|Annulla l'uscita|إلغاء النشاط|取消运动|गतिविधि रद्द करें|কার্যকলাপ বাতিল করো|Cancelar atividade|Отменить занятие|Batalkan aktivitas
+Tu peux verrouiller ton téléphone : Ferro continue de suivre ta sortie.|You can lock your phone: Ferro keeps tracking your activity.|Puedes bloquear el teléfono: Ferro sigue registrando tu salida.|Puoi bloccare il telefono: Ferro continua a seguire la tua uscita.|يمكنك قفل هاتفك: يستمر Ferro في تتبع نشاطك.|可以锁定手机：Ferro 会继续记录你的运动。|फ़ोन लॉक कर सकते हो: Ferro तुम्हारी गतिविधि ट्रैक करता रहेगा।|ফোন লক করতে পারো: Ferro তোমার কার্যকলাপ ট্র্যাক করতে থাকবে।|Você pode bloquear o celular: o Ferro continua acompanhando sua atividade.|Можно заблокировать телефон: Ferro продолжит отслеживать занятие.|Kamu bisa mengunci ponsel: Ferro tetap melacak aktivitasmu.
+Ferro n'a pas accès à ta position. Autorise la position dans les réglages du téléphone.|Ferro can't access your location. Allow location in your phone settings.
+Active la localisation du téléphone, puis reviens dans Ferro.|Turn on your phone's location, then come back to Ferro.
+Tabata en cours|Tabata running
+WOD en cours|WOD running
 Garde l'écran allumé et l'appli ouverte : si le téléphone se verrouille, le navigateur peut mettre le GPS en pause.|Keep the screen on and the app open: if the phone locks, the browser may pause GPS.|Mantén la pantalla encendida y la app abierta: si el teléfono se bloquea, el navegador puede pausar el GPS.|Tieni lo schermo acceso e l'app aperta: se il telefono si blocca, il browser può mettere in pausa il GPS.|أبقِ الشاشة مضاءة والتطبيق مفتوحًا: إذا قُفل الهاتف قد يوقف المتصفح GPS مؤقتًا.|保持屏幕常亮并让应用保持打开：手机锁屏后，浏览器可能会暂停 GPS。|स्क्रीन चालू और ऐप खुला रखो: फ़ोन लॉक होने पर ब्राउज़र GPS रोक सकता है।|স্ক্রিন চালু আর অ্যাপ খোলা রাখো: ফোন লক হলে ব্রাউজার GPS থামিয়ে দিতে পারে।|Mantenha a tela ligada e o app aberto: se o celular bloquear, o navegador pode pausar o GPS.|Не выключай экран и не закрывай приложение: если телефон заблокируется, браузер может приостановить GPS.|Biarkan layar menyala dan aplikasi terbuka: jika ponsel terkunci, browser bisa menjeda GPS.
 Ton parcours s'affichera ici|Your route will show here|Tu recorrido aparecerá aquí|Il tuo percorso apparirà qui|سيظهر مسارك هنا|你的路线会显示在这里|तुम्हारा रास्ता यहाँ दिखेगा|তোমার পথ এখানে দেখা যাবে|Seu percurso aparecerá aqui|Здесь появится твой маршрут|Rutemu akan muncul di sini
 GPS bloqué|GPS blocked|GPS bloqueado|GPS bloccato|GPS محظور|GPS 被阻止|GPS रुका हुआ|GPS বন্ধ|GPS bloqueado|GPS заблокирован|GPS diblokir
@@ -3448,6 +3453,13 @@ function saveMyWod(){
   S.mwOpen=false; S.wodRef=nom; S.wd=null; renderSports(); toast('WOD créé : tu peux le lancer.');
 }
 
+/* Appli Android : confie au téléphone la suite des bips à venir (Tabata, WOD). Si ça échoue, les bips web reprennent. */
+function natSeance(cle,titre,sons,fin,finale){ if(!natOk)return; NAT.seance({cle,titre:LANG==='fr'?titre:tr(titre),sons,fin,finale}).catch(e=>{ console.error('minuteur natif',e); natOk=false }) }
+function wlPlan(){ const go=WL.t0+WL_PREP, L=[3,2,1].map(s=>[go-s*1000,880,.15,.25]); L.push([go,1320,.45,.3,300]);
+  if(WL.type==='emom')for(let m=1;m*60<WL.cap;m++)L.push([go+m*60000,1320,.3,.28]);
+  if(WL.cap)L.push([go+WL.cap*1000,660,.6,.3,200,100,200]);
+  natSeance('wod','WOD en cours',L,L[L.length-1][0],'') }
+const wlTone=(f,d,v,vib)=>{ if(natOk)return; tbTone(f,d,v); if(vib)try{navigator.vibrate&&navigator.vibrate(vib)}catch(e){} };
 /* ---------- WOD en direct : décompte de 10 s, puis chrono (For Time) ou compte à rebours (AMRAP, EMOM) ---------- */
 let WL=null, wlI=null, wlLock=null;
 const WL_PREP=10000;
@@ -3462,14 +3474,14 @@ function wodStart(){
   let cap=0; if(t==='amrap'||t==='emom'){ const c=num(g('w-cap')||(ref?String(ref[2]):'')); if(!(c>0&&c<=600)){toast('Indique la durée en minutes, par exemple 20.');const e=$('#w-cap');e&&e.focus();return} cap=Math.round(c*60) }
   wodKeep(); audio();
   WL={ref:ref?ref[0]:'',type:t,nom:ref?ref[0]:g('w-nom'),note:g('w-note'),date:g('w-date')||today(),cap,rx:S.wodRx!==false,t0:Date.now(),tours:0,beep:-1,phase:'prep'};
-  wlWake(true); clearInterval(wlI); wlI=setInterval(wlTick,200); renderSports(); wlTick();
+  wlPlan(); wlWake(true); clearInterval(wlI); wlI=setInterval(wlTick,200); renderSports(); wlTick();
 }
 function wlTick(){
   if(!WL){clearInterval(wlI);wlI=null;return}
   const el=wlEl();
-  if(WL.phase==='prep'){ const sec=Math.ceil(-el/1000); if(el>=0){ WL.phase='go'; WL.beep=0; tbTone(1320,.45,.3); try{navigator.vibrate&&navigator.vibrate(300)}catch(e){} renderSports() } else if(sec<=3&&sec!==WL.beep){ WL.beep=sec; tbTone(880,.15,.25) } }
+  if(WL.phase==='prep'){ const sec=Math.ceil(-el/1000); if(el>=0){ WL.phase='go'; WL.beep=0; wlTone(1320,.45,.3,300); renderSports() } else if(sec<=3&&sec!==WL.beep){ WL.beep=sec; wlTone(880,.15,.25) } }
   else if(WL.phase==='go'){
-    if(WL.type==='emom'){ const m=Math.floor(el/60000); if(m>WL.beep&&el<WL.cap*1000){ WL.beep=m; tbTone(1320,.3,.28) } }
+    if(WL.type==='emom'){ const m=Math.floor(el/60000); if(m>WL.beep&&el<WL.cap*1000){ WL.beep=m; wlTone(1320,.3,.28) } }
     if(WL.cap&&el>=WL.cap*1000){ wlStop(true); return }
   }
   wlDraw();
@@ -3484,7 +3496,7 @@ function wlDraw(){
 }
 function wlStop(auto){
   if(!WL||WL.phase!=='go')return; const el=wlEl();
-  WL.res=WL.cap?Math.min(WL.cap,Math.round(el/1000)):Math.round(el/1000); WL.phase='done'; tbTone(auto?660:990,.6,.3); try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+  WL.res=WL.cap?Math.min(WL.cap,Math.round(el/1000)):Math.round(el/1000); WL.phase='done'; if(auto)wlTone(660,.6,.3,[200,100,200]); else{ if(NAT)NAT.seanceStop('wod'); tbTone(990,.6,.3); try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){} }
   clearInterval(wlI); wlI=null; wlWake(false);
   if(WL.type!=='amrap'){ wlSave(); return } renderSports();
 }
@@ -3496,7 +3508,7 @@ function wlSave(){
   R.activites[a.id]=a; persist('activites/'+a.id,a); WL=null; S.wd=null; renderSports();
   toast(rec?'Nouveau record ! WOD enregistré.':'WOD enregistré.');
 }
-function wlCancel(b){ if(WL&&WL.phase==='go'&&!arm(b))return; clearInterval(wlI); wlI=null; wlWake(false); WL=null; renderSports() }
+function wlCancel(b){ if(WL&&WL.phase==='go'&&!arm(b))return; clearInterval(wlI); wlI=null; wlWake(false); if(NAT)NAT.seanceStop('wod'); WL=null; renderSports() }
 function wlView(){
   const r=wodRef(WL.ref), el=wlEl(), go=WL.phase==='go', done=WL.phase==='done';
   return `<div class="card glive" id="wl"><div class="g-head"><div><h2>${esc(WL.nom||WTYPE[WL.type])}</h2><p class="sub">${WTYPE[WL.type]}${WL.cap?' · '+WL.cap/60+' min':''} · ${WL.rx?'RX':'Scaled'}</p></div><span class="pill${go?'':' grey'}">${WL.phase==='prep'?'Prépare-toi':go?"C'est parti !":'WOD terminé'}</span></div>
@@ -3516,8 +3528,8 @@ let G=null, gW=null, gI=null, gL=null, gSv=0;
 const gEl=()=>G?G.mv+(G.run?Date.now()-G.run:0):0;            // temps en mouvement (ms), pauses exclues
 const gU=()=>imp()?MI*1000:1000;                                  // 1 km ou 1 mile, en mètres
 function gSave(now){ if(!G)return; if(!now&&Date.now()-gSv<4000)return; gSv=Date.now(); try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){} }
-function gWatch(){ if(gW!=null||!navigator.geolocation)return; try{ gW=navigator.geolocation.watchPosition(gPos,gErr,{enableHighAccuracy:true,maximumAge:0,timeout:30000}) }catch(e){ gErr({code:1}) } }
-async function gWake(){ try{ if(G&&G.run&&!gL&&'wakeLock' in navigator&&!document.hidden){ gL=await navigator.wakeLock.request('screen'); gL.addEventListener('release',()=>{gL=null}) } }catch(e){} }
+function gWatch(){ if(gW!=null||!navigator.geolocation)return; if(NAT&&G){ NAT.titreSortie=LANG==='fr'?'Sortie en cours':tr('Sortie en cours'); NAT.debutSortie=G.start } try{ gW=navigator.geolocation.watchPosition(gPos,gErr,{enableHighAccuracy:true,maximumAge:0,timeout:30000}) }catch(e){ gErr({code:1}) } }
+async function gWake(){ if(NAT)return; /* appli Android : le suivi continue téléphone verrouillé */ try{ if(G&&G.run&&!gL&&'wakeLock' in navigator&&!document.hidden){ gL=await navigator.wakeLock.request('screen'); gL.addEventListener('release',()=>{gL=null}) } }catch(e){} }
 function gRelease(){ try{gL&&gL.release()}catch(e){} gL=null }
 function gLoop(){ if(!gI)gI=setInterval(gDraw,1000) }
 function gSay(t){ if(navigator.vibrate)try{navigator.vibrate([180,90,180])}catch(e){}
@@ -3546,8 +3558,9 @@ function gStart(){
   gWatch(); gWake(); gLoop(); gSave(true); renderSports(); setStatus(); gSay(gMsg('go'));
 }
 function gPos(p){
-  if(!G)return; const c=p.coords, now=Date.now(); G.fix=Math.round(c.accuracy); G.fixT=now; G.err=0;
-  if(G.run&&c.accuracy<=40){
+  if(!G)return; const c=p.coords, now=NAT&&p.timestamp||Date.now(); if(NAT&&now<=(G.fixT||0))return; // positions lues en différé : l'heure est celle du point
+  G.fix=Math.round(c.accuracy); G.fixT=now; G.err=0;
+  if(G.run&&now>=G.run&&c.accuracy<=40){
     const ll=[c.latitude,c.longitude], lp=G.pts[G.pts.length-1];
     if(!G.an){ G.an=ll; G.anT=now; if(!lp||hav(lp,ll)>=15)G.pts.push(ll); if(c.altitude!=null)G.alt=c.altitude }
     else{ const d=hav(G.an,ll), dt=(now-G.anT)/1000, vmax=G.sport==='velo'?25:11;
@@ -3555,7 +3568,7 @@ function gPos(p){
         G.dist+=d; G.an=ll; G.anT=now;
         if(!lp||hav(lp,ll)>=15){ G.pts.push(ll); if(G.pts.length>3000)G.pts=G.pts.filter((x,i)=>i%2===0||i===G.pts.length-1) }
         if(c.altitude!=null){ if(G.alt==null)G.alt=c.altitude; else{ const da=c.altitude-G.alt; if(da>=4){G.dplus+=da;G.alt=c.altitude} else if(da<=-4)G.alt=c.altitude } }
-        const el=gEl(); G.hist.push([el,G.dist]); while(G.hist.length>2&&el-G.hist[0][0]>45000)G.hist.shift();
+        const el=G.mv+(now-G.run); G.hist.push([el,G.dist]); while(G.hist.length>2&&el-G.hist[0][0]>45000)G.hist.shift();
         while(G.dist>=G.km*gU()){ const split=Math.max(1,(el-G.kmEl)/1000), n=G.km; G.kmEl=el; G.km++;
           toast(`${imp()?'Mile':'Km'} ${n} · ${G.sport==='velo'?nf1.format(3600/split)+' '+puOf('velo'):secTxt(split)+' '+puOf('course')}`); gSay(gMsg('km',n,split)) }
       }
@@ -3563,7 +3576,7 @@ function gPos(p){
   }
   gSave(); gDraw();
 }
-function gErr(e){ if(!G||!e||e.code!==1)return; G.err=1; gDraw(); toast("Ferro n'a pas accès à ta position. Autorise la localisation pour ce site dans les réglages du navigateur."); try{navigator.geolocation.clearWatch(gW)}catch(x){} gW=null }
+function gErr(e){ if(!G||!e||(e.code!==1&&!(NAT&&e.code===2)))return; G.err=1; gDraw(); toast(!NAT?"Ferro n'a pas accès à ta position. Autorise la localisation pour ce site dans les réglages du navigateur.":e.code===1?"Ferro n'a pas accès à ta position. Autorise la position dans les réglages du téléphone.":"Active la localisation du téléphone, puis reviens dans Ferro."); try{navigator.geolocation.clearWatch(gW)}catch(x){} gW=null }
 function gPause(){ if(!G||!G.run)return; G.mv+=Date.now()-G.run; G.run=0; G.an=null; G.hist=[]; gRelease(); gSave(true); renderSports(); setStatus(); gSay(gMsg('pause')) }
 function gResume(){ if(!G||G.run)return; audio(); G.run=Date.now(); G.an=null; G.hist=[]; gWatch(); gWake(); gLoop(); gSave(true); renderSports(); setStatus(); gSay(gMsg('reprise')) }
 function gStop(){ if(gW!=null)try{navigator.geolocation.clearWatch(gW)}catch(e){} gW=null; clearInterval(gI); gI=null; gRelease(); G=null; gDraw.n=-1; try{localStorage.removeItem(GK)}catch(e){} setStatus() }
@@ -3599,7 +3612,7 @@ function gLiveHtml(o){ const v=G.sport==='velo';
     ${gTraceSvg(G.pts,'g-map')}
     <div class="g-btns">${G.run?'<button class="btn" data-act="g-pause">Pause</button><button class="btn lime" data-act="g-end">Terminer</button>':'<button class="btn lime" data-act="g-resume">Reprendre</button><button class="btn" data-act="g-end">Terminer</button>'}</div>
     <button class="btn sm red" data-act="g-cancel" style="align-self:center">Annuler la sortie</button>
-    <p class="small muted" style="margin:0">Garde l'écran allumé et l'appli ouverte : si le téléphone se verrouille, le navigateur peut mettre le GPS en pause.</p></div>` }
+    <p class="small muted" style="margin:0">${NAT?'Tu peux verrouiller ton téléphone : Ferro continue de suivre ta sortie.':"Garde l'écran allumé et l'appli ouverte : si le téléphone se verrouille, le navigateur peut mettre le GPS en pause."}</p></div>` }
 function gDraw(){
   const st=$('#status'); if(st&&!S.err){ st.classList.toggle('gps',!!G); if(G)st.textContent=gStatTxt() }
   if(!G||!$('#g-live'))return;
@@ -3714,21 +3727,29 @@ const TB={ph:'idle',rd:0,end:0,left:0,len:0,running:false,iv:null,last:-1};
 const tbCfg=()=>{const c=Object.assign({work:20,rest:10,rounds:8,prep:10},R.reg.tabata||{}); return c};
 const tbTotal=c=>c.prep+c.rounds*c.work+(c.rounds-1)*c.rest;
 function tbTone(f,d,v){ try{ audio(); const c=T.ctx; if(!c)return; const t=c.currentTime, o=c.createOscillator(), g=c.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v||.25,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.05) }catch(e){} }
-function tbGo(ph,secs){ TB.ph=ph; TB.len=secs*1000; TB.end=Date.now()+TB.len; TB.left=TB.len; TB.last=-1;
+/* Suite des bips à partir de l'état actuel : 3-2-1, effort, repos, puis la sonnerie de fin. */
+function tbPlan(){ const c=tbCfg(), L=[]; let ph=TB.ph, rd=TB.rd, a=Date.now(), e=TB.end;
+  for(;;){ for(const s of [3,2,1])if(e-s*1000>=a)L.push([e-s*1000,880,.12,.2]);
+    if(ph==='work'&&rd>=c.rounds)break;
+    if(ph==='work'&&c.rest>0){ ph='rest'; L.push([e,660,.35,.3,120,80,120]); a=e; e+=c.rest*1000 }
+    else{ rd=ph==='prep'?1:rd+1; ph='work'; L.push([e,1320,.35,.3,300]); a=e; e+=c.work*1000 } }
+  natSeance('tabata','Tabata en cours',L,e,sonId()) }
+const tbMute=()=>natOk&&TB.running; // les bips viennent alors du téléphone
+function tbGo(ph,secs){ TB.ph=ph; TB.len=secs*1000; TB.end=Date.now()+TB.len; TB.left=TB.len; TB.last=-1; if(tbMute())return;
   if(ph==='work'){tbTone(1320,.35,.3);try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}} else if(ph==='rest'){tbTone(660,.35,.3);try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}} }
 function tbNext(){ const c=tbCfg();
   if(TB.ph==='prep'){ TB.rd=1; tbGo('work',c.work) }
   else if(TB.ph==='work'){ if(TB.rd>=c.rounds){ tbStop(true); return } tbGo('rest',c.rest) }
   else if(TB.ph==='rest'){ TB.rd++; tbGo('work',c.work) } }
 function tbTick(){ if(!TB.running)return; let n=0; while(TB.running&&Date.now()>=TB.end&&n++<500){ const over=Date.now()-TB.end; tbNext(); if(TB.running)TB.end-=over }
-  if(!TB.running)return; TB.left=Math.max(0,TB.end-Date.now()); const sec=Math.ceil(TB.left/1000); if(sec<=3&&sec>0&&sec!==TB.last){TB.last=sec; tbTone(880,.12,.2)} tbDraw() }
+  if(!TB.running)return; TB.left=Math.max(0,TB.end-Date.now()); const sec=Math.ceil(TB.left/1000); if(sec<=3&&sec>0&&sec!==TB.last){TB.last=sec; if(!tbMute())tbTone(880,.12,.2)} tbDraw() }
 function tbStart(){ audio(); const c=tbCfg();
   if(TB.ph==='idle'||TB.ph==='done'){ TB.rd=0; if(c.prep>0)tbGo('prep',c.prep); else { TB.rd=1; tbGo('work',c.work) } }
   else TB.end=Date.now()+TB.left;
-  TB.running=true; clearInterval(TB.iv); TB.iv=setInterval(tbTick,100); wake(true); keepAlive(true); tbDraw() }
-function tbPause(){ TB.left=Math.max(0,TB.end-Date.now()); TB.running=false; clearInterval(TB.iv); if(!T.running){wake(false); keepAlive(false)} tbDraw() }
-function tbStop(done){ TB.running=false; clearInterval(TB.iv); if(!T.running){wake(false); setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000)} TB.rd=0; TB.left=0;
-  if(done){ TB.ph='done'; beep(); toast('Tabata terminé, bravo !') } else TB.ph='idle'; tbDraw() }
+  TB.running=true; tbPlan(); clearInterval(TB.iv); TB.iv=setInterval(tbTick,100); wake(true); keepAlive(true); tbDraw() }
+function tbPause(){ if(NAT)NAT.seanceStop('tabata'); TB.left=Math.max(0,TB.end-Date.now()); TB.running=false; clearInterval(TB.iv); if(!T.running){wake(false); keepAlive(false)} tbDraw() }
+function tbStop(done){ const nat=tbMute(); if(NAT&&!done)NAT.seanceStop('tabata'); TB.running=false; clearInterval(TB.iv); if(!T.running){wake(false); setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000)} TB.rd=0; TB.left=0;
+  if(done){ TB.ph='done'; if(!nat)beep(); toast('Tabata terminé, bravo !') } else TB.ph='idle'; tbDraw() }
 function tabataView(){
   const c=tbCfg(), act=TB.ph!=='idle'&&TB.ph!=='done';
   const stp=(k,lab,sub,v,txt)=>`<div class="rowx"><div>${lab}<small>${sub}</small></div><span class="step"><button data-act="tb-adj" data-k="${k}" data-d="-1" aria-label="Baisser ${lab}"${act?' disabled':''}>−</button><b class="num">${txt}</b><button data-act="tb-adj" data-k="${k}" data-d="1" aria-label="Augmenter ${lab}"${act?' disabled':''}>+</button></span></div>`;

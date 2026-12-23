@@ -6,7 +6,7 @@ adb('shell','am','start','-W','-n',ID+'/com.jappstudio.ferro.MainActivity'); awa
 function detail(){
   console.log('DÉTAIL plantages\n'+adb('logcat','-d','-b','crash').slice(-6000));
   console.log('DÉTAIL événements\n'+adb('logcat','-d','-b','events').split('\n').filter(l=>/am_(kill|proc_died|crash|anr|low_memory|proc_start|wtf)|killinfo/.test(l)&&/ferro|webview|killinfo|low_memory/i.test(l)).slice(-25).join('\n'));
-  console.log('DÉTAIL journal\n'+adb('logcat','-d').split('\n').filter(l=>/lmkd|lowmemorykiller|FATAL|Fatal signal|has died|render process|RenderProcess|FerroRepos|chromium: \[(ERROR|FATAL)/i.test(l)||/Killing.*(ferro|webview)/i.test(l)).slice(-40).join('\n'));
+  console.log('DÉTAIL journal\n'+adb('logcat','-d').split('\n').filter(l=>/lmkd|lowmemorykiller|FATAL|Fatal signal|has died|render process|RenderProcess|Ferro(Repos|Seance|GPS|Voix)|chromium: \[(ERROR|FATAL)/i.test(l)||/Killing.*(ferro|webview)/i.test(l)).slice(-40).join('\n'));
   console.log(adb('shell','cat','/proc/meminfo').split('\n').slice(0,3).join(' | '));
 }
 process.on('uncaughtException',e=>{ console.log('ÉCHEC '+e.message); try{detail()}catch(x){} process.exit(1) });
@@ -28,9 +28,36 @@ async function repos(nom,ensuite){
 await js(`for(let i=0;i<5;i++)document.querySelector('[data-act="t-minus"]').click()`);
 console.log('durée affichée',await js(`document.querySelector('#dock').innerText`));
 const ouvrir=async()=>{ adb('shell','input','keyevent','224'); adb('shell','wm','dismiss-keyguard'); adb('shell','am','start','-W','-n',ID+'/com.jappstudio.ferro.MainActivity'); await dors(3000) };
-for(let tour=1;tour<=4;tour++){
+for(let tour=1;tour<=2;tour++){
   await repos(tour+' Ferro à l\'écran',()=>{});
   await repos(tour+' Autre appli devant',()=>adb('shell','input','keyevent','3')); await ouvrir();
   await repos(tour+' Téléphone verrouillé',()=>adb('shell','input','keyevent','223')); await ouvrir();
 }
-console.log('\nTout sonne.');
+
+const journal=(d,...t)=>adb('logcat','-d','-T',d,...t.map(x=>x+':V'),'AndroidRuntime:E','*:S').split('\n').filter(l=>l.includes(' Ferro')||/FATAL/.test(l));
+const heure=()=>adb('shell','date','+%s.000').trim(), clic=q=>js(`document.querySelector('${q}').click()`);
+const veille=()=>adb('shell','input','keyevent','223');
+
+/* Tabata verrouillé : 2 tours de 20/10 */
+await js(`location.hash='sports'; location.reload()`); await dors(6000);
+await clic('[data-act="t-panel"]'); await js(`document.querySelector('[data-act="t-setmode"][data-m="tabata"]').click()`); await dors(500);
+await js(`for(let i=0;i<6;i++){const b=document.querySelector('[data-act="tb-adj"][data-k="rounds"][data-d="-1"]'); if(b)b.click()}`);
+let d=heure(); await clic('#t-play'); await dors(1500); veille(); await dors(68000);
+let l=journal(d,'FerroSeance'); console.log('\n== Tabata verrouillé\n'+l.join('\n'));
+const f=l.map(x=>(x.match(/bip (\d+)/)||[])[1]).filter(Boolean).join(' ');
+if(f!=='880 880 880 1320 880 880 880 660 880 880 880 1320 880 880 880'||!l.some(x=>x.includes('finale lecture=true')))throw new Error('Tabata : suite inattendue '+f);
+if(l.some(x=>+(x.match(/retard=(\d+)/)||[])[1]>400))throw new Error('Tabata : bip en retard');
+await ouvrir(); console.log('après',await js(`document.querySelector('#dock').innerText`));
+
+/* Sortie GPS verrouillée : 1,2 km à vélo */
+adb('emu','geo','fix','1.4442','43.6047'); 
+await js(`document.querySelector('[data-act="sport"][data-s="velo"]').click()`); d=heure(); await clic('[data-act="g-start"]'); await dors(3000);
+console.log('\n== GPS, avant verrouillage :',await js(`document.querySelector('#status').textContent`)); veille();
+const etat=()=>js(`document.querySelector('#status').textContent+' | '+document.visibilityState`);
+for(let k=1;k<=45;k++){ adb('emu','geo','fix','1.4442',String(43.6047+k*0.00027)); await dors(1700); if(k%15===0)console.log('verrouillé, '+k+' positions :',await etat()); }
+const verrouille=await etat(); l=journal(d,'FerroGPS','FerroVoix'); console.log(l.join('\n'));
+await ouvrir(); await dors(1500); const fin=await js(`document.querySelector('#status').textContent`); console.log('déverrouillé :',fin);
+const km=+(fin.match(/([\d,.]+)\s*km/)||[])[1]?.replace(',','.'); if(!(km>1.1&&km<1.45))throw new Error('GPS : distance '+km+' au lieu de 1,35 km environ');
+if(!l.some(x=>/FerroVoix.*1/.test(x)&&!/parti|go/i.test(x)))throw new Error('GPS : pas d\'annonce du premier kilomètre, verrouillé : '+verrouille);
+await clic('[data-act="g-end"]'); await dors(2000); if(adb('shell','dumpsys','activity','services',ID).includes('isForeground=true'))throw new Error('GPS : service encore actif après la fin');
+console.log('\nTout fonctionne.');

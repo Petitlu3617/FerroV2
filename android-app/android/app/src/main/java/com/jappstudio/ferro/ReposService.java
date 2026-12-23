@@ -153,18 +153,20 @@ public class ReposService extends Service {
         jouer(R.raw.bip, () -> {});
     }
 
+    static int sonnerie(String nom) {
+        switch (nom) {
+            case "piano": return R.raw.son_piano;
+            case "hiphop": return R.raw.son_hiphop;
+            case "electro": return R.raw.son_electro;
+            case "fanfare": return R.raw.son_fanfare;
+            default: return R.raw.son_rock;
+        }
+    }
+
     private void sonner() {
         vibrer(0, 400, 150, 400, 150, 800);
-        int res;
-        switch (son) {
-            case "piano": res = R.raw.son_piano; break;
-            case "hiphop": res = R.raw.son_hiphop; break;
-            case "electro": res = R.raw.son_electro; break;
-            case "fanfare": res = R.raw.son_fanfare; break;
-            default: res = R.raw.son_rock;
-        }
         h.postDelayed(this::finir, 7000); // filet de sécurité
-        jouer(res, this::finir);
+        jouer(sonnerie(son), this::finir);
     }
 
     private void nettoyer() {

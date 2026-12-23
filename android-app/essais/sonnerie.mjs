@@ -3,25 +3,34 @@ import {execFileSync} from 'node:child_process';
 const ID='com.jappstudio.ferro.test', adb=(...a)=>execFileSync('adb',a,{encoding:'utf8',maxBuffer:64e6}), dors=ms=>new Promise(r=>setTimeout(r,ms));
 adb('install','-r','-g','android/app/build/outputs/apk/debug/app-debug.apk');
 adb('shell','am','start','-W','-n',ID+'/com.jappstudio.ferro.MainActivity'); await dors(15000);
+function detail(){
+  console.log('DÉTAIL plantages\n'+adb('logcat','-d','-b','crash').slice(-6000));
+  console.log('DÉTAIL événements\n'+adb('logcat','-d','-b','events').split('\n').filter(l=>/am_(kill|proc_died|crash|anr|low_memory|proc_start|wtf)|killinfo/.test(l)&&/ferro|webview|killinfo|low_memory/i.test(l)).slice(-25).join('\n'));
+  console.log('DÉTAIL journal\n'+adb('logcat','-d').split('\n').filter(l=>/lmkd|lowmemorykiller|FATAL|Fatal signal|has died|render process|RenderProcess|FerroRepos|chromium: \[(ERROR|FATAL)/i.test(l)||/Killing.*(ferro|webview)/i.test(l)).slice(-40).join('\n'));
+  console.log(adb('shell','cat','/proc/meminfo').split('\n').slice(0,3).join(' | '));
+}
+process.on('uncaughtException',e=>{ console.log('ÉCHEC '+e.message); try{detail()}catch(x){} process.exit(1) });
 async function js(code){
-  let pid=''; try{ pid=adb('shell','pidof',ID).trim() }catch(e){
-    console.log('APPLI ARRÊTÉE\n'+adb('logcat','-d','-b','crash')+'\n'+adb('logcat','-d').split('\n').filter(l=>/FATAL|Fatal|has died|Killing|am_kill|lowmemory|lmkd|Force stop|crash|tombstone|SIG[A-Z]{3}|FerroRepos/i.test(l)).slice(-40).join('\n')); throw e } adb('forward','tcp:9222','localabstract:webview_devtools_remote_'+pid);
+  const pid=adb('shell','pidof',ID).trim(); adb('forward','tcp:9222','localabstract:webview_devtools_remote_'+pid);
   const page=(await (await fetch('http://127.0.0.1:9222/json')).json()).find(p=>p.type==='page');
   const ws=new WebSocket(page.webSocketDebuggerUrl); await new Promise((ok,ko)=>{ws.onopen=ok;ws.onerror=ko});
   const r=await new Promise(ok=>{ws.onmessage=m=>ok(JSON.parse(m.data));ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression:code,returnByValue:true}}))}); ws.close();
   if(r.result.exceptionDetails)throw new Error(JSON.stringify(r.result.exceptionDetails)); return r.result.result.value;
 }
 async function repos(nom,ensuite){
-  adb('logcat','-c'); await js(`document.querySelector('#t-play').click()`); await dors(2000);
+  const debut=adb('shell','date','+%m-%d %H:%M:%S.000').trim();
+  await js(`document.querySelector('#t-play').click()`); await dors(2000);
   const actif=adb('shell','dumpsys','activity','services',ID).includes('isForeground=true'); ensuite(); await dors(19000);
-  const j=adb('logcat','-d','FerroRepos:V','AndroidRuntime:E','Capacitor/Console:E','*:S'), l=j.split('\n').filter(x=>/FerroRepos|minuteur natif|AndroidRuntime/.test(x)); console.log('\n== '+nom+' : service actif='+actif+'\n'+l.join('\n'));
+  const j=adb('logcat','-d','-T',debut,'FerroRepos:V','AndroidRuntime:E','Capacitor/Console:E','*:S'), l=j.split('\n').filter(x=>/FerroRepos|minuteur natif|AndroidRuntime/.test(x)); console.log('\n== '+nom+' : service actif='+actif+'\n'+l.join('\n'));
   if(!actif||!l.some(x=>x.includes('bip lecture=true'))||!l.some(x=>x.includes('sonnerie lecture=true')))throw new Error(nom+' : pas de sonnerie');
   if(l.some(x=>/minuteur natif|AndroidRuntime.*FATAL/.test(x)))throw new Error(nom+' : erreur');
 }
 await js(`for(let i=0;i<5;i++)document.querySelector('[data-act="t-minus"]').click()`);
 console.log('durée affichée',await js(`document.querySelector('#dock').innerText`));
-await repos('Ferro à l\'écran',()=>{});
-await repos('Autre appli devant',()=>adb('shell','input','keyevent','3'));
-adb('shell','am','start','-W','-n',ID+'/com.jappstudio.ferro.MainActivity'); await dors(3000);
-await repos('Téléphone verrouillé',()=>adb('shell','input','keyevent','223'));
+const ouvrir=async()=>{ adb('shell','input','keyevent','224'); adb('shell','wm','dismiss-keyguard'); adb('shell','am','start','-W','-n',ID+'/com.jappstudio.ferro.MainActivity'); await dors(3000) };
+for(let tour=1;tour<=4;tour++){
+  await repos(tour+' Ferro à l\'écran',()=>{});
+  await repos(tour+' Autre appli devant',()=>adb('shell','input','keyevent','3')); await ouvrir();
+  await repos(tour+' Téléphone verrouillé',()=>adb('shell','input','keyevent','223')); await ouvrir();
+}
 console.log('\nTout sonne.');

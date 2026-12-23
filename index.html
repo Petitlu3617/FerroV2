@@ -6068,7 +6068,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='t-lock'){ R.reg.lockRing=t.checked; saveReg(); if(T.running)tSched(); drawTimer(true) }
   else if(t.id==='r-repos'){ const v=Math.round(num(t.value)); if(v>=5&&v<=3600)setDur(v); else t.value=R.reg.repos||90 }
   else if(t.id==='t-min'||t.id==='t-sec'){ const m=Math.round(num($('#t-min').value))||0, s=Math.round(num($('#t-sec').value))||0; setDur(m*60+s) }
-  else if(t.id==='c-bg'||t.id==='c-ink'||t.id==='c-acc'){ const c=readColors(), d=THEMES[0]; R.reg.theme=c; if(c.bg===d.bg&&c.ink===d.ink&&c.acc===d.acc)delete R.reg.theme; applyTheme(); saveReg(); renderReglages() }
+  else if(t.id==='c-bg'||t.id==='c-ink'||t.id==='c-acc'){ const c=readColors(), d=THEMES.find(x=>x.id==='clair'); R.reg.theme=c; if(c.bg===d.bg&&c.ink===d.ink&&c.acc===d.acc)delete R.reg.theme; applyTheme(); saveReg(); renderReglages() }
   else if(t.id==='w-import'){ const fs=[...(t.files||[])]; t.value=''; if(fs.length)importWatch(fs) }
   else if(t.dataset&&t.dataset.imp!=null){ const x=S.imp&&S.imp[+t.dataset.imp]; if(x){x.sport=t.value; renderSports()} }
   else if(t.id==='r-warm'){ R.reg.warm=t.checked; saveReg() }

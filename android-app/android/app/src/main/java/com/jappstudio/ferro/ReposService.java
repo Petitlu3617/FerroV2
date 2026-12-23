@@ -28,7 +28,6 @@ import androidx.core.app.ServiceCompat;
 public class ReposService extends Service {
 
     static final String STOP = "stop";
-    static volatile boolean actif;
     private static final String CANAL = "repos";
     private static final int ID = 1;
 
@@ -73,7 +72,6 @@ public class ReposService extends Service {
         }
         String titre = i.getStringExtra("titre");
         ServiceCompat.startForeground(this, ID, notification(titre, fin), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
-        actif = true;
         son = String.valueOf(i.getStringExtra("son"));
         long duree = Math.max(0, fin - System.currentTimeMillis());
         veille.acquire(duree + 15000);
@@ -83,7 +81,6 @@ public class ReposService extends Service {
     }
 
     private void finir() {
-        actif = false;
         stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf(dernier); // ne coupe pas un nouveau repos lancé entre-temps
     }
@@ -179,7 +176,6 @@ public class ReposService extends Service {
 
     @Override
     public void onDestroy() {
-        actif = false;
         nettoyer();
         super.onDestroy();
     }

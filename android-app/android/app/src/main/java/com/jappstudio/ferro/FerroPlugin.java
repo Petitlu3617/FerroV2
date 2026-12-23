@@ -45,6 +45,9 @@ public class FerroPlugin extends Plugin {
     private TextToSpeech voix;
     private boolean voixPrete;
     private String[] enAttente;
+    // Les services de sons tournent dans un autre processus : on retient ici ce que la page a lancé.
+    private boolean repos;
+    private String seance = ""; // « tabata » ou « wod » : un arrêt ne concerne que la séance qui l'a lancée
 
     /* ---------- Minuteur de repos ---------- */
 
@@ -76,7 +79,7 @@ public class FerroPlugin extends Plugin {
             .putExtra("titre", call.getString("titre", "Repos en cours"));
         try {
             ContextCompat.startForegroundService(getContext(), i);
-            ReposService.actif = true;
+            repos = true;
             call.resolve();
         } catch (RuntimeException e) {
             call.reject("Le minuteur n'a pas pu démarrer : " + e.getMessage());
@@ -85,12 +88,15 @@ public class FerroPlugin extends Plugin {
 
     @PluginMethod
     public void reposStop(PluginCall call) {
-        if (ReposService.actif) {
+        if (repos) {
             try {
                 getContext().startService(new Intent(getContext(), ReposService.class).setAction(ReposService.STOP));
             } catch (RuntimeException e) {
                 getContext().stopService(new Intent(getContext(), ReposService.class));
             }
+            repos = false;
+        } else {
+            getContext().stopService(new Intent(getContext(), ReposService.class)); // lancé avant une réouverture de Ferro
         }
         call.resolve();
     }
@@ -116,7 +122,7 @@ public class FerroPlugin extends Plugin {
             .putExtra("titre", call.getString("titre", "Ferro"));
         try {
             ContextCompat.startForegroundService(getContext(), i);
-            SeanceService.active = call.getString("cle", "");
+            seance = call.getString("cle", "");
             call.resolve();
         } catch (RuntimeException e) {
             call.reject("Les bips n'ont pas pu démarrer : " + e.getMessage());
@@ -125,7 +131,12 @@ public class FerroPlugin extends Plugin {
 
     @PluginMethod
     public void seanceStop(PluginCall call) {
-        if (!SeanceService.active.isEmpty() && SeanceService.active.equals(call.getString("cle"))) arreter(SeanceService.class);
+        if (seance.isEmpty()) {
+            getContext().stopService(new Intent(getContext(), SeanceService.class)); // lancée avant une réouverture de Ferro
+        } else if (seance.equals(call.getString("cle"))) {
+            arreter(SeanceService.class);
+            seance = "";
+        }
         call.resolve();
     }
 

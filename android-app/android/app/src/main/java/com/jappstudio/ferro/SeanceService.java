@@ -20,7 +20,6 @@ import org.json.JSONException;
  */
 public class SeanceService extends BaseService {
 
-    static volatile String active = ""; // « tabata » ou « wod » : un arrêt ne concerne que la séance qui l'a lancée
     private static final String CANAL = "seance";
     private static final int SR = 44100;
 
@@ -156,7 +155,6 @@ public class SeanceService extends BaseService {
 
     private void finir() {
         nettoyer();
-        active = "";
         stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf(dernier);
     }

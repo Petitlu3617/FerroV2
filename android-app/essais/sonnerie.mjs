@@ -32,7 +32,18 @@ const ouvrir=async()=>{ adb('shell','input','keyevent','224'); adb('shell','wm',
 adb('root'); await dors(4000); adb('wait-for-device');
 const pidAvant=adb('shell','pidof',ID).trim();
 await repos('Services Google redémarrés',()=>{ console.log('services arrêtés :',adb('shell',"p=$(pidof com.google.android.gms.persistent com.google.android.gms); echo $p; kill -9 $p").trim()) });
-if(adb('shell','pidof',ID).trim()!==pidAvant)throw new Error('Ferro a été fermé avec les services Google');
+const vivant=()=>{ try{return adb('shell','pidof',ID).trim()}catch(e){return ''} };
+const regler=()=>js(`for(let i=0;i<40&&!/0:15/.test(document.querySelector('#dock').innerText);i++)document.querySelector('[data-act="t-minus"]').click()`);
+if(vivant()!==pidAvant)console.log('NOTE : Android a fermé l\'écran de Ferro avec les services Google, la sonnerie est quand même partie');
+/* Pire cas : l'écran de Ferro est fermé de force en plein repos, la sonnerie doit partir quand même. */
+if(vivant()!==pidAvant){ await ouvrir(); await dors(12000); await regler() }
+await repos('Écran de Ferro fermé par Android',()=>adb('shell','kill -9 $(pidof '+ID+')'));
+await ouvrir(); await dors(12000); await regler();
+/* Un repos lancé avant une réouverture doit pouvoir être arrêté. */
+{ await js(`document.querySelector('#t-play').click()`); await dors(2000); adb('shell','kill -9 $(pidof '+ID+')'); await dors(1500); await ouvrir(); await dors(4000);
+  const d=adb('shell','date','+%s.000').trim(); await js(`document.querySelector('#t-play').click()`); await dors(15000);
+  const n=adb('logcat','-d','-T',d,'FerroRepos:V','*:S'); if(/lecture=true/.test(n))throw new Error('la pause après réouverture n\'arrête pas la sonnerie'); console.log('pause après réouverture : silence, OK');
+  await js(`document.querySelector('[data-act="t-reset"]').click()`); await regler() }
 for(let tour=1;tour<=1;tour++){
   await repos(tour+' Ferro à l\'écran',()=>{});
   await repos(tour+' Autre appli devant',()=>adb('shell','input','keyevent','3')); await ouvrir();

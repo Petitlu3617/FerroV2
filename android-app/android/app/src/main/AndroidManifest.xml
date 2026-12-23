@@ -35,12 +35,15 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
+        <!-- Les sons tournent à part (:sons) : si Android ferme l'écran de Ferro, la sonnerie part quand même. -->
         <service
             android:name=".ReposService"
+            android:process=":sons"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
         <service
             android:name=".SeanceService"
+            android:process=":sons"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
         <service

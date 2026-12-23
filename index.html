@@ -29,6 +29,7 @@ button{cursor:pointer}
 .num{font-variant-numeric:tabular-nums}
 
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:var(--card)}
 .nav-in{max-width:720px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:4px;overflow-x:auto}
 .logo{flex:none;width:32px;height:32px;border-radius:9px;display:block;object-fit:cover;margin-right:10px}
 .nav button:not(.btn){flex:none;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:var(--ink3);display:grid;place-items:center}
@@ -1634,6 +1635,8 @@ Centimètres (cm)|Centimeters (cm)|Centímetros (cm)|Centimetri (cm)|سنتيم�
 Pouces (in)|Inches (in)|Pulgadas (in)|Pollici (in)|بوصة (in)|英寸 (in)|इंच (in)|ইঞ্চি (in)|Polegadas (in)|Дюймы (in)|Inci (in)
 Mensurations en pouces.|Measurements in inches.|Medidas en pulgadas.|Misure in pollici.|القياسات بالبوصة.|围度改用英寸。|माप इंच में।|মাপ ইঞ্চিতে।|Medidas em polegadas.|Замеры в дюймах.|Ukuran dalam inci.
 Mensurations en centimètres.|Measurements in centimeters.|Medidas en centímetros.|Misure in centimetri.|القياسات بالسنتيمتر.|围度改用厘米。|माप सेंटीमीटर में।|মাপ সেন্টিমিটারে।|Medidas em centímetros.|Замеры в сантиметрах.|Ukuran dalam sentimeter.
+Version officielle CrossFit|Official CrossFit version|Versión oficial de CrossFit|Versione ufficiale CrossFit|نسخة CrossFit الرسمية|CrossFit 官方版本|CrossFit का आधिकारिक वर्शन|CrossFit-এর অফিসিয়াল ভার্সন|Versão oficial do CrossFit|Официальная версия CrossFit|Versi resmi CrossFit
+Adaptation proposée par Ferro : ajuste selon ton niveau.|Adapted by Ferro: adjust to your level.|Adaptación propuesta por Ferro: ajústala a tu nivel.|Adattamento proposto da Ferro: regolalo in base al tuo livello.|تعديل مقترح من Ferro: اضبطه حسب مستواك.|Ferro 建议的调整版：请按自己的水平调整。|Ferro का सुझाया रूप: अपने स्तर के हिसाब से बदलो।|Ferro-র প্রস্তাবিত রূপ: নিজের স্তর অনুযায়ী ঠিক করে নাও।|Adaptação proposta pelo Ferro: ajuste ao seu nível.|Вариант от Ferro: подстрой под свой уровень.|Adaptasi dari Ferro: sesuaikan dengan levelmu.
 Charges des WODs|WOD loads|Cargas de los WODs|Carichi dei WOD|أوزان الـWOD|WOD 重量|WOD के वज़न|WOD-এর ওজন|Cargas dos WODs|Веса в WOD|Beban WOD
 Choisir un WOD|Choose a WOD|Elegir un WOD|Scegli un WOD|اختر WOD|选择 WOD|WOD चुनें|WOD বাছো|Escolher um WOD|Выбрать WOD|Pilih WOD
 Mes WODs|My WODs|Mis WODs|I miei WOD|تماريني WOD|我的 WOD|मेरे WOD|আমার WOD|Meus WODs|Мои WOD|WOD saya
@@ -3392,11 +3395,39 @@ const WODS=[
   ['Cindy','amrap',20,'AMRAP 20 min · 5 Pull-ups · 10 Push-ups · 15 Air squats'],
   ['Mary','amrap',20,'AMRAP 20 min · 5 Handstand push-ups · 10 Pistols · 15 Pull-ups'],
   ['Chelsea','emom',30,'EMOM 30 min · 5 Pull-ups · 10 Push-ups · 15 Air squats']];
+/* Versions adaptées : [intermédiaire, débutant, durée débutant (min) si elle change, officielles ? (i, d)].
+   Officielles = pages « benchmark » et « heroes » de crossfit.com (déc. 2026) ; les autres sont des adaptations de Ferro. */
+const WOD_NIV={
+  Fran:['21-15-9 · Thrusters 34/25 kg · 12-9-6 Pull-ups','21-15-9 · Thrusters 20/15 kg · Ring rows',0,'id'],
+  Grace:['30 Clean & Jerks 52/34 kg','30 Clean & Jerks 34/25 kg',0,'id'],
+  Isabel:['30 Snatches 43/29 kg','30 Snatches 29/20 kg',0,''],
+  Diane:['21-15-9 · Deadlifts 84/57 kg · Pike push-ups (feet on box)','15-12-9 · Deadlifts 52/34 kg · Pike push-ups (feet on floor)',0,'id'],
+  Elizabeth:['21-15-9 · Cleans 43/29 kg · Jumping ring dips','15-12-9 · Cleans 29/20 kg · Push-ups',0,'i'],
+  Helen:['3 rounds · 400 m run · 21 KB swings 24/16 kg · 12 Pull-ups','3 rounds · 200 m run · 15 KB swings 12/8 kg · 9 Jumping pull-ups',0,'id'],
+  Karen:['150 Wall balls 6/4 kg','75 Wall balls 4/3 kg',0,'id'],
+  Annie:['30-25-20-15-10 · Double-unders · Sit-ups','35-25-15-10-5 · Single-unders · Sit-ups',0,'id'],
+  Jackie:['1000 m row · 50 Thrusters 15/11 kg · 30 Pull-ups','800 m row · 30 Thrusters 11/7 kg · 20 Ring rows',0,'id'],
+  Nancy:['5 rounds · 400 m run · 15 Overhead squats 29/20 kg','5 rounds · 200 m run · 10 Overhead squats 20/15 kg',0,'id'],
+  Kelly:['5 rounds · 400 m run · 20 Box jumps 60/50 cm · 20 Wall balls 6/4 kg','3 rounds · 200 m run · 15 Box step-ups 50/40 cm · 15 Wall balls 4/3 kg',0,''],
+  Angie:['50 Pull-ups · 50 Push-ups · 50 Sit-ups · 50 Air squats','25 Ring rows · 25 Knee push-ups · 25 Sit-ups · 25 Air squats',0,''],
+  Barbara:['3 rounds · 15 Pull-ups · 20 Push-ups · 30 Sit-ups · 40 Air squats · 3 min rest','3 rounds · 8 Ring rows · 10 Knee push-ups · 15 Sit-ups · 20 Air squats · 3 min rest',0,''],
+  DT:['5 rounds · 12 Deadlifts · 9 Hang power cleans · 6 Push jerks 43/29 kg','5 rounds · 12 Deadlifts · 9 Hang power cleans · 6 Push jerks 20/15 kg',0,'id'],
+  Murph:['1,6 km run · 50 Pull-ups · 100 Push-ups · 150 Air squats · 1,6 km run','800 m run · 25 Ring rows · 50 Knee push-ups · 75 Air squats · 800 m run',0,'i'],
+  Cindy:['AMRAP 20 min · 4 Pull-ups · 8 Push-ups · 15 Air squats','AMRAP 12 min · 3 Ring rows · 6 Knee push-ups · 9 Air squats',12,'d'],
+  Mary:['AMRAP 20 min · 5 Pike push-ups (feet on box) · 10 Pistols (to box) · 10 Pull-ups','AMRAP 12 min · 5 Pike push-ups (feet on floor) · 10 Air squats · 8 Ring rows',12,''],
+  Chelsea:['EMOM 30 min · 3 Pull-ups · 6 Push-ups · 9 Air squats','EMOM 15 min · 3 Ring rows · 5 Knee push-ups · 7 Air squats',15,'']};
+const NIVN={rx:'RX',int:'Intermédiaire',deb:'Débutant',sc:'Scaled'};
+const wodNiv=a=>a.niv||(a.rx?'rx':'sc');                       // anciens WODs : seulement RX ou Scaled
+const wodHasNiv=ref=>!!(ref&&!ref[4]&&WOD_NIV[ref[0]]);
+const wodCurNiv=ref=>{ const n=S.wodNiv||'rx'; return wodHasNiv(ref)?(n==='sc'?'int':n):n==='rx'?'rx':'sc' };
+/* Contenu d'un WOD de référence au niveau demandé : texte, durée (min) et origine */
+function wodVer(ref,niv){ const v=wodHasNiv(ref)&&WOD_NIV[ref[0]]; if(!v||(niv!=='int'&&niv!=='deb'))return {d:ref[3],cap:ref[2],off:true};
+  return niv==='int'?{d:v[0],cap:ref[2],off:v[3].includes('i')}:{d:v[1],cap:v[2]||ref[2],off:v[3].includes('d')} }
 /* Charges « homme/femme » (ex. 43/29 kg) : on n'affiche que celle du profil, dans l'unité choisie (kg ou lb, cm ou in) */
 const wodSexe=()=>(R.reg.coach&&R.reg.coach.sexe)||R.reg.sexe||'';
 function wodDesc(d){ const sx=wodSexe();
   return String(d||'').replace(/(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?) (kg|cm)/g,(z,a,b,u)=>{
-    const cv=v=>{ v=num(v); if(u==='kg'&&wLb()){ const std={43:95,29:65,61:135,102:225,70:155,47:105,24:53,16:35,9:20,6:14,20:45,15:35}[v]; if(std)return String(std); const l=v/LB; return String(l>=30?Math.round(l/5)*5:Math.round(l)) } /* valeurs officielles en livres */ if(u==='cm'&&imp())return String(Math.round(v/2.54)); return fmt(v) };
+    const cv=v=>{ v=num(v); if(u==='kg'&&wLb()){ const std={3:6,4:10,6:14,7:15,8:18,9:20,11:25,12:26,15:35,16:35,20:45,24:53,25:55,29:65,34:75,43:95,47:105,52:115,57:125,61:135,70:155,84:185,102:225}[v]; if(std)return String(std); const l=v/LB; return String(l>=30?Math.round(l/5)*5:Math.round(l)) } /* valeurs officielles en livres */ if(u==='cm'&&imp())return String(Math.round(v/2.54)); return fmt(v) };
     const U=u==='kg'?wU():imp()?'in':'cm'; return (sx==='h'?cv(a):sx==='f'?cv(b):cv(a)+'/'+cv(b))+' '+U }) }
 const wodsOf=()=>Object.values(R.activites||{}).filter(a=>a&&a.sport==='crossfit'&&a.duree>0).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0));
 const myWods=()=>Array.isArray(R.reg.myWods)?R.reg.myWods:[];   // WOD créés par la personne : {nom,type,cap (min),desc}
@@ -3405,21 +3436,21 @@ const wodScore=a=>a.type==='time'?-a.duree:a.type==='amrap'?(a.tours||0)*1000+(a
 function wodRes(a){ return a.type==='time'?hms(a.duree):a.type==='amrap'?`<span>${a.tours||0} tour${(a.tours||0)>1?'s':''}</span>${a.reps?' + '+a.reps+' reps':''}`:a.type==='emom'?'EMOM '+Math.round(a.duree/60)+' min':hms(a.duree) }
 function wodKeep(){ const g=id=>{const e=$('#'+id);return e?e.value:undefined}; S.wd=Object.assign(S.wd||{},{date:g('w-date'),nom:g('w-nom'),time:g('w-time'),cap:g('w-cap'),tours:g('w-tours'),reps:g('w-reps'),note:g('w-note')}) }
 function wodView(){
-  const l=wodsOf(), mo=today().slice(0,7), ml=l.filter(a=>a.date.slice(0,7)===mo), ref=wodRef(S.wodRef||''), t=ref?ref[1]:(S.wodType||'time'), rx=S.wodRx!==false, d=S.wd||{};
+  const l=wodsOf(), mo=today().slice(0,7), ml=l.filter(a=>a.date.slice(0,7)===mo), ref=wodRef(S.wodRef||''), t=ref?ref[1]:(S.wodType||'time'), niv=wodCurNiv(ref), ver=ref?wodVer(ref,niv):null, d=S.wd||{};
   const v=(k,def)=>esc(d[k]!=null?d[k]:(def||''));
   let h=WL?wlView():S.mwOpen?mwForm():`<form class="card" data-form="wod" novalidate><div><h2>Ajouter un WOD</h2><p class="sub">For Time, AMRAP, EMOM… ou un WOD de référence</p></div>
     <label class="fld"><span>Choisir un WOD</span><select id="w-ref"><option value="">WOD libre</option>${myWods().length?`<optgroup label="Mes WODs">${myWods().map(w=>`<option value="${esc(w.nom)}"${ref&&ref[0]===w.nom?' selected':''}>${esc(w.nom)} · ${WTYPE[w.type]}</option>`).join('')}</optgroup>`:''}<optgroup label="WOD de référence">${WODS.map(w=>`<option value="${w[0]}"${ref&&ref[0]===w[0]?' selected':''}>${w[0]} · ${WTYPE[w[1]]}</option>`).join('')}</optgroup></select></label>
     <div><button type="button" class="link" data-act="mw-open">+ Créer mon WOD</button></div>
-    ${ref?`<div class="empty" style="text-align:start;padding:10px 12px;align-items:stretch"><div><b>${esc(ref[0])}</b>${ref[2]&&ref[4]?' · '+ref[2]+' min':''}</div><div style="white-space:pre-line">${esc(wodDesc(ref[3]))}</div>${ref[4]?`<div style="margin-top:6px"><button type="button" class="btn sm red" data-act="mw-del" data-n="${esc(ref[0])}">Supprimer ce WOD</button></div>`:''}</div>`:`<div class="fld"><span>Type</span><div class="seg">${Object.entries(WTYPE).map(([k,n])=>`<button type="button" data-act="wod-type" data-t="${k}" aria-pressed="${k===t}">${n}</button>`).join('')}</div></div>`}
+    ${ref?`<div class="empty" style="text-align:start;padding:10px 12px;align-items:stretch"><div><b>${esc(ref[0])}</b>${ref[2]&&ref[4]?' · '+ref[2]+' min':''}</div><div style="white-space:pre-line">${esc(wodDesc(ver.d))}</div>${wodHasNiv(ref)&&niv!=='rx'?`<div class="small muted" style="margin-top:6px">${ver.off?'Version officielle CrossFit':'Adaptation proposée par Ferro : ajuste selon ton niveau.'}</div>`:''}${ref[4]?`<div style="margin-top:6px"><button type="button" class="btn sm red" data-act="mw-del" data-n="${esc(ref[0])}">Supprimer ce WOD</button></div>`:''}</div>`:`<div class="fld"><span>Type</span><div class="seg">${Object.entries(WTYPE).map(([k,n])=>`<button type="button" data-act="wod-type" data-t="${k}" aria-pressed="${k===t}">${n}</button>`).join('')}</div></div>`}
     <div class="aform"><label class="fld"><span>Date</span><input type="date" id="w-date" value="${v('date',today())}" max="2100-01-01"></label>
       ${ref?'':`<label class="fld"><span>Nom du WOD (facultatif)</span><input type="text" id="w-nom" value="${v('nom')}" placeholder="Ex. WOD du jour" maxlength="40" autocomplete="off"></label>`}
       ${t==='time'||t==='autre'?`<label class="fld"><span>${t==='time'?'Ton temps (mm:ss)':'Durée (h:mm:ss ou mm:ss)'}</span><input type="text" id="w-time" value="${v('time')}" placeholder="Ex. 7:42" maxlength="9" autocomplete="off"></label>`:''}
-      ${t==='amrap'||t==='emom'?`<label class="fld"><span>Durée (min)</span><input type="text" inputmode="numeric" id="w-cap" value="${v('cap',ref?String(ref[2]):'')}" placeholder="Ex. 20" maxlength="3" autocomplete="off"></label>`:''}
+      ${t==='amrap'||t==='emom'?`<label class="fld"><span>Durée (min)</span><input type="text" inputmode="numeric" id="w-cap" value="${v('cap',ref?String(ver.cap):'')}" placeholder="Ex. 20" maxlength="3" autocomplete="off"></label>`:''}
       ${t==='amrap'?`<label class="fld"><span>Tours</span><input type="text" inputmode="numeric" id="w-tours" value="${v('tours')}" placeholder="Ex. 12" maxlength="4" autocomplete="off"></label><label class="fld"><span>Reps en plus (facultatif)</span><input type="text" inputmode="numeric" id="w-reps" value="${v('reps')}" placeholder="Ex. 8" maxlength="4" autocomplete="off"></label>`:''}
       <label class="fld full"><span>Mouvements et notes (facultatif)</span><input type="text" id="w-note" value="${v('note')}" placeholder="Ex. 21-15-9 thrusters 40 kg, tractions" maxlength="160" autocomplete="off"></label></div>
     ${R.reg.coach&&R.reg.coach.sexe?'':`<div class="fld"><span>Charges des WODs</span><div class="seg"><button type="button" data-act="wod-sx" data-v="h" aria-pressed="${wodSexe()==='h'}">Homme</button><button type="button" data-act="wod-sx" data-v="f" aria-pressed="${wodSexe()==='f'}">Femme</button></div></div>`}
-    <div class="seg"><button type="button" data-act="wod-rx" data-v="1" aria-pressed="${rx}">RX</button><button type="button" data-act="wod-rx" data-v="0" aria-pressed="${!rx}">Scaled</button></div>
-    ${wodPrevHtml(ref?ref[0]:d.nom,t)}
+    <div class="seg">${(wodHasNiv(ref)?['rx','int','deb']:['rx','sc']).map(k=>`<button type="button" data-act="wod-niv" data-v="${k}" aria-pressed="${k===niv}">${NIVN[k]}</button>`).join('')}</div>
+    ${wodPrevHtml(ref?ref[0]:d.nom,t,niv)}
     <button type="button" class="btn lime g-go" data-act="wod-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Lancer le WOD</span></button>
     <p class="small muted" style="margin:0">Décompte de 10 secondes, puis le chrono démarre. Touche « Terminé » à la fin : ton temps s'enregistre tout seul.</p>
     <div><button class="btn" type="submit">Enregistrer sans chrono</button></div></form>`;
@@ -3429,17 +3460,17 @@ function wodView(){
     <div class="tile"><div class="l"><span>Dernier WOD</span></div><div class="n" style="font-size:20px">${last?esc(last.nom||WTYPE[last.type]):'–'}</div><div class="d">${last?wodRes(last)+' · '+esc(dShort.format(toDate(last.date))):'Enregistre ton premier WOD'}</div></div></div>`;
   if(!l.length)return h+`<div class="empty">Tes WODs, tes records et ton historique s'afficheront ici.</div>`;
   const by={}; l.forEach(a=>{ if(!a.nom)return; const k=a.nom.toLowerCase()+'|'+a.type; (by[k]=by[k]||[]).push(a) });
-  const recs=Object.values(by).map(a=>{ const pool=a.some(x=>x.rx)?a.filter(x=>x.rx):a; return {b:pool.reduce((x,y)=>wodScore(y)>wodScore(x)?y:x),n:a.length} }) /* un résultat RX passe avant un Scaled */.sort((x,y)=>x.b.nom.localeCompare(y.b.nom));
-  if(recs.length)h+=`<div class="card"><div><h2>Records des WODs</h2><p class="sub">Ton meilleur résultat sur chaque WOD nommé</p></div><div class="list">${recs.map(({b,n})=>`<div class="item"><span class="badge">${b.rx?'RX':'SC'}</span><div class="tx"><b>${esc(b.nom)}</b><span>${esc(dYear.format(toDate(b.date)))} · ${n} fois</span></div><span class="kg">${wodRes(b)}</span></div>`).join('')}</div></div>`;
+  const recs=Object.values(by).map(a=>{ const top=['rx','int','sc','deb'].find(k=>a.some(x=>wodNiv(x)===k)), pool=a.filter(x=>wodNiv(x)===top); return {b:pool.reduce((x,y)=>wodScore(y)>wodScore(x)?y:x),n:a.length} }) /* le niveau le plus élevé passe d'abord : les versions ne se comparent pas entre elles */.sort((x,y)=>x.b.nom.localeCompare(y.b.nom));
+  if(recs.length)h+=`<div class="card"><div><h2>Records des WODs</h2><p class="sub">Ton meilleur résultat sur chaque WOD nommé</p></div><div class="list">${recs.map(({b,n})=>`<div class="item"><span class="badge">${{rx:'RX',int:'INT',deb:'DÉB',sc:'SC'}[wodNiv(b)]}</span><div class="tx"><b>${esc(b.nom)}</b><span>${esc(dYear.format(toDate(b.date)))} · ${n} fois</span></div><span class="kg">${wodRes(b)}</span></div>`).join('')}</div></div>`;
   h+=`<div class="head"><div><h2>Historique · CrossFit</h2><p class="sub">${l.length} WOD</p></div></div>
-    <div class="list">${l.slice().reverse().slice(0,60).map(a=>{ const r=wodRef(a.nom); return `<details class="s"><summary><span class="badge">WOD</span><div class="tx"><b>${esc(a.nom||WTYPE[a.type])} · ${esc(dYear.format(toDate(a.date)))}</b><span>${WTYPE[a.type]} · ${wodRes(a)} · ${a.rx?'RX':'Scaled'} · ${kcalTxt(kcalAct(a))}</span></div></summary>
-      <div class="in">${r?`<div class="small muted">${esc(wodDesc(r[3]))}</div>`:''}${a.note?`<div class="small">${esc(a.note)}</div>`:''}<div class="row"><button class="btn sm" data-act="act-img" data-id="${esc(a.id)}">Image à partager</button><button class="btn sm red" data-act="del-act" data-id="${esc(a.id)}">Supprimer</button></div></div></details>` }).join('')}</div>`;
+    <div class="list">${l.slice().reverse().slice(0,60).map(a=>{ const r=wodRef(a.nom); return `<details class="s"><summary><span class="badge">WOD</span><div class="tx"><b>${esc(a.nom||WTYPE[a.type])} · ${esc(dYear.format(toDate(a.date)))}</b><span>${WTYPE[a.type]} · ${wodRes(a)} · ${NIVN[wodNiv(a)]} · ${kcalTxt(kcalAct(a))}</span></div></summary>
+      <div class="in">${r?`<div class="small muted">${esc(wodDesc(wodVer(r,wodNiv(a)).d))}</div>`:''}${a.note?`<div class="small">${esc(a.note)}</div>`:''}<div class="row"><button class="btn sm" data-act="act-img" data-id="${esc(a.id)}">Image à partager</button><button class="btn sm red" data-act="del-act" data-id="${esc(a.id)}">Supprimer</button></div></div></details>` }).join('')}</div>`;
   return h;
 }
 function addWod(){
   const ref=wodRef(S.wodRef||''), t=ref?ref[1]:(S.wodType||'time'), g=id=>{const e=$('#'+id);return e?e.value.trim():''};
   const d=g('w-date'); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){toast('Choisis une date.');return}
-  const a={id:newId(d),sport:'crossfit',type:t,date:d,ts:Date.now(),rx:S.wodRx!==false};
+  const a={id:newId(d),sport:'crossfit',type:t,date:d,ts:Date.now(),rx:wodCurNiv(ref)==='rx',niv:wodCurNiv(ref)};
   if(t==='time'||t==='autre'){ const s=parseDur(g('w-time')); if(!(s>0&&s<86400)){toast('Indique ton temps, par exemple 7:42.');$('#w-time').focus();return} a.duree=s }
   else{ const c=num(g('w-cap')); if(!(c>0&&c<=600)){toast('Indique la durée en minutes, par exemple 20.');$('#w-cap').focus();return} a.duree=Math.round(c*60) }
   if(t==='amrap'){ const tr=num(g('w-tours')), rp=g('w-reps')===''?0:num(g('w-reps')); if(!(tr>=0&&tr<10000&&Number.isInteger(tr))){toast('Indique le nombre de tours, par exemple 12.');$('#w-tours').focus();return} a.tours=tr; if(rp>0&&Number.isInteger(rp))a.reps=rp }
@@ -3478,15 +3509,15 @@ let WL=null, wlI=null, wlLock=null;
 const WL_PREP=10000;
 async function wlWake(on){ try{ if(on){ if(!wlLock&&navigator.wakeLock&&!document.hidden){ wlLock=await navigator.wakeLock.request('screen'); wlLock.addEventListener('release',()=>{wlLock=null}) } } else if(wlLock){ await wlLock.release(); wlLock=null } }catch(e){ wlLock=null } }
 const wlEl=()=>WL?Date.now()-WL.t0-WL_PREP:0;
-function wodPrev(nom,type,rx){ if(!nom)return null; const a=wodsOf().filter(x=>x.nom===nom&&x.type===type); if(!a.length)return null;
-  const pool=a.some(x=>x.rx)?a.filter(x=>x.rx):a; return {last:a[a.length-1],best:pool.reduce((x,y)=>wodScore(y)>wodScore(x)?y:x)} }
+function wodPrev(nom,type,niv){ if(!nom)return null; const a=wodsOf().filter(x=>x.nom===nom&&x.type===type&&wodNiv(x)===niv); if(!a.length)return null;
+  return {last:a[a.length-1],best:a.reduce((x,y)=>wodScore(y)>wodScore(x)?y:x)} }
 const wodResTxt=a=>wodRes(a).replace(/<[^>]+>/g,'');
-function wodPrevHtml(nom,type){ const p=wodPrev(nom,type); return p?`<p class="small muted" style="margin:0">${esc('Dernière fois : '+wodResTxt(p.last)+' · Record : '+wodResTxt(p.best))}</p>`:'' }
+function wodPrevHtml(nom,type,niv){ const p=wodPrev(nom,type,niv); return p?`<p class="small muted" style="margin:0">${esc('Dernière fois : '+wodResTxt(p.last)+' · Record : '+wodResTxt(p.best))}</p>`:'' }
 function wodStart(){
   const ref=wodRef(S.wodRef||''), t=ref?ref[1]:(S.wodType||'time'), g=id=>{const e=$('#'+id);return e?e.value.trim():''};
-  let cap=0; if(t==='amrap'||t==='emom'){ const c=num(g('w-cap')||(ref?String(ref[2]):'')); if(!(c>0&&c<=600)){toast('Indique la durée en minutes, par exemple 20.');const e=$('#w-cap');e&&e.focus();return} cap=Math.round(c*60) }
+  let cap=0; if(t==='amrap'||t==='emom'){ const c=num(g('w-cap')||(ref?String(wodVer(ref,wodCurNiv(ref)).cap):'')); if(!(c>0&&c<=600)){toast('Indique la durée en minutes, par exemple 20.');const e=$('#w-cap');e&&e.focus();return} cap=Math.round(c*60) }
   wodKeep(); audio();
-  WL={ref:ref?ref[0]:'',type:t,nom:ref?ref[0]:g('w-nom'),note:g('w-note'),date:g('w-date')||today(),cap,rx:S.wodRx!==false,t0:Date.now(),tours:0,beep:-1,phase:'prep'};
+  WL={ref:ref?ref[0]:'',type:t,nom:ref?ref[0]:g('w-nom'),note:g('w-note'),date:g('w-date')||today(),cap,rx:wodCurNiv(ref)==='rx',niv:wodCurNiv(ref),t0:Date.now(),tours:0,beep:-1,phase:'prep'};
   wlPlan(); wlWake(true); clearInterval(wlI); wlI=setInterval(wlTick,200); renderSports(); wlTick();
 }
 function wlTick(){
@@ -3514,25 +3545,25 @@ function wlStop(auto){
   if(WL.type!=='amrap'){ wlSave(); return } renderSports();
 }
 function wlSave(){
-  if(!WL)return; const a={id:newId(WL.date),sport:'crossfit',type:WL.type,date:WL.date,ts:Date.now(),rx:WL.rx,duree:WL.type==='emom'?Math.max(60,Math.round(WL.res/60)*60):Math.max(1,WL.res)};
+  if(!WL)return; const a={id:newId(WL.date),sport:'crossfit',type:WL.type,date:WL.date,ts:Date.now(),rx:WL.rx,niv:WL.niv,duree:WL.type==='emom'?Math.max(60,Math.round(WL.res/60)*60):Math.max(1,WL.res)};
   if(WL.type==='amrap'){ const tr=num(($('#wl-tours')||{}).value||'0'), rp=num(($('#wl-reps')||{}).value||'0'); a.duree=WL.cap; a.tours=tr>=0&&Number.isInteger(tr)?tr:WL.tours; if(rp>0&&Number.isInteger(rp))a.reps=rp }
   if(WL.nom)a.nom=WL.nom; if(WL.note)a.note=WL.note;
-  const p=wodPrev(a.nom,a.type), rec=p&&a.rx>=p.best.rx&&wodScore(a)>wodScore(p.best);
+  const p=wodPrev(a.nom,a.type,a.niv), rec=p&&wodScore(a)>wodScore(p.best);
   R.activites[a.id]=a; persist('activites/'+a.id,a); WL=null; S.wd=null; renderSports();
   toast(rec?'Nouveau record ! WOD enregistré.':'WOD enregistré.');
 }
 function wlCancel(b){ if(WL&&WL.phase==='go'&&!arm(b))return; clearInterval(wlI); wlI=null; wlWake(false); if(NAT)NAT.seanceStop('wod'); WL=null; renderSports() }
 function wlView(){
   const r=wodRef(WL.ref), el=wlEl(), go=WL.phase==='go', done=WL.phase==='done';
-  return `<div class="card glive" id="wl"><div class="g-head"><div><h2>${esc(WL.nom||WTYPE[WL.type])}</h2><p class="sub">${WTYPE[WL.type]}${WL.cap?' · '+WL.cap/60+' min':''} · ${WL.rx?'RX':'Scaled'}</p></div><span class="pill${go?'':' grey'}">${WL.phase==='prep'?'Prépare-toi':go?"C'est parti !":'WOD terminé'}</span></div>
-    ${r?`<div class="small muted">${esc(wodDesc(r[3]))}</div>`:''}${WL.note?`<div class="small">${esc(WL.note)}</div>`:''}
+  return `<div class="card glive" id="wl"><div class="g-head"><div><h2>${esc(WL.nom||WTYPE[WL.type])}</h2><p class="sub">${WTYPE[WL.type]}${WL.cap?' · '+WL.cap/60+' min':''} · ${NIVN[WL.niv]}</p></div><span class="pill${go?'':' grey'}">${WL.phase==='prep'?'Prépare-toi':go?"C'est parti !":'WOD terminé'}</span></div>
+    ${r?`<div class="small muted">${esc(wodDesc(wodVer(r,WL.niv).d))}</div>`:''}${WL.note?`<div class="small">${esc(WL.note)}</div>`:''}
     <div class="g-big" id="wl-time" style="font-size:${WL.phase==='prep'?'88px':'64px'}"></div>
     ${WL.type==='emom'&&go?'<p class="small" id="wl-sub" style="margin:0;text-align:center"></p>':''}
     ${WL.cap&&!done?'<div class="tb-bar" style="margin:0"><i id="wl-bar"></i></div>':''}
     ${WL.type==='amrap'&&go?`<button class="btn lime g-go" data-act="wl-tour"><span>+1 tour</span> <b id="wl-tc">${WL.tours}</b></button>`:''}
     ${done&&WL.type==='amrap'?`<div class="aform"><label class="fld"><span>Tours</span><input type="text" inputmode="numeric" id="wl-tours" value="${WL.tours}" maxlength="4"></label><label class="fld"><span>Reps en plus (facultatif)</span><input type="text" inputmode="numeric" id="wl-reps" placeholder="Ex. 8" maxlength="4"></label></div><div><button class="btn lime" data-act="wl-save">Enregistrer le WOD</button></div>`:''}
     ${go?`<div class="g-btns"><button class="btn${WL.type==='amrap'?'':' lime'}" data-act="wl-stop">Terminé</button></div>`:''}
-    ${wodPrevHtml(WL.nom,WL.type)}
+    ${wodPrevHtml(WL.nom,WL.type,WL.niv)}
     <button class="btn sm red" data-act="wl-cancel" style="align-self:center">${done?'Ne pas enregistrer':'Annuler'}</button></div>` }
 
 /* ---------- Sortie en direct : chrono + GPS ---------- */
@@ -5094,7 +5125,7 @@ async function actImg(id){
   const big=wod?(a.nom||WTYPE[a.type]||'WOD'):distTxt(a.sport,a.dist);
   x.fillStyle=ink; x.font=`800 ${wod?88:120}px ${F}`; x.fillText(fit(big,W-160),76,wod?358:378);
   x.globalAlpha=.62; x.font=`600 30px ${F}`; x.fillText(fit(dt.charAt(0).toUpperCase()+dt.slice(1),W-160),80,wod?412:432); x.globalAlpha=1;
-  const tiles=wod?[['Résultat',wodResTxt(a)],['Catégorie',a.rx?'RX':'Scaled'],['Type',WTYPE[a.type]||'–'],['Durée',hms(a.duree)]]
+  const tiles=wod?[['Résultat',wodResTxt(a)],['Catégorie',NIVN[wodNiv(a)]],['Type',WTYPE[a.type]||'–'],['Durée',hms(a.duree)]]
     :[['Durée',hms(a.duree)],[o.perf,perfTxt(a)],...(a.extra?[[a.sport==='natation'?'Bassin':'Dénivelé +',a.extra+' m']]:[]),['Calories',a.kcal?nf0.format(a.kcal)+' kcal':kcalTxt(kcalAct(a))]];
   const tw=(W-190)/2, th=150, T0=wod?470:490;
   tiles.forEach(([l,v],k)=>{ const X=80+(k%2)*(tw+30), Y=T0+Math.floor(k/2)*(th+22);
@@ -5112,7 +5143,7 @@ async function actImg(id){
     x.fillStyle=ink; x.beginPath(); x.arc(Q[0][0],Q[0][1],12,0,Math.PI*2); x.fill();
     const e=Q[Q.length-1]; x.fillStyle=acc; x.beginPath(); x.arc(e[0],e[1],16,0,Math.PI*2); x.fill(); x.strokeStyle=bg; x.lineWidth=5; x.stroke();
   }else if(wod){
-    const r=wodRef(a.nom||''), d=r?wodDesc(r[3]):(a.note||'');
+    const r=wodRef(a.nom||''), d=r?wodDesc(wodVer(r,wodNiv(a)).d):(a.note||'');
     if(d){ x.globalAlpha=.62; x.fillStyle=ink; x.font=`600 28px ${F}`; x.fillText(smT('Le WOD'),80,Y+20); x.globalAlpha=1; x.font=`700 38px ${F}`; Y+=74;
       const words=d.split(/\s+/); let line='';
       for(const w of words){ const t=line?line+' '+w:w; if(x.measureText(t).width>W-160&&line){ if(Y>H-160)break; x.fillText(line,80,Y); Y+=52; line=w } else line=t }
@@ -5952,7 +5983,7 @@ const ACT={
   'wod-start':()=>wodStart(), 'wl-stop':()=>wlStop(false), 'wl-save':()=>wlSave(), 'wl-cancel':b=>wlCancel(b),
   'wl-tour':()=>{ if(!WL)return; WL.tours++; tbTone(1100,.08,.2); const c=$('#wl-tc'); if(c)c.textContent=WL.tours },
   'wod-type':b=>{ wodKeep(); S.wodType=b.dataset.t; renderSports() },
-  'wod-rx':b=>{ S.wodRx=b.dataset.v==='1'; $$('[data-act="wod-rx"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))) },
+  'wod-niv':b=>{ wodKeep(); S.wodNiv=b.dataset.v; if(S.wd)S.wd.cap=S.wodRef?undefined:S.wd.cap; renderSports() },
   spm:b=>{ S.spm=b.dataset.m; renderSports() },
   'del-act':b=>{ if(!arm(b))return; const id=b.dataset.id; delete R.activites[id]; persist('activites/'+id,null); renderSports() },
   'tb-play':()=>{ TB.running?tbPause():tbStart() },
@@ -6114,7 +6145,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v118';
+const FERRO_V='v119';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

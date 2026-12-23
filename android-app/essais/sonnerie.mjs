@@ -28,6 +28,11 @@ async function repos(nom,ensuite){
 await js(`for(let i=0;i<5;i++)document.querySelector('[data-act="t-minus"]').click()`);
 console.log('durée affichée',await js(`document.querySelector('#dock').innerText`));
 const ouvrir=async()=>{ adb('shell','input','keyevent','224'); adb('shell','wm','dismiss-keyguard'); adb('shell','am','start','-W','-n',ID+'/com.jappstudio.ferro.MainActivity'); await dors(3000) };
+/* Les services Google Play redémarrent (mise à jour) en plein repos : Ferro doit survivre et sonner. */
+adb('root'); await dors(4000); adb('wait-for-device');
+const pidAvant=adb('shell','pidof',ID).trim();
+await repos('Services Google redémarrés',()=>{ console.log('services arrêtés :',adb('shell',"p=$(pidof com.google.android.gms.persistent com.google.android.gms); echo $p; kill -9 $p").trim()) });
+if(adb('shell','pidof',ID).trim()!==pidAvant)throw new Error('Ferro a été fermé avec les services Google');
 for(let tour=1;tour<=1;tour++){
   await repos(tour+' Ferro à l\'écran',()=>{});
   await repos(tour+' Autre appli devant',()=>adb('shell','input','keyevent','3')); await ouvrir();

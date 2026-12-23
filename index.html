@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#0a0806">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ferro"><meta name="application-name" content="Ferro">
 <meta name="description" content="Ferro : suivi de musculation, course, vélo, natation, CrossFit, records, poids et mensurations.">
@@ -1945,6 +1945,7 @@ Choisis un thème tout prêt ou tes propres couleurs|Pick a ready-made theme or 
 Clair|Light|Claro|Chiaro|فاتح|浅色|हल्का|হালকা|Claro|Светлая|Terang
 Sombre|Dark|Oscuro|Scuro|داكن|深色|गहरा|গাঢ়|Escuro|Тёмная|Gelap
 Sable|Sand|Arena|Sabbia|رملي|沙色|रेत|বালি|Areia|Песок|Pasir
+Braise|Ember|Brasa|Brace|جمر|余烬|अंगार|অঙ্গার|Brasa|Угли|Bara
 Forêt|Forest|Bosque|Foresta|غابة|森林|जंगल|বন|Floresta|Лес|Hutan
 Rose|Pink|Rosa|Rosa|وردي|粉色|गुलाबी|গোলাপি|Rosa|Розовая|Merah muda
 Nuit citron|Lime night|Noche lima|Notte lime|ليل ليموني|柠檬夜|नींबू रात|লেবু রাত|Noite limão|Лаймовая ночь|Malam limau
@@ -3939,6 +3940,7 @@ function setLang(l){ if(!LOCS[l]||l===LANG)return; LANG=l; try{localStorage.setI
 
 /* ---------- Couleurs personnalisées ---------- */
 const THEMES=[
+  {id:'braise',nom:'Braise',bg:'#100d0b',ink:'#f7f2ec',acc:'#ff7d14'}, // noir et orange de l'icône : proposé aux nouveaux utilisateurs
   {id:'clair',nom:'Clair',bg:'#f5f5f3',ink:'#1f2023',acc:'#3d6a96'},
   {id:'sombre',nom:'Sombre',bg:'#15171b',ink:'#eceef2',acc:'#7fa6d6'},
   {id:'sable',nom:'Sable',bg:'#f3ede3',ink:'#2b2620',acc:'#a0643a'},
@@ -3960,7 +3962,7 @@ function applyTheme(t){
   for(const k in set)st.setProperty(k,set[k]); st.colorScheme=dark?'dark':'light';
 }
 function themeCard(){
-  const t=curTheme()||THEMES[0], low=contrast(t.bg,t.ink)<4;
+  const t=curTheme()||THEMES.find(x=>x.id==='clair'), low=contrast(t.bg,t.ink)<4;
   return `<div class="card"><div><h2>Apparence</h2><p class="sub">Choisis un thème tout prêt ou tes propres couleurs</p></div>
     <div class="seg">${THEMES.map(x=>`<button class="sw" data-act="theme" data-id="${x.id}" aria-pressed="${x.bg===t.bg&&x.ink===t.ink&&x.acc===t.acc}"><i style="background:${x.bg};box-shadow:inset -7px 0 0 ${x.acc}"></i>${esc(x.nom)}</button>`).join('')}</div>
     <div class="colors">
@@ -4294,7 +4296,7 @@ function importBackup(text,tout){
   for(const[k,v]of staged.activites){R.activites[k]=v;persist('activites/'+k,v)}
   if(regKeys.length){for(const k of regKeys)R.reg[k]=clone(o.reg[k]);saveReg()}
   if(canProg){R.prog=clone(o.prog);saveProg()}
-  if(tout){ R.reg.onb=1; delete R.reg.tabsHint; saveReg(); S.onb=null; const el=$('#onb'); if(el)el.hidden=true }
+  if(tout){ if(!plain(o.reg)||!o.reg.theme)delete R.reg.theme; R.reg.onb=1; delete R.reg.tabsHint; saveReg(); S.onb=null; const el=$('#onb'); if(el)el.hidden=true }
   if(S.mode==='local')saveLocal();
   S.co=null; applyTabs(); syncTimerFromReg(); if(R.reg.lang)setLang(R.reg.lang);
   touched=false;pickCurrent();renderTab();
@@ -5176,7 +5178,7 @@ const TABS_START_OFF=['sports','corps','souplesse'];
 function initTabsDefault(){
   if(Array.isArray(R.reg.tabsOff))return;
   const fresh=!Object.keys(R.seances||{}).length&&!Object.keys(R.mesures||{}).length&&!Object.keys(R.activites||{}).length&&!((R.prog&&R.prog.seances)||[]).length;
-  R.reg.tabsOff=fresh?TABS_START_OFF.slice():[]; if(fresh)R.reg.tabsHint=1; saveReg(); applyTabs();
+  R.reg.tabsOff=fresh?TABS_START_OFF.slice():[]; if(fresh){ R.reg.tabsHint=1; if(!R.reg.theme&&!R.reg.onb){ const b=THEMES[0]; R.reg.theme={bg:b.bg,ink:b.ink,acc:b.acc}; applyTheme() } } saveReg(); applyTabs();
   if(fresh&&!R.reg.onb)setTimeout(onbOpen,250);
 }
 const ONB_SP=[['muscu','Musculation'],['course','Course à pied'],['velo','Vélo'],['natation','Natation'],['crossfit','CrossFit'],['souplesse','Souplesse'],['corps','Suivre mon poids et mes mensurations']];
@@ -6112,7 +6114,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v117';
+const FERRO_V='v118';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

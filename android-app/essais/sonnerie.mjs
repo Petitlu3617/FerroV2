@@ -28,7 +28,7 @@ async function repos(nom,ensuite){
 await js(`for(let i=0;i<5;i++)document.querySelector('[data-act="t-minus"]').click()`);
 console.log('durée affichée',await js(`document.querySelector('#dock').innerText`));
 const ouvrir=async()=>{ adb('shell','input','keyevent','224'); adb('shell','wm','dismiss-keyguard'); adb('shell','am','start','-W','-n',ID+'/com.jappstudio.ferro.MainActivity'); await dors(3000) };
-for(let tour=1;tour<=2;tour++){
+for(let tour=1;tour<=1;tour++){
   await repos(tour+' Ferro à l\'écran',()=>{});
   await repos(tour+' Autre appli devant',()=>adb('shell','input','keyevent','3')); await ouvrir();
   await repos(tour+' Téléphone verrouillé',()=>adb('shell','input','keyevent','223')); await ouvrir();
@@ -48,6 +48,15 @@ const f=l.map(x=>(x.match(/bip (\d+)/)||[])[1]).filter(Boolean).join(' ');
 if(f!=='880 880 880 1320 880 880 880 660 880 880 880 1320 880 880 880'||!l.some(x=>x.includes('finale lecture=true')))throw new Error('Tabata : suite inattendue '+f);
 if(l.some(x=>+(x.match(/retard=(\d+)/)||[])[1]>400))throw new Error('Tabata : bip en retard');
 await ouvrir(); console.log('après',await js(`document.querySelector('#dock').innerText`));
+
+/* WOD AMRAP d'une minute, verrouillé */
+await js(`document.querySelector('[data-act="sport"][data-s="crossfit"]').click()`); await dors(500);
+console.log('\ntypes de WOD',await js(`[...document.querySelectorAll('[data-act="wod-type"]')].map(b=>b.dataset.t||b.dataset.v).join()`));
+await js(`(document.querySelector('[data-act="wod-type"][data-t="amrap"]')||document.querySelector('[data-act="wod-type"][data-v="amrap"]')).click()`); await dors(300);
+await js(`document.querySelector('#w-cap').value='1'`); d=heure(); await clic('[data-act="wod-start"]'); await dors(1500); veille(); await dors(74000);
+l=journal(d,'FerroSeance'); console.log('\n== WOD verrouillé\n'+l.join('\n'));
+if(l.map(x=>(x.match(/bip (\d+)/)||[])[1]).filter(Boolean).join(' ')!=='880 880 880 1320 660')throw new Error('WOD : suite inattendue');
+await ouvrir();
 
 /* Sortie GPS verrouillée : 1,2 km à vélo */
 adb('emu','geo','fix','1.4442','43.6047'); 

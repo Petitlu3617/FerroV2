@@ -446,7 +446,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
       </div>
       <label class="chkl" id="t-auto-row"><input type="checkbox" id="t-auto"> Lancer le repos à chaque série cochée</label>
       <label class="chkl" id="t-pre-row"><input type="checkbox" id="t-pre"> Petit bip 5 s avant la fin, pour te remettre en place</label>
-      <label class="chkl" id="t-lock-row"><input type="checkbox" id="t-lock"> Mode secours écran verrouillé <span class="small muted">(à n'activer que si la sonnerie ne part pas écran éteint ; peut mettre ta musique en pause)</span></label>
+      <label class="chkl" id="t-lock-row"><input type="checkbox" id="t-lock"> <span>Sonner téléphone verrouillé</span> <span class="small muted">(coupe la musique)</span></label>
       <div class="fld"><span>Sonnerie de fin (touche pour écouter)</span><div class="seg" id="t-sons"></div></div>
     </div>
   </div>
@@ -1171,6 +1171,8 @@ Démarrer|Start|Empezar|Avvia|ابدأ|开始|शुरू करें|শু�
 Pause|Pause|Pausa|Pausa|إيقاف مؤقت|暂停|रोकें|বিরতি|Pausar|Пауза|Jeda
 Reprendre|Resume|Reanudar|Riprendi|استئناف|继续|फिर शुरू करें|আবার শুরু করো|Retomar|Продолжить|Lanjutkan
 Lancer le repos à chaque série cochée|Start the rest timer on each ticked set|Iniciar el descanso al marcar cada serie|Avvia il recupero a ogni serie spuntata|بدء الراحة عند كل مجموعة مؤشَّرة|每勾选一组就开始休息计时|हर टिक किए सेट पर आराम टाइमर शुरू करें|প্রতিটি টিক দেওয়া সেটে বিশ্রামের টাইমার শুরু করো|Iniciar o descanso a cada série marcada|Запускать отдых после каждого отмеченного подхода|Mulai istirahat setiap set dicentang
+Sonner téléphone verrouillé|Ring when phone is locked|Sonar con el teléfono bloqueado|Suona a telefono bloccato|الرنين والهاتف مقفل|手机锁屏时也响铃|फ़ोन लॉक होने पर भी बजे|ফোন লক থাকলেও বাজবে|Tocar com o celular bloqueado|Звонить при заблокированном телефоне|Berbunyi saat ponsel terkunci
+(coupe la musique)|(stops your music)|(corta la música)|(interrompe la musica)|(يوقف الموسيقى)|（会暂停音乐）|(संगीत रुक जाता है)|(গান থেমে যায়)|(interrompe a música)|(останавливает музыку)|(menghentikan musik)
 Sonnerie de fin (touche pour écouter)|End sound (tap to listen)|Sonido final (toca para escuchar)|Suono di fine (tocca per ascoltare)|نغمة النهاية (المس للاستماع)|结束提示音（点按试听）|समाप्ति की आवाज़ (सुनने के लिए टैप करें)|শেষের শব্দ (শুনতে ট্যাপ করো)|Som final (toque para ouvir)|Сигнал окончания (нажми, чтобы прослушать)|Suara akhir (ketuk untuk mendengar)
 Sonnerie de fin de repos (touche pour écouter)|End-of-rest sound (tap to listen)|Sonido de fin de descanso (toca para escuchar)|Suono di fine recupero (tocca per ascoltare)|نغمة نهاية الراحة (المس للاستماع)|休息结束提示音（点按试听）|आराम खत्म होने की आवाज़ (सुनने के लिए टैप करें)|বিশ্রাম শেষের শব্দ (শুনতে ট্যাপ করো)|Som do fim do descanso (toque para ouvir)|Сигнал конца отдыха (нажми, чтобы прослушать)|Suara akhir istirahat (ketuk untuk mendengar)
 Électro|Electro|Electro|Elettro|إلكترو|电子|इलेक्ट्रो|ইলেকট্রো|Eletrônico|Электро|Elektro
@@ -4120,6 +4122,19 @@ function tUnsched(){
   T.tok=(T.tok||0)+1; mediaStop(); clearTimeout(T.hoTimer); T.handoff=false;
   if(T.sched){ [T.sched.pre,T.sched.end].forEach(n=>{ try{n&&n.disconnect()}catch(e){} }); T.sched=null }
 }
+/* Si une autre appli (YouTube, Spotify…) reprend le son pendant le repos, Android met notre fichier
+   en pause : on reprogramme alors les sons « web », qui se superposent à la musique. */
+function mediaLost(m,tok,son,pre){
+  if(T.media!==m||tok!==T.tok||!T.running||T.end-Date.now()<300)return;
+  mediaStop(); const c=T.ctx; if(!c)return;
+  const go=()=>{ if(tok!==T.tok||!T.running||T.media||T.sched||c.state!=='running')return;
+    const left=(T.end-Date.now())/1000; if(left<.5)return;
+    const at=c.currentTime+left, s={at,pre:null,end:null};
+    try{ if(pre&&left>5.3)s.pre=preBip(c,at-5) }catch(e){}
+    try{ s.end=SND.play(c,son,at) }catch(e){}
+    T.sched=s };
+  if(c.state==='running')go(); else try{ c.resume().then(go,()=>{}) }catch(e){}
+}
 function tSched(){
   tUnsched(); T.pre=false; const c=T.ctx;
   if(T.mode==='libre'||T.mode==='tabata'||!T.running)return;
@@ -4141,7 +4156,7 @@ function tSched(){
   alarmFile(left,son,pre).then(blob=>{
     if(!blob||tok!==T.tok||!T.running)return;
     const url=URL.createObjectURL(blob), el=T.audioEl||(T.audioEl=new Audio());
-    el.preload='auto'; el.src=url; T.media={el,url,end:T.end};
+    el.preload='auto'; el.src=url; const m=T.media={el,url,end:T.end}; el.onpause=()=>mediaLost(m,tok,son,pre);
     const go=()=>{ if(tok!==T.tok)return; try{ el.currentTime=Math.max(0,(Date.now()-t0)/1000) }catch(e){}
       el.play().then(()=>{
         if(tok!==T.tok){ el.pause(); return }
@@ -6049,7 +6064,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v115';
+const FERRO_V='v116';
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

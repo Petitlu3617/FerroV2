@@ -4,7 +4,8 @@ const ID='com.jappstudio.ferro.test', adb=(...a)=>execFileSync('adb',a,{encoding
 adb('install','-r','-g','android/app/build/outputs/apk/debug/app-debug.apk');
 adb('shell','am','start','-W','-n',ID+'/com.jappstudio.ferro.MainActivity'); await dors(15000);
 async function js(code){
-  const pid=adb('shell','pidof',ID).trim(); adb('forward','tcp:9222','localabstract:webview_devtools_remote_'+pid);
+  let pid=''; try{ pid=adb('shell','pidof',ID).trim() }catch(e){
+    console.log('APPLI ARRÊTÉE\n'+adb('logcat','-d','-b','crash')+'\n'+adb('logcat','-d').split('\n').filter(l=>/FATAL|Fatal|has died|Killing|am_kill|lowmemory|lmkd|Force stop|crash|tombstone|SIG[A-Z]{3}|FerroRepos/i.test(l)).slice(-40).join('\n')); throw e } adb('forward','tcp:9222','localabstract:webview_devtools_remote_'+pid);
   const page=(await (await fetch('http://127.0.0.1:9222/json')).json()).find(p=>p.type==='page');
   const ws=new WebSocket(page.webSocketDebuggerUrl); await new Promise((ok,ko)=>{ws.onopen=ok;ws.onerror=ko});
   const r=await new Promise(ok=>{ws.onmessage=m=>ok(JSON.parse(m.data));ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression:code,returnByValue:true}}))}); ws.close();

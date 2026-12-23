@@ -387,6 +387,38 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .volbox{width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
 
 
+
+/* ---------- Thème Braise : du charbon à la flamme ---------- */
+:root.braise{--fl:linear-gradient(135deg,#ffcf3f 0%,#ff9320 42%,#f2431b 100%);--flh:linear-gradient(90deg,#d92f17,#ff7a1a 45%,#ffcf3f);--flv:linear-gradient(0deg,#d92f17,#ff7a1a 45%,#ffcf3f);
+  --bg:#0c0a09!important;--card:#1d1a18!important;--card2:#2a2522!important;--chip:#302a26!important;--line:#403730!important;--ink:#fbf6f0!important;--ink2:#c4b8ad!important;--ink3:#968a80!important;
+  --lime:#ff9226!important;--lime-ink:#1c0d03!important;--lime-soft:#3f2411!important;--ss:#7a4117!important;--danger:#ff7365!important;--danger-line:#6b2f28!important;--shadow:0 1px 0 rgba(255,214,160,.07) inset,0 6px 18px rgba(0,0,0,.35)}
+.braise body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(75% 34% at 0% 0%,rgba(255,122,26,.30),transparent 72%),radial-gradient(60% 26% at 100% 12%,rgba(217,47,23,.20),transparent 72%),radial-gradient(95% 34% at 50% 100%,rgba(255,106,20,.34),transparent 74%)}
+.braise body{background:#0c0a09;position:relative;z-index:0}
+.braise .card,.braise .tile{background:linear-gradient(165deg,#25201d,#191614)}
+.braise .card .item,.braise .card .tile{background:#221d1a}
+.braise .nav{background:linear-gradient(180deg,rgba(29,25,22,.96),rgba(20,17,15,.94));border-bottom-color:transparent}
+.braise .nav::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#ffcf3f,#ff7a1a 30%,#d92f17 62%,transparent)}
+.braise .nav button[aria-current=page]{background:linear-gradient(160deg,#5a2f12,#2f170c);color:#ffbf45;box-shadow:0 0 14px rgba(255,122,26,.28)}
+.braise h1{background:linear-gradient(95deg,#fffaf2 35%,#ffc04a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.braise .eyebrow{color:#ff9d3f}
+.braise .btn.lime,.braise .ib.lime,.braise .set.done .chk,.braise .wset.on{background:var(--fl) border-box;border-color:transparent;color:var(--lime-ink)}
+.braise .btn.lime,.braise .ib.lime{box-shadow:0 4px 16px rgba(242,67,27,.32)}
+.braise .seg button[aria-pressed=true]{background:var(--fl) border-box;border-color:transparent;color:var(--lime-ink);font-weight:600}
+.braise .btn:not(.lime):not(.armed){background:#2a2421}
+.braise .pill:not(.grey):not(.red),.braise .help i,.braise .guide .gi{background:linear-gradient(135deg,#5b3310,#4a1d0e);color:#ffbf45}
+.braise .link{color:#ffab45}
+.braise .tiles .tile{position:relative;overflow:hidden}
+.braise .tiles .tile::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:#ffcf3f}
+.braise .tiles .tile:nth-child(4n+2)::before{background:#ffa42b}.braise .tiles .tile:nth-child(4n+3)::before{background:#ff7318}.braise .tiles .tile:nth-child(4n)::before{background:#e23a1a}
+.braise .bars .b i{background:var(--flv);opacity:1}
+.braise .split .tr i,.braise .bar i,.braise .dock-bar i,.braise .tb-bar i,.braise .mob-bar i,.braise .onb-dots i.on{background:var(--flh)}
+.braise .dock-bar{height:3px}
+.braise .dock{background:linear-gradient(180deg,#241e1a,#15110f);border-top-color:#5a3114}
+.braise .heat .c.on{background:#ff8420}.braise .heat .c.on:nth-child(3n){background:#ffb634}.braise .heat .c.on:nth-child(5n){background:#e8491b}
+.braise .bm .m.l1,.braise .bm-leg .l1{fill:#8f2d17;background:#8f2d17}.braise .bm .m.l2,.braise .bm-leg .l2{fill:#f0641a;background:#f0641a}.braise .bm .m.l3,.braise .bm-leg .l3{fill:#ffc53a;background:#ffc53a}
+.braise .ch-line{stroke:#ff9a2a}.braise .ch-area{opacity:.16}
+.braise .mob-big,.braise .cmp-sum b,.braise .g-big,.braise .tb.work .tb-time,.braise .dock.tbwork .t-time,.braise .dock.done .t-time{background:linear-gradient(180deg,#ffdc62,#ff7a1a 75%,#f2431b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.braise .card:has(>.fm),.braise .card:has(>*>.fm){background:radial-gradient(150px 120px at 17% 62%,rgba(255,130,30,.42),rgba(226,58,26,.14) 60%,transparent 100%),linear-gradient(165deg,#25201d,#191614)}
 </style>
 
 <nav class="nav" aria-label="Sections"><div class="nav-in">
@@ -3984,6 +4016,7 @@ const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.
 function curTheme(){const t=R.reg.theme; return t&&hexOk(t.bg)&&hexOk(t.ink)&&hexOk(t.acc)?t:null}
 function applyTheme(t){
   t=t||curTheme(); const st=document.documentElement.style;
+  document.documentElement.classList.toggle('braise',!!t&&t.bg==='#100d0b'&&t.acc==='#ff7d14'); // thème signature : dégradés de flamme en CSS
   const V=['--bg','--card','--card2','--chip','--line','--ink','--ink2','--ink3','--lime','--lime-ink','--lime-soft','--ss','--danger','--danger-line'];
   if(!t){V.forEach(v=>st.removeProperty(v)); st.colorScheme=''; return}
   const dark=lum(t.bg)<.18, mx=(p,a,b)=>`color-mix(in srgb, ${a} ${p}%, ${b})`, danger=dark?'#ff8a80':'#b8433a';
@@ -6145,7 +6178,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v119';
+const FERRO_V='v120';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

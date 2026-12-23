@@ -1,0 +1,33 @@
+name: APK essai
+
+on:
+  push:
+    branches: ["essai-android"]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: essai-android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx cap sync android
+      - run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        working-directory: essai-android/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ferro-essai-apk
+          path: essai-android/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

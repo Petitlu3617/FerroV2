@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ferro essai</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;background:#eaf0ea;color:#1c2a22;font:16px/1.45 Inter,sans-serif;padding:calc(env(safe-area-inset-top) + 28px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+main{max-width:480px;margin:auto;display:grid;gap:14px}h1{font-size:30px;margin:0;letter-spacing:-.02em}h2{font-size:19px;margin:0 0 10px}p{margin:0}
+.c{background:#fbfdfb;border:1px solid #cfdacf;border-radius:20px;padding:18px}.m{color:#55655b}
+#t{font-size:76px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.1;margin:4px 0 14px}
+.s{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}button{font:600 16px Inter,sans-serif;min-height:48px;border-radius:14px;border:1px solid #cfdacf;background:#fff;color:inherit}
+.s button[aria-pressed=true]{border-color:#1f5a3c;color:#1f5a3c;background:#e1ede4}#go{width:100%;background:#1f5a3c;border-color:#1f5a3c;color:#fff;font-size:18px;min-height:56px}
+label{display:flex;gap:10px;align-items:center;margin-bottom:14px}input{width:22px;height:22px;accent-color:#1f5a3c}ol{margin:0;padding-left:22px;display:grid;gap:8px}
+</style></head><body><main>
+<div><h1>Ferro essai</h1><p class="m">Test de la sonnerie, téléphone verrouillé et avec musique.</p></div>
+<section class="c"><div id="t">0:30</div><div class="s" id="s"></div>
+<label><input type="checkbox" id="b" checked> Petit bip 5 s avant la fin</label><button id="go">Lancer le repos</button></section>
+<section class="c"><h2>Dernière sonnerie</h2><p id="r" class="m">Aucune pour l'instant.</p></section>
+<section class="c"><h2>À tester</h2><ol><li>Téléphone verrouillé, sans musique</li><li>Spotify, puis téléphone verrouillé</li><li>YouTube à l'écran, Ferro en arrière-plan</li><li>Repos de 3 min, téléphone verrouillé</li></ol></section>
+</main><script src="capacitor.js"></script><script>
+const Repos=capacitorExports.registerPlugin('Repos'),$=i=>document.getElementById(i);let d=30,fin=0;
+const f=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function boutons(){$('s').innerHTML=[15,30,60,180].map(x=>`<button data-d="${x}" aria-pressed="${x===d}">${x<60?x+' s':x/60+' min'}</button>`).join('')}
+function dessine(){const l=fin-Date.now();if(fin&&l<=0){fin=0;setTimeout(bilan,600)}$('t').textContent=f(fin?Math.ceil(l/1000):d);$('go').textContent=fin?'Arrêter':'Lancer le repos'}
+async function bilan(){try{const r=await Repos.bilan();if(!r.quand)return;
+$('r').innerText=[new Date(r.quand).toLocaleTimeString('fr-FR'),r.erreur?'Erreur : '+r.erreur:'Sonnerie lancée',"Retard : "+(r.retard/1000).toFixed(1).replace('.',',')+' s','Écran éteint : '+(r.ecranEteint?'oui':'non'),'Musique en cours : '+(r.musique?'oui':'non'),'Baisse du son acceptée par Android : '+(r.baisse?'oui':'non')].join('\n')}catch(e){}}
+$('s').onclick=e=>{const x=e.target.dataset.d;if(x&&!fin){d=+x;boutons();dessine()}};
+$('go').onclick=async()=>{try{if(fin){await Repos.arreter();fin=0}else fin=(await Repos.lancer({secondes:d,bip:$('b').checked})).fin}catch(e){$('r').innerText='Erreur : '+(e.message||e)}dessine()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){dessine();bilan()}});
+boutons();dessine();bilan();setInterval(dessine,250);
+</script></body></html>

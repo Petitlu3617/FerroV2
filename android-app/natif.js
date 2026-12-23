@@ -43,7 +43,7 @@ pose(navigator,'canShare',()=>true);
 pose(navigator,'share',async o=>{ const f=o.files&&o.files[0], p={texte:[o.text,o.url].filter(Boolean).join(' ')}; if(f)Object.assign(p,{nom:f.name,mime:f.type,base64:await b64(f)}); await F.partager(p) });
 /* Heure et boutons du téléphone lisibles, quel que soit le thème choisi */
 let avant='';
-function barres(){ const c=(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[]).map(Number); if(c.length<3||c[3]===0)return;
+function barres(){ const c=(getComputedStyle(document.querySelector('.nav')||document.body,document.querySelector('.nav')?'::before':undefined).backgroundColor.match(/[\d.]+/g)||[]).map(Number); if(c.length<3||c[3]===0)return;
   const st=c[0]*.299+c[1]*.587+c[2]*.114>140?'LIGHT':'DARK'; if(st!==avant){ avant=st; Barres.setStyle({style:st}).catch(rien) } }
 window.addEventListener('load',()=>{ barres(); setTimeout(barres,800) });
 document.addEventListener('click',()=>setTimeout(barres,250));

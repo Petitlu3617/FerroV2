@@ -369,6 +369,17 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .bm .m.l2,.bm-leg .l2{fill:color-mix(in srgb,var(--lime) 65%,var(--card));background:color-mix(in srgb,var(--lime) 65%,var(--card))}
 .bm .m.l3,.bm-leg .l3{fill:var(--lime);background:var(--lime)}
 .bm .m.sel{stroke:var(--ink);stroke-width:1.6}
+/* Séance guidée : l'en-tête et le texte défilent, les boutons restent visibles en bas */
+#mobsheet>.card{display:flex;flex-direction:column;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 88px);overflow:auto;padding-bottom:0}
+#mobsheet>.card>*{flex-shrink:0}
+#mobsheet .mob-done{padding-bottom:16px}
+#mobsheet .mob-ctl{position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:12px 16px 16px;background:var(--card);border-top:1px solid var(--line);flex-wrap:nowrap}
+#mobsheet .mob-ctl .btn{white-space:nowrap;padding-inline:8px;min-width:0}
+.encours{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+.encours[hidden]{display:none}.encours svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.encours .tx{flex:1;min-width:0;display:flex;flex-direction:column}.encours .tx span{font-size:12.5px;color:var(--ink2)}.encours .tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.encours .tx i{font-style:normal;color:var(--lime);font-variant-numeric:tabular-nums}
+.sp-mini{display:flex;gap:2px;flex:none;align-self:center}.sp-mini figure{margin:0}.sp-mini .bm{width:34px;display:block}.sp-mini .bm .m{cursor:inherit;stroke-width:2}
+.sp-zone{display:flex;align-items:center;gap:14px}.sp-zone .sp-mini .bm{width:52px}
 .bm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12.5px;color:var(--ink2)}
 .bm-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
 .bm-leg .l0{background:color-mix(in srgb,var(--ink) 13%,var(--card))}
@@ -504,6 +515,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 
 <div class="app">
   <header class="pagehead"><div><div class="eyebrow">Suivi d'entraînement</div><h1 id="title">Vue d'ensemble</h1></div><div class="phr"><span class="st" id="status"></span><button class="help" data-act="tab" data-t="aide" aria-label="Guide d'utilisation" title="Guide d'utilisation"><i aria-hidden="true">?</i><span>Guide</span></button></div></header>
+  <div id="encours" class="encours" hidden></div>
   <main>
     <section id="tab-accueil"></section>
     <section id="tab-seance" hidden></section>
@@ -1364,6 +1376,16 @@ Dos|Back|Espalda|Schiena|الظهر|背部|पीठ|পিঠ|Costas|Спина
 Autres|Other|Otros|Altro|أخرى|其他|अन्य|অন্যান্য|Outros|Другое|Lainnya
 Avant-bras|Forearms|Antebrazos|Avambracci|الساعدان|前臂|अग्रबाहु|বাহুর নিচের অংশ|Antebraços|Предплечья|Lengan bawah
 Trapèzes|Traps|Trapecios|Trapezi|الترابيس|斜方肌|ट्रैपेज़ियस|ট্র্যাপিজিয়াস|Trapézio|Трапеции|Trapezius
+Ta séance continue.|Your workout continues.|Tu sesión continúa.|Il tuo allenamento continua.|حصتك مستمرة.|训练继续。|तुम्हारा वर्कआउट जारी है।|তোমার ওয়ার্কআউট চলছে।|Seu treino continua.|Тренировка продолжается.|Latihanmu berlanjut.
+Zones étirées|Stretched areas|Zonas estiradas|Zone allungate|المناطق المُمدَّدة|拉伸部位|खिंचने वाले हिस्से|প্রসারিত অংশ|Zonas alongadas|Растягиваемые зоны|Area yang diregangkan
+Zones mobilisées|Areas worked|Zonas movilizadas|Zone mobilizzate|المناطق المُحرَّكة|活动部位|सक्रिय हिस्से|সক্রিয় অংশ|Zonas mobilizadas|Задействованные зоны|Area yang digerakkan
+Dans ta séance du jour|In today's session|En tu sesión de hoy|Nella sessione di oggi|في حصة اليوم|今日训练中|आज के सत्र में|আজকের সেশনে|Na sessão de hoje|В сегодняшней тренировке|Di sesi hari ini
+Zone principale|Main area|Zona principal|Zona principale|المنطقة الرئيسية|主要部位|मुख्य हिस्सा|প্রধান অংশ|Zona principal|Основная зона|Area utama
+Un peu aussi|A little too|Un poco también|Anche un po'|قليلًا أيضًا|也有少许|थोड़ा यह भी|কিছুটা এটাও|Um pouco também|Немного также|Sedikit juga
+Un peu aussi :|Also a little:|También un poco:|Anche un po':|قليلًا أيضًا:|也有少许：|थोड़ा यह भी:|কিছুটা এটাও:|Também um pouco:|Немного также:|Sedikit juga:
+Touche une zone pour voir les exercices qui l'étirent.|Tap an area to see the exercises that stretch it.|Toca una zona para ver los ejercicios que la estiran.|Tocca una zona per vedere gli esercizi che la allungano.|المس منطقة لرؤية التمارين التي تمدّدها.|点按部位查看相应的拉伸动作。|किसी हिस्से को छूकर उसे खींचने वाले व्यायाम देखो।|কোনো অংশ ছুঁয়ে তার স্ট্রেচগুলো দেখো।|Toque em uma zona para ver os exercícios que a alongam.|Коснись зоны, чтобы увидеть упражнения для неё.|Sentuh area untuk melihat latihan yang meregangkannya.
+pas étiré aujourd'hui|not stretched today|no se estira hoy|non allungato oggi|لا يُمدَّد اليوم|今天不拉伸|आज नहीं खिंचता|আজ প্রসারিত হয় না|não alongado hoje|сегодня не растягивается|tidak diregangkan hari ini
+Avant de la hanche|Front of the hip|Parte delantera de la cadera|Parte anteriore dell'anca|مقدمة الورك|髋部前侧|कूल्हे का अगला हिस्सा|নিতম্বের সামনের অংশ|Parte da frente do quadril|Передняя часть бедра|Bagian depan pinggul
 Lombaires|Lower back|Lumbares|Lombari|أسفل الظهر|下背|कमर का निचला हिस्सा|নিচের পিঠ|Lombar|Поясница|Punggung bawah
 Adducteurs|Adductors|Aductores|Adduttori|العضلات المقربة|内收肌|एडक्टर्स|অ্যাডাক্টর|Adutores|Приводящие|Adduktor
 Mon programme pour les nuls|My easy program|Mi programa fácil|Il mio programma facile|برنامجي السهل|我的入门计划|मेरा आसान प्रोग्राम|আমার সহজ প্রোগ্রাম|Meu programa fácil|Моя простая программа|Program mudahku
@@ -3057,7 +3079,25 @@ function newRows(nom,n,cible,kg){
   const last=lastTime(key(nom),cur.id); const c=n||(last?last.sets.length:4);
   return Array.from({length:c},(_,j)=>{const p=last&&(last.sets[j]||last.sets[last.sets.length-1]); const r={kg:p?(p.kg||0):(kg||0),reps:null,done:false}; if(p&&p.band&&bandsOf(p.band))r.band=p.band; if(cible)r.cible=cible; return r});
 }
+/* Séance ouverte à reprendre : celle affichée, ou celle laissée de côté pendant qu'on modifie une ancienne séance */
+const SEANCE_MAX=6*36e5; // au-delà, une séance lancée sans aucune série validée est considérée comme oubliée
+function seanceOuverte(){
+  const ok=s=>s&&s.ouverte===true&&(s.exos||[]).length&&(sumS(s).n>0||(s.debut&&Date.now()-s.debut<SEANCE_MAX));
+  if(ok(cur))return cur; if(cur&&cur.ouverte&&cur.exos.length)return null;
+  let r=null; for(const x of index().list)if(ok(x))r=x; return r;
+}
+function reprendre(){ const s=seanceOuverte(); if(!s)return false; if(s!==cur){ cur=clone(s); cur.exos=cur.exos||[]; editOld=false; touched=true } showTab('seance'); return true }
+function bandeSeance(){
+  const el=$('#encours'); if(!el)return; const s=S.tab==='seance'?null:seanceOuverte();
+  if(!s){ if(!el.hidden){ el.hidden=true; el.innerHTML=''; delete el.dataset.id } return }
+  if(el.dataset.id!==s.id||el.hidden){ el.dataset.id=s.id; el.hidden=false;
+    el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><div class="tx"><span>Séance en cours</span><b>${esc(s.nom||'Séance')}${s.debut?' · <i class="num"></i>':''}</b></div><button class="btn lime" data-act="reprendre">Reprendre</button>` }
+  const t=el.querySelector('.num'); if(t)t.textContent=hms((Date.now()-s.debut)/1000);
+}
 function lancer(p){
+  { const s=seanceOuverte(); // déjà lancée : on y retourne, le chrono et les saisies continuent
+    if(s&&(s.nom||'')===(p.nom||'')){ reprendre(); toast('Ta séance continue.'); return }
+    if(s&&s!==cur){ if(sumS(s).n>0){ reprendre(); toast("Termine ou annule d'abord la séance en cours."); return } delete R.seances[s.id]; persist('seances/'+s.id,null) } }
   if(cur.ouverte&&sumS(cur).n>0){ toast("Termine ou annule d'abord la séance en cours."); showTab('seance'); return }
   if(cur.ouverte&&R.seances[cur.id]){ delete R.seances[cur.id]; persist('seances/'+cur.id,null) }
   cur=blank(); editOld=false; cur.nom=p.nom; cur.ouverte=true; cur.debut=Date.now();
@@ -3391,7 +3431,7 @@ function showTab(t){
   if($('#dit'))Dit.fermer();
   S.tab=t; $$('main>section').forEach(s=>s.hidden=s.id!=='tab-'+t); $('#title').textContent=TITLES[t];
   $$('.nav button,.help').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  renderTab(); window.scrollTo(0,0);
+  renderTab(); bandeSeance(); window.scrollTo(0,0);
 }
 function onData(){
   ver++; setStatus();
@@ -4524,7 +4564,8 @@ function smStag(o){
   let hs=0; for(const ch of o.nom)hs=(hs*31+ch.charCodeAt(0))>>>0;
   return {nom:o.nom,n,tip:pdc?SM_TIP_PDC:SM_TIPS[(hs+n)%SM_TIPS.length]};
 }
-function smFig(side,pts){
+let smFigN=0;
+function smFig(side,pts,o={}){ // o.act : action au toucher · o.soup : ajoute hanche et cou · o.mini : petite vignette sans interaction
   const lv=g=>{const p=pts[g]||0;return p<=0?0:p<4?1:p<10?2:3};
   const OUT='M100 51 C106 52 110 54 112 58 C115 66 122 70 132 72 C146 74 156 80 160 92 C164 104 166 118 167 132 C169 145 172 156 174 168 C176 182 177 196 176 206 C179 212 180 222 176 230 C172 236 166 236 164 228 C162 220 163 212 163 206 C160 192 156 178 153 164 C150 152 148 140 147 128 C146 120 145 112 144 106 C142 120 140 136 138 150 C137 162 138 176 141 190 C143 202 143 212 141 222 C142 250 139 272 135 292 C134 305 133 318 134 332 C136 348 133 362 130 374 C132 382 134 390 128 394 C122 397 112 396 110 392 C109 384 112 378 112 372 C111 356 108 340 108 326 C108 314 109 302 108 292 C106 270 104 244 102 222 L101 214 L101 51 Z';
   const F={
@@ -4548,15 +4589,20 @@ function smFig(side,pts){
     'Ischios':['M106 236 C116 232 130 232 136 242 C138 261 134 279 128 291 C120 293 112 291 108 285 C106 269 105 251 106 236 Z'],
     'Mollets':['M110 301 C120 295 132 299 134 315 C136 331 132 345 126 353 C120 349 114 341 111 329 C109 319 109 309 110 301 Z']
   };
+  if(o.soup){
+    F['Avant de la hanche']=['M116.5 188 C122 192 132 194.5 140 193 C142 201 142 208 141 213 C134 203 121 204 112 212 C108 214.5 105 213.5 103 211 C109 206 116 199 116.5 188 Z'];
+    F['Cou']=['M101.5 53 C106 54 109 56 111 60 C113 65 117 68 122 70 C114 75 106 77 101.5 77 Z'];
+    B['Cou']=['M101.5 50 C106 54 110 59 114 64 C110 69 105 71 101.5 72 Z'];
+  }
   const set=side==='f'?F:B;
-  const half=Object.entries(set).map(([g,ps])=>ps.map(d=>`<path d="${d}" class="m l${lv(g)}" data-act="bm" data-g="${g}"/>`).join('')).join('');
-  const uid='bmS'+side;
-  return `<figure><svg viewBox="0 0 200 400" class="bm" role="img" aria-label="${side==='f'?'Vue de face':'Vue de dos'}">
+  const half=Object.entries(set).map(([g,ps])=>ps.map(d=>`<path d="${d}" class="m l${lv(g)}"${o.mini?'':` data-act="${o.act||'bm'}" data-g="${g}"`}/>`).join('')).join('');
+  const uid='bmS'+side+(++smFigN);
+  return `<figure><svg viewBox="${o.mini?'20 4 160 394':'0 0 200 400'}" class="bm" ${o.mini?'aria-hidden="true"':`role="img" aria-label="${side==='f'?'Vue de face':'Vue de dos'}"`}>
     <defs><linearGradient id="${uid}" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="164" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".11"/><stop offset=".26" stop-color="#000" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity=".09"/><stop offset=".49" stop-color="#fff" stop-opacity="0"/><stop offset=".51" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".09"/><stop offset=".74" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".11"/></linearGradient></defs>
     <g class="base"><ellipse cx="100" cy="30" rx="16" ry="20"/><path d="${OUT}"/><path d="${OUT}" transform="translate(200 0) scale(-1 1)"/></g>
     <g>${half}</g><g transform="translate(200 0) scale(-1 1)">${half}</g>
     <g class="shade" pointer-events="none"><ellipse cx="100" cy="30" rx="16" ry="20" fill="url(#${uid})"/><path d="${OUT}" fill="url(#${uid})"/><path d="${OUT}" transform="translate(200 0) scale(-1 1)" fill="url(#${uid})"/></g>
-    </svg><figcaption>${side==='f'?'Face':'Dos'}</figcaption></figure>`;
+    </svg>${o.mini?'':`<figcaption>${side==='f'?'Face':'Dos'}</figcaption>`}</figure>`;
 }
 function smCards(l){
   const w0=iso(addDays(new Date(),-6)), pts=smPointsAll(l.filter(s=>s.date>=w0),actAll().filter(a=>a.date>=w0)); smLastPts=pts;
@@ -4651,6 +4697,7 @@ function mobDraw(){
     <div class="head"><div><div class="eyebrow">${MOB.i+1} / ${n} · ${esc(MOB_BL[x[2]]||x[2]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
     <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
     ${x[0]==='pause'?'<div class="sp-pause">Pause · respire et relâche</div>':(x[7]?'<div class="exanim'+(/\.svg$|^rd1-/i.test(x[7])?' fixe':'')+'" role="img" aria-label="Position de départ et position d\'arrivée"><img src="exos/'+x[7]+(x[7].toLowerCase().endsWith('.svg')?'':'.jpg')+'" alt="" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()"><span class="eximgerr" hidden>Illustration indisponible sur cet appareil.</span>'+(/\.svg$|^rd1-/i.test(x[7])?'':'<span class="exdot"><i></i><i></i></span>')+'</div>'+(/^rd1?-/.test(x[7])?'<p class="small muted" style="margin:0" translate="no"><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>':'')+(/banded-/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre une sangle : tes mains suffisent.</p>':/knee-to-chest/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre un seul genou : ramène les deux.</p>':'')+(/^ek-/.test(x[7])?'<p class="small muted" style="margin:0" translate="no">© <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>':''):'')}
+    ${MOB.ctx==='soup'?spZones(x[0],SP_EX[x[0]]&&SP_EX[x[0]][2]==='h'):''}
     <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
     <p class="mob-txt">${esc(x[5])}</p>
     ${x[9]?`<p class="small muted" style="margin:0"><b>Pourquoi :</b> ${esc(x[9])}</p>`:''}
@@ -4982,6 +5029,34 @@ const SP_RULES=[
 ['Étire-toi échauffé',"Quelques minutes de mouvement avant, ou à la fin de ta séance de muscu. Évite les longs étirements tenus juste avant un effort explosif : garde-les pour après ou pour une séance à part."],
 ['Chaque corps est différent',"La forme de tes os, surtout aux hanches, fixe des limites qu'aucun étirement ne change. Compare-toi à toi-même, pas aux photos des réseaux sociaux."],
 ['Souple et fort',"La souplesse utile, c'est l'amplitude que tu contrôles. Les exercices actifs du programme servent à ça."]];
+/* Zones de chaque mouvement : [principales], [secondaires] (noms de la silhouette) */
+const SP_MUS={
+'papillon':['Adducteurs',''],'adducteurs-cote':['Adducteurs','Ischios'],'grenouille':['Adducteurs',''],'cosaque':['Adducteurs','Ischios,Fessiers'],
+'ecart-assis':['Adducteurs,Ischios','Lombaires'],'fente-laterale':['Adducteurs',''],'ecart-debout':['Adducteurs,Ischios','Mollets'],
+'fente-basse':['Avant de la hanche','Quadriceps'],'fente-debout':['Avant de la hanche','Quadriceps,Mollets'],'fente-rotation':['Avant de la hanche,Dos','Adducteurs,Pectoraux'],
+'demi-ecart':['Ischios','Mollets'],'ecart-progressif':['Ischios,Avant de la hanche','Quadriceps,Adducteurs'],
+'quadri-4pattes':['Quadriceps','Avant de la hanche'],'quadri-debout':['Quadriceps','Avant de la hanche'],
+'ischios-mains':['Ischios','Mollets'],'ischios-debout':['Ischios','Mollets'],'pince-assise':['Ischios','Lombaires,Mollets'],'pince-debout':['Ischios','Mollets,Lombaires'],
+'releves-actifs':['Ischios','Avant de la hanche'],'releve-avant':['Ischios','Avant de la hanche,Quadriceps'],'contracte-relache':['Ischios','Mollets'],'contracte-debout':['Ischios','Mollets'],
+'pigeon':['Fessiers','Avant de la hanche'],'chiffre-4':['Fessiers',''],'chiffre4-debout':['Fessiers',''],
+'squat-tenu':['Mollets,Adducteurs','Fessiers,Lombaires'],'cheville-fente':['Mollets',''],
+'bras-cactus':['Pectoraux','Épaules'],'ouverture-bras':['Pectoraux','Épaules'],'coudes-arriere':['Pectoraux','Épaules'],'bras-croise':['Épaules','Trapèzes'],
+'triceps-tete':['Triceps','Dos'],'mains-dos':['Épaules,Triceps','Pectoraux'],'dorsaux-debout':['Dos','Abdominaux'],'moulinets':['Épaules','Trapèzes'],'ytw':['Trapèzes,Épaules','Dos'],
+'dos-rond':['Trapèzes','Dos,Épaules'],'chat-vache':['Dos,Lombaires','Abdominaux,Trapèzes'],'chat-vache-debout':['Dos,Lombaires','Abdominaux,Trapèzes'],
+'genoux-poitrine':['Lombaires,Fessiers',''],'torsion-sol':['Lombaires,Dos','Fessiers,Pectoraux'],'rotation-debout':['Dos','Abdominaux,Lombaires'],
+'sphinx':['Abdominaux','Lombaires'],'extension-debout':['Dos','Abdominaux,Pectoraux'],'enfant':['Dos,Lombaires','Fessiers,Épaules'],'menton-rentre':['Cou','Trapèzes'],
+'balancements':['Ischios,Avant de la hanche','Adducteurs,Fessiers'],'leve-lateral':['Fessiers','Adducteurs'],'arme-kick':['Fessiers,Avant de la hanche','Quadriceps,Adducteurs'],
+'montees-genoux':['Avant de la hanche,Quadriceps','Mollets,Abdominaux'],'cercles-bras':['Épaules','Trapèzes'],'rotations-bassin':['Avant de la hanche,Fessiers','Lombaires']};
+const spMus=id=>(SP_MUS[id]||['','']).map(x=>x?x.split(','):[]);
+function spPts(ids){ const g={}; ids.forEach(id=>{ const[a,b]=spMus(id); a.forEach(m=>g[m]=10); b.forEach(m=>{ if(!g[m])g[m]=1 }) }); return g }
+const spMini=id=>SP_MUS[id]?`<div class="sp-mini">${smFig('f',spPts([id]),{soup:1,mini:1})}${smFig('b',spPts([id]),{soup:1,mini:1})}</div>`:'';
+const spNoms=l=>l.map(m=>`<span>${esc(m)}</span>`).join(', ');
+function spZones(id,tenu){ if(!SP_MUS[id])return ''; const[a,b]=spMus(id);
+  return `<div class="sp-zone">${spMini(id)}<div><div class="eyebrow">${tenu?'Zones étirées':'Zones mobilisées'}</div><b>${spNoms(a)}</b>${b.length?`<div class="small muted"><span>Un peu aussi :</span> ${spNoms(b)}</div>`:''}</div></div>` }
+function spCarte(ids){ const pts=spPts(ids);
+  return `<div class="card"><div><h2>Zones étirées</h2><p class="sub">Dans ta séance du jour</p></div><div class="bodymap">${smFig('f',pts,{soup:1,act:'spz'})}${smFig('b',pts,{soup:1,act:'spz'})}</div>
+    <div class="bm-leg"><span><i class="l3"></i>Zone principale</span><span><i class="l1"></i>Un peu aussi</span></div>
+    <p class="small muted" id="spz-info" style="margin:0;text-align:center">Touche une zone pour voir les exercices qui l'étirent.</p></div>` }
 const spRules=()=>SP_RULES.map(([t,d])=>`<p style="margin:0"><b>${esc(t)}</b><br><span class="muted">${esc(d)}</span></p>`).join('')+`<p class="small muted" style="margin:0">Ferro ne remplace pas un avis médical : en cas de douleur, de blessure récente ou de problème de santé, demande conseil à un professionnel.</p>`;
 const spWeeks=p=>({deb:12,int:10,av:8}[p.niv]||10)+(p.age>=50?2:0);
 const spWeek=p=>Math.max(0,Math.floor((toDate(today())-toDate(p.debut))/864e5/7));
@@ -5130,9 +5205,10 @@ function spMain(p){
     ${say}
     <div class="sp-dots">${Array.from({length:p.jours},(_,k)=>`<i class="${k<done?'on':''}"></i>`).join('')}<span class="small muted">${Math.min(done,p.jours)} / ${p.jours} séances cette semaine${auj?' · séance du jour faite ✓':''}</span></div>
     <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}${noMatch?'<button class="btn lime" data-act="sp-edit">Adapter mes réglages</button>':`<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button>`}</div></div>
+  ${noMatch?'':spCarte(ids)}
   <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (${warmCount} mouvements adaptés), puis ${ids.length} exercices</p></div>
     ${noMatch?'<p class="small muted">Aucun exercice ne correspond aux réglages actuels. Pour respecter tes précautions, ajuste ton objectif ou tes zones sensibles avant de lancer une séance.</p>':''}
-    <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div></div>` }).join('')}</div>
+    <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div>${spMini(i)}</div>` }).join('')}</div>
     ${rem>0?`<p class="small muted" style="margin:0">${rem} exercice${rem>1?'s':''} retiré${rem>1?'s':''} pour s'adapter à ton âge ou à tes zones sensibles.</p>`:''}</div>
   ${spProg(p,o)}
   <div class="card"><div><h2>Comprendre</h2></div>${fSay('explain',"Je t'explique ce qui se passe dans ton corps, pour que tu saches pourquoi tu fais chaque exercice.")}
@@ -6032,6 +6108,9 @@ const ACT={
   'sp-cancel':()=>{ S.spEdit=false; S.spd=null; renderSouplesse() },
   'sp-cycle':()=>{ const p=R.reg.soup; if(!p)return; p.debut=today(); saveReg(); renderSouplesse(); toast('Nouveau cycle lancé.') },
   'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
+  spz:b=>{ const g=b.dataset.g, p=R.reg.soup, el=$('#spz-info'); $$('#tab-souplesse .bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`#tab-souplesse .bm .m[data-g="${g}"]`).forEach(x=>x.classList.add('sel')); if(!el||!p)return;
+    const l=spIds(p).filter(i=>spMus(i).some(z=>z.includes(g))); el.innerHTML=`<b>${esc(g)}</b> : `+(l.length?l.map(i=>`<span>${esc(SP_EX[i][0])}</span>`).join(', '):'<span>pas étiré aujourd\'hui</span>') },
+  reprendre:()=>reprendre(),
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
@@ -6381,7 +6460,7 @@ document.addEventListener('input',e=>{
 let rz, rzW=window.innerWidth; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ if(window.innerWidth===rzW)return; rzW=window.innerWidth; /* le clavier du téléphone ne change que la hauteur : on ne redessine pas, sinon le champ en cours de saisie disparaît */ if(S.tab==='historique'||S.tab==='corps')renderTab()},200)});
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&T.running){wake(true);tick()} if(!document.hidden&&TB.running){wake(true);tbTick()} });
 
-setInterval(()=>{ const el=document.getElementById('sess-time'); if(el&&cur&&cur.debut&&cur.ouverte)el.textContent=hms((Date.now()-cur.debut)/1000) },1000);
+setInterval(()=>{ bandeSeance(); const el=document.getElementById('sess-time'); if(el&&cur&&cur.debut&&cur.ouverte)el.textContent=hms((Date.now()-cur.debut)/1000) },1000);
 /* ---------- Démarrage ---------- */
 applyLangAttrs(); OBS.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','label']}); trTree(document.body);
 gRestore(); pickCurrent(); applyTheme(); setStatus(); renderTab(); loadT(); drawTimer(true);
@@ -6403,7 +6482,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v125';
+const FERRO_V='v126';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

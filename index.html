@@ -4923,12 +4923,17 @@ function smForgotten(l){
   actAll().forEach(a=>Object.keys(actPts(a)).forEach(g=>{ if(!d[g]||a.date>d[g])d[g]=a.date }));
   return SM_MAIN.map(g=>({g,n:smDays(d[g]||l[0].date,t),never:!d[g]})).filter(x=>x.n>=10).sort((a,b)=>b.n-a.n).slice(0,3);
 }
+/* Plus de répétitions qu'avant à la charge du jour ou plus lourd, toutes séries comprises : une seule série réussie ou tentée plus lourd autrefois
+   ne doit pas masquer les progrès suivants. Une séance nettement plus légère (1RM estimé sous 85 %) ne compte pas comme un progrès. */
+function smPlus(p,s){ const n=l=>l.reduce((t,x)=>t+((x.kg||0)>s.maxKg-.05?x.reps:0),0); return s.e1>=p.e1*.85&&n(s.sets)>n(p.sets) }
 function smStag(o){
   const ss=o.sessions; if(ss.length<4||smDays(ss[ss.length-1].date,today())>28)return null;
   const pdc=ss.every(s=>s.maxKg===0); let lr=0;
   // Dernier progrès : la séance qui dépasse toutes les précédentes (charge plus lourde, ou plus de répétitions au total à charge égale).
-  ss.forEach((s,i)=>{ if(i&&ss.slice(0,i).every(p=>{ const c=evolution(p.sets,s.sets); return c===null||c>1e-6 }))lr=i });
+  ss.forEach((s,i)=>{ if(i&&ss.slice(0,i).every(p=>{ const c=evolution(p.sets,s.sets); return c===null||c>1e-6||smPlus(p,s) }))lr=i });
   const n=ss.length-1-lr; if(n<3)return null;
+  // En train de remonter : la dernière séance dépasse les deux d'avant. Pas d'alerte, même si l'ancien record n'est pas encore repris.
+  const der=ss[ss.length-1]; if(ss.slice(-3,-1).every(p=>evolution(p.sets,der.sets)>1e-6||smPlus(p,der)))return null;
   let hs=0; for(const ch of o.nom)hs=(hs*31+ch.charCodeAt(0))>>>0;
   return {nom:o.nom,n,tip:pdc?SM_TIP_PDC:SM_TIPS[(hs+n)%SM_TIPS.length]};
 }
@@ -7057,7 +7062,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v128';
+const FERRO_V='v129';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

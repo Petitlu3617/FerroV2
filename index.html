@@ -378,6 +378,9 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .encours{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
 .encours[hidden]{display:none}.encours svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .encours .tx{flex:1;min-width:0;display:flex;flex-direction:column}.encours .tx span{font-size:12.5px;color:var(--ink2)}.encours .tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.encours .tx i{font-style:normal;color:var(--lime);font-variant-numeric:tabular-nums}
+.nu-l{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}.nu-l span{color:var(--ink2)}
+.nu-row{display:flex;gap:5px}#tab-nutrition a{color:var(--lime)}.nu-b{flex:1 1 0;min-width:0;max-width:46px;height:44px;padding:0;border-radius:14px;border:1px solid var(--line);background:var(--sunk,transparent);color:var(--ink3);display:grid;place-items:center;cursor:pointer}
+.nu-b svg,.nu-i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nu-b.on{background:var(--lime-soft);border-color:var(--lime);color:var(--lime)}.nu-b.on svg{fill:color-mix(in srgb,currentColor 35%,transparent)}
 .sp-mini{display:flex;gap:2px;flex:none;align-self:center}.sp-mini figure{margin:0}.sp-mini .bm{width:34px;display:block}.sp-mini .bm .m{cursor:inherit;stroke-width:2}
 .sp-zone{display:flex;align-items:center;gap:14px}.sp-zone .sp-mini .bm{width:52px}
 .bm-leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12.5px;color:var(--ink2)}
@@ -510,6 +513,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
   <button data-act="tab" data-t="sports" aria-label="Autres sports" title="Autres sports"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></button>
   <button data-act="tab" data-t="corps" aria-label="Poids et mensurations" title="Poids et mensurations"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M6 11h12M12 9v6M9 21l3-6 3 6"/></svg></button>
   <button data-act="tab" data-t="souplesse" aria-label="Souplesse" title="Souplesse"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7.5v5M6 9.5l6 1.5 6-1.5M12 12.5l-8 6.5M12 12.5l8 6.5"/></svg></button>
+  <button data-act="tab" data-t="nutrition" aria-label="Nutrition" title="Nutrition"><svg viewBox="0 0 24 24"><path d="M12 20.9c1.5 0 2.7 1.1 4 1.1 3 0 6-8 6-12.2A4.9 4.9 0 0 0 17 5c-2.2 0-4 1.4-5 2-1-.6-2.8-2-5-2a4.9 4.9 0 0 0-5 4.8C2 14 5 22 8 22c1.3 0 2.5-1.1 4-1.1z"/><path d="M10 2c1 .5 2 2 2 5"/></svg></button>
   <button data-act="tab" data-t="reglages" aria-label="Paramètres et données" title="Paramètres et données"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
 </div></nav>
 
@@ -525,6 +529,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
     <section id="tab-sports" hidden></section>
     <section id="tab-corps" hidden></section>
     <section id="tab-souplesse" hidden></section>
+    <section id="tab-nutrition" hidden></section>
     <section id="tab-aide" hidden></section>
     <section id="tab-reglages" hidden></section>
   </main>
@@ -1169,6 +1174,150 @@ Nouvelle proposition avec des exercices renouvelés.|New suggestion with renewed
 Ton programme habituel est conservé.|Your usual program is kept.
 Préférence de séances enregistrée.|Workout preference saved.
 Fichier trop volumineux (20 Mo maximum). Tes données actuelles n'ont pas été modifiées.|File too large (20 MB maximum). Your current data hasn't been changed.
+Rotations de la tête|Head turns
+Debout, dos droit : tourne lentement la tête vers la droite, reviens au centre, puis vers la gauche.|Standing tall, slowly turn your head to the right, back to the center, then to the left.
+Mouvement lent et sans forcer. Évite les cercles complets, surtout vers l'arrière.|Move slowly, never forcing. Avoid full circles, especially backwards.
+Réveille le cou en douceur.|Gently wakes up the neck.
+Levées de jambe avant-arrière|Front-to-back leg swings
+Debout, balance une jambe tendue vers l'avant puis vers l'arrière. Commence bas et monte un peu plus à chaque passage.|Standing, swing a straight leg forward, then back. Start low and go a little higher each time.
+Dos droit, sans à-coup. Fixe un point devant toi ; réduis l'amplitude si tu perds l'équilibre.|Back straight, no jerking. Look at a fixed point; make smaller swings if you lose balance.
+Habitue tes hanches à monter haut : la base du kick de face.|Gets your hips used to going high: the basis of the front kick.
+Levées de jambe sur le côté|Side leg swings
+Debout, balance une jambe tendue sur le côté, puis ramène-la devant l'autre. Commence bas et monte petit à petit.|Standing, swing a straight leg out to the side, then bring it across the other. Start low and build up gradually.
+Laisse pivoter le pied d'appui comme pour un vrai kick : ça libère la hanche.|Let your standing foot pivot as in a real kick: it frees the hip.
+Habitue tes hanches à monter haut sur le côté : la base du high kick.|Gets your hips used to going high to the side: the basis of the high kick.
+Jambe levée devant, tenue|Front leg raise hold
+Debout, monte une jambe tendue devant toi, sans élan, et tiens-la aussi haut que tu peux.|Standing, raise a straight leg in front of you without momentum and hold it as high as you can.
+Buste droit. Si elle redescend, replie, souffle et remonte.|Torso upright. If it drops, bend it, breathe and raise it again.
+De la force en position étirée : ta jambe monte par le muscle, pas par l'élan.|Strength in a stretched position: your leg goes up by muscle, not momentum.
+Jambe levée sur le côté, tenue|Side leg raise hold
+Debout, monte une jambe tendue sur le côté, sans élan, et tiens-la aussi haut que tu peux.|Standing, raise a straight leg to the side without momentum and hold it as high as you can.
+Ne penche pas trop le buste. Fixe un point devant toi pour l'équilibre.|Don't lean too much. Look at a fixed point for balance.
+Renforce la hanche dans l'amplitude du high kick.|Strengthens the hip in the high-kick range.
+Écart latéral, une jambe pliée|Side split, one leg bent
+Pieds très écartés, descends sur une jambe pliée et garde l'autre tendue sur le côté. Pose les mains au sol devant toi.|Feet very wide, lower onto one bent leg and keep the other straight to the side. Place your hands on the floor in front of you.
+Dos long, talon de la jambe pliée au sol. Remonte un peu si le genou tire.|Long back, heel of the bent leg down. Come up a little if your knee pulls.
+Étire l'intérieur de la cuisse tendue, une jambe à la fois.|Stretches the inner thigh of the straight leg, one leg at a time.
+Mains derrière le dos|Hands behind the back
+Debout, croise les doigts derrière le dos, tends les bras et éloigne doucement les mains du corps, vers le bas et l'arrière.|Standing, interlace your fingers behind your back, straighten your arms and gently move your hands away from your body, down and back.
+Ouvre la poitrine sans cambrer le bas du dos.|Open your chest without arching your lower back.
+Ouvre la poitrine et l'avant des épaules, utile après le développé couché.|Opens the chest and front of the shoulders, useful after bench press.
+Grands écarts et high kick|Splits and high kick
+Routine fixe de 30 min · hanches, dos et épaules|Fixed 30-min routine · hips, back and shoulders
+Grand écart avant|Front split
+Force pour le high kick|High-kick strength
+Dos et épaules|Back and shoulders
+Cette routine travaille les deux grands écarts, le dos et les épaules, avec 1 minute par exercice et par côté. L'ordre ne change pas : tu l'apprends vite et tu peux mesurer tes progrès.|This routine works both splits, the back and the shoulders, about 1 minute per exercise and per side. The order never changes: you learn it fast and can measure your progress.
+Les levées de jambe et les jambes tenues servent au high kick : l'élan ouvre l'amplitude, la force t'apprend à la contrôler.|Leg swings and leg holds serve the high kick: swings open the range, strength teaches you to control it.
+Fais-la après la muscu ou à part, pas juste avant une grosse séance. Le lendemain des jambes, va plus doucement.|Do it after lifting or on its own, not right before a hard session. Go easier the day after legs.
+Garde les contractions des ischios pour 3 séances par semaine. Les autres jours, étire-toi simplement.|Keep the hamstring contractions for 3 sessions a week. On other days, just stretch.
+Compte plusieurs mois pour des progrès nets. Un grand écart complet peut demander plus d'un an, et l'anatomie des hanches joue beaucoup, surtout pour le facial.|Allow several months for clear progress. A full split can take over a year, and hip anatomy matters a lot, especially for the middle split.
+Ensuite|Next
+Prépare la position.|Get into position.
+Mêmes exercices et mêmes durées à chaque séance : c’est l’amplitude qui progresse, pas le temps.|Same exercises and durations every session: your range improves, not the time.
+Séances par semaine (30 min)|Sessions per week (30 min)
+3. Ton point de départ|3. Your starting point
+routine fixe|fixed routine
+Enchaînement automatique : tu poses le téléphone et tu suis.|Runs automatically: put your phone down and follow along.
+L'image montre le départ : de là, glisse le talon avant et recule la jambe arrière.|The picture shows the start: from there, slide your front heel forward and your back leg back.
+L'image montre les mains jointes : pose plutôt les tiennes au sol.|The picture shows hands together: place yours on the floor instead.
+L'image montre les mains sur les reins : croise plutôt les doigts et tends les bras.|The picture shows hands on the lower back: interlace your fingers and straighten your arms instead.
+Nutrition|Nutrition
+Des repères simples, sans compter les calories : tes portions de protéines, ton eau, et quoi manger avant et après chaque type de séance. Tu peux tout afficher sans chiffres.|Simple guides without counting calories: your protein portions, your water, and what to eat before and after each type of session. You can show everything without numbers.
+Combat et cardio intense|Combat and intense cardio
+Endurance|Endurance
+Séance de muscu : arrive avec un peu d'énergie, et pense aux protéines dans la journée.|Lifting day: arrive with some energy, and think about protein through the day.
+Un repas normal 2 à 3 h avant. Si tu as faim, une petite collation 30 à 60 min avant : banane, pain ou compote.|A normal meal 2 to 3 h before. If you're hungry, a small snack 30 to 60 min before: banana, bread or applesauce.
+De l'eau, à petites gorgées, quand tu as soif.|Water, in small sips, when you're thirsty.
+Un repas avec une portion de protéines et des féculents, quand tu as faim. Pas besoin de courir : c'est le total de la journée qui compte.|A meal with a portion of protein and starchy food when you're hungry. No rush: the whole day is what counts.
+Séance jambes : c'est souvent celle qui demande le plus d'énergie.|Leg day: often the one that takes the most energy.
+Des féculents au repas d'avant (riz, pâtes, pommes de terre, pain), 2 à 3 h avant. Évite un repas très gras juste avant.|Starchy food at the meal before (rice, pasta, potatoes, bread), 2 to 3 h before. Avoid a very fatty meal right before.
+De l'eau. Fais une pause et mange un fruit si tu as la tête qui tourne.|Water. Take a break and eat some fruit if you feel dizzy.
+Des protéines et une bonne part de féculents pour refaire tes réserves.|Protein and a good serving of starchy food to refill your stores.
+Sortie d'endurance : les glucides sont ton carburant.|Endurance day: carbs are your fuel.
+Des féculents 2 à 4 h avant, avec peu de gras et de fibres pour bien digérer.|Starchy food 2 to 4 h before, low in fat and fiber so it digests well.
+Moins d'1 h : l'eau suffit. Au-delà : ajoute des glucides, par exemple une ou deux bananes par heure, et bois régulièrement.|Under 1 h: water is enough. Beyond that: add carbs, for example one or two bananas an hour, and drink regularly.
+Bois à ta soif, puis mange des féculents et une portion de protéines. S'il a fait chaud, un repas un peu salé aide à récupérer.|Drink to thirst, then eat starchy food and a portion of protein. If it was hot, a slightly salty meal helps recovery.
+Combat ou cardio intense : arrive léger, mais pas le ventre vide.|Combat or intense cardio: arrive light, but not on an empty stomach.
+Un repas facile à digérer, terminé environ 3 h avant. Une banane ou du pain 1 h avant si besoin.|An easy-to-digest meal finished about 3 h before. A banana or bread 1 h before if needed.
+De l'eau à chaque pause.|Water at every break.
+Bois, puis mange des protéines et des féculents. Ne te prive jamais d'eau pour perdre du poids.|Drink, then eat protein and starchy food. Never go without water to lose weight.
+Séance de souplesse : rien de spécial à prévoir.|Flexibility session: nothing special to plan.
+Évite juste un gros repas dans l'heure qui précède.|Just avoid a big meal in the hour before.
+De l'eau si tu as soif.|Water if you're thirsty.
+Mange normalement, à ta faim.|Eat normally, to your hunger.
+Jour de repos : tes muscles se réparent aussi aujourd'hui.|Rest day: your muscles are repairing today too.
+Garde des protéines à chaque repas, comme les jours de séance.|Keep protein at every meal, as on training days.
+Bois régulièrement, même sans transpirer.|Drink regularly, even without sweating.
+Des légumes, des fruits et une bonne nuit : la récupération se joue là.|Vegetables, fruit and a good night's sleep: that's where recovery happens.
+100 g de poulet ou de dinde, cuit|100 g cooked chicken or turkey
+120 g de poisson|120 g fish
+1 petite boîte de thon|1 small can of tuna
+3 œufs|3 eggs
+250 g de skyr|250 g skyr
+300 g de fromage blanc|300 g fromage blanc (or quark)
+250 g de lentilles cuites|250 g cooked lentils
+150 g de tofu ferme|150 g firm tofu
+Poulet ou dinde|Chicken or turkey
+Aucun n'est indispensable. Avant 18 ans, ou si tu as un suivi médical, demande l'avis d'un médecin avant d'en prendre.|None is essential. Under 18, or if you are under medical care, ask a doctor before taking any.
+Tout|All
+Thon|Tuna
+Œufs|Eggs
+Skyr|Skyr
+Fromage blanc|Fromage blanc (or quark)
+Lentilles cuites|Cooked lentils
+Tofu ferme|Firm tofu
+Les protéines|Protein
+Elles servent à réparer et à construire le muscle. Une portion à chaque repas marche mieux que tout le soir. Le pain, les pâtes et le riz en apportent aussi un peu.|It repairs and builds muscle. A portion at each meal works better than all of it at night. Bread, pasta and rice provide some too.
+Les glucides|Carbs
+C'est le carburant des efforts intenses. Ils ne font pas grossir par eux-mêmes, même le soir : c'est l'ensemble de la journée qui compte.|They fuel intense effort. They don't cause weight gain by themselves, even at night: the whole day is what counts.
+L'eau|Water
+Compte environ 6 à 8 verres par jour, plus quand il fait chaud ou que tu transpires. La soif et des urines claires sont de bons repères.|Plan on about 6 to 8 glasses a day, more when it's hot or you sweat. Thirst and pale urine are good guides.
+Les compléments|Supplements
+Aucun n'est indispensable. La poudre de protéines dépanne quand tu manques de temps. La créatine (3 à 5 g par jour) est la mieux étudiée pour la force ; demande l'avis d'un médecin en cas de maladie des reins ou de traitement.|None is essential. Protein powder helps when you're short on time. Creatine (3 to 5 g a day) is the best studied for strength; ask a doctor if you have kidney disease or take medication.
+Le plaisir|Enjoyment
+Aucun aliment n'est interdit. Un repas de fête ne gâche pas une semaine, et un repas parfait ne fait pas tout.|No food is forbidden. One festive meal doesn't ruin a week, and one perfect meal isn't everything.
+Ici, pas de régime ni de calories à compter. Je te donne quelques repères simples pour bien récupérer et progresser.|No diets and no calories to count here. I give you a few simple guides to recover well and progress.
+Pour adapter les repères|To adapt the guides
+Ça reste sur ton téléphone|It stays on your phone
+Ton poids (kg)|Your weight (kg)
+Ton poids (lb)|Your weight (lb)
+Affichage|Display
+Avec des repères|With numbers
+Sans chiffres|Without numbers
+Choisis « Sans chiffres » si tu es enceinte ou si tu allaites, si tu as une maladie des reins, un diabète ou un autre suivi médical, ou si la nourriture est un sujet difficile pour toi. Ton médecin ou un diététicien pourra te donner des repères à toi.|Choose “Without numbers” if you are pregnant or breastfeeding, if you have kidney disease, diabetes or other medical care, or if food is a difficult subject for you. Your doctor or a dietitian can give you guidance of your own.
+Aujourd'hui|Today
+Touche pour cocher, sans rien peser|Tap to tick, nothing to weigh
+Protéines|Protein
+1 case = 1 portion, environ 25 g.|1 box = 1 portion, about 25 g.
+C'est un repère, pas un minimum à atteindre à tout prix.|It's a guide, not a minimum to reach at all costs.
+Ajoute ton poids pour avoir ton repère.|Add your weight to get your guide.
+6 à 8 verres|6 to 8 glasses
+1 verre = 25 cl. Bois plus s'il fait chaud ou si tu transpires beaucoup.|1 glass = 250 ml. Drink more if it's hot or you sweat a lot.
+L'essentiel|The essentials
+Des protéines à chaque repas|Protein at every meal
+Œufs, poisson, viande, laitages, lentilles ou tofu.|Eggs, fish, meat, dairy, lentils or tofu.
+Des féculents selon ton effort|Starchy food to match your effort
+Un peu plus les jours où tu bouges beaucoup.|A little more on days you move a lot.
+Des fruits et des légumes|Fruit and vegetables
+À chaque repas, frais, surgelés ou en conserve.|At every meal, fresh, frozen or canned.
+De l'eau|Water
+Bois quand tu as soif, et un peu plus pendant le sport.|Drink when you're thirsty, and a little more during sport.
+Autour de ta séance|Around your session
+Choisis ce que tu fais aujourd'hui|Choose what you're doing today
+Aux repas|At meals
+Dans la journée|During the day
+Pour récupérer|To recover
+Avant|Before
+Pendant|During
+Après|After
+Une portion, c'est quoi ?|What's a portion?
+Chaque ligne apporte environ 20 à 25 g de protéines|Each line provides about 20 to 25 g of protein
+Des idées simples pour chaque repas|Simple ideas for each meal
+Sans viande ni poisson|No meat or fish
+Sources :|Sources:
+Ces repères sont pour des adultes en bonne santé et ne remplacent pas un avis médical. Si manger devient une source de stress, parles-en à un médecin ou à un proche.|These guides are for healthy adults and don't replace medical advice. If eating becomes a source of stress, talk to a doctor or someone close to you.
+Modifier mes infos|Edit my info
 Papillon|Butterfly
 Grenouille|Frog
 Pigeon|Pigeon
@@ -2657,15 +2806,15 @@ Dips buste penché|Pectoraux|Triceps,Épaules
 Pull-over|Dos|Pectoraux
 Tractions|Dos|Biceps,Avant-bras
 Tractions supination|Dos|Biceps,Avant-bras
-Tractions australiennes|Dos|Biceps,Épaules
+Tractions australiennes|Dos|Biceps,Trapèzes,Épaules
 Tirage vertical|Dos|Biceps
 Tirage vertical prise serrée|Dos|Biceps
-Tirage horizontal|Dos|Biceps,Épaules
-Rowing câble|Dos|Biceps,Épaules
-Rowing barre|Dos|Biceps,Épaules,Lombaires
-Rowing haltère|Dos|Biceps,Épaules
-Rowing T-bar|Dos|Biceps,Épaules,Lombaires
-Rowing machine|Dos|Biceps,Épaules
+Tirage horizontal|Dos|Biceps,Trapèzes,Épaules
+Rowing câble|Dos|Biceps,Trapèzes,Épaules
+Rowing barre|Dos|Biceps,Trapèzes,Épaules,Lombaires
+Rowing haltère|Dos|Biceps,Trapèzes,Épaules
+Rowing T-bar|Dos|Biceps,Trapèzes,Épaules,Lombaires
+Rowing machine|Dos|Biceps,Trapèzes,Épaules
 Pull-over poulie|Dos|Pectoraux
 Soulevé de terre|Fessiers|Quadriceps,Ischios,Lombaires,Trapèzes,Abdominaux
 Soulevé de terre roumain|Ischios|Fessiers,Lombaires
@@ -2743,7 +2892,7 @@ Pompes surélevées|Pectoraux|Triceps,Épaules
 Pompes sur les genoux|Pectoraux|Triceps,Épaules
 Pompes archer|Pectoraux|Triceps,Épaules
 Pompes piquées|Épaules|Triceps,Abdominaux
-Rowing à la table|Dos|Biceps,Épaules
+Rowing à la table|Dos|Biceps,Trapèzes,Épaules
 Superman|Lombaires|Fessiers,Dos
 Pont fessier une jambe|Fessiers|Ischios,Abdominaux
 Nordic curl|Ischios|
@@ -2752,7 +2901,7 @@ Burpees|Quadriceps|Pectoraux,Épaules,Abdominaux
 Jumping jacks|Mollets|Quadriceps,Épaules
 Hollow body|Abdominaux|
 Crunch vélo|Abdominaux|
-Rowing élastique|Dos|Biceps,Épaules
+Rowing élastique|Dos|Biceps,Trapèzes,Épaules
 Écarté élastique|Pectoraux|Épaules
 Développé épaules élastique|Épaules|Triceps
 Élévations latérales élastique|Épaules|
@@ -2763,7 +2912,7 @@ Squat élastique|Quadriceps|Fessiers
 Soulevé de terre élastique|Ischios|Fessiers,Lombaires
 Good morning élastique|Ischios|Lombaires,Fessiers
 Abduction élastique|Fessiers|
-Low row|Dos|Biceps,Épaules
+Low row|Dos|Biceps,Trapèzes,Épaules
 Extension triceps corde|Triceps|
 Curl marteau incliné|Biceps|Avant-bras
 Swing kettlebell une main|Fessiers|Ischios,Lombaires,Abdominaux,Avant-bras,Épaules
@@ -2771,7 +2920,7 @@ Turkish get-up|Épaules|Abdominaux,Fessiers,Trapèzes
 Clean kettlebell|Fessiers|Quadriceps,Ischios,Trapèzes,Épaules
 Snatch kettlebell|Fessiers|Quadriceps,Ischios,Trapèzes,Épaules
 Développé kettlebell|Épaules|Triceps
-Rowing kettlebell|Dos|Biceps,Épaules
+Rowing kettlebell|Dos|Biceps,Trapèzes,Épaules
 Soulevé de terre kettlebell|Fessiers|Ischios,Lombaires,Quadriceps,Trapèzes
 Halo kettlebell|Épaules|Abdominaux,Trapèzes
 Windmill kettlebell|Abdominaux|Épaules,Fessiers
@@ -2794,13 +2943,13 @@ Sumo deadlift high pull|Trapèzes|Fessiers,Quadriceps,Ischios,Adducteurs,Épaule
 Gainage copenhague|Adducteurs|Abdominaux
 Fentes statiques|Quadriceps|Fessiers,Adducteurs
 Squat cosaque|Adducteurs|Quadriceps,Fessiers
-Rowing barre supination|Dos|Biceps,Épaules,Lombaires
+Rowing barre supination|Dos|Biceps,Trapèzes,Épaules,Lombaires
 Tractions prise neutre|Dos|Biceps,Avant-bras
 Tractions prise large|Dos|Biceps,Avant-bras
 Tirage vertical supination|Dos|Biceps
-Rowing renégat|Dos|Abdominaux,Biceps,Épaules
-Rowing deux kettlebells|Dos|Biceps,Épaules,Lombaires
-Rowing haltères buste appuyé|Dos|Biceps,Épaules
+Rowing renégat|Dos|Abdominaux,Biceps,Trapèzes,Épaules
+Rowing deux kettlebells|Dos|Biceps,Trapèzes,Épaules,Lombaires
+Rowing haltères buste appuyé|Dos|Biceps,Trapèzes,Épaules
 Tractions assistées élastique|Dos|Biceps,Avant-bras
 Tractions scapulaires|Dos|Trapèzes,Avant-bras
 Bird dog|Lombaires|Fessiers,Abdominaux`.trim().split('\n').map(l=>{const[n,p,s]=l.split('|');return{nom:n,m:[[p,1],...(s?s.split(',').map(x=>[x,.5]):[])]}});
@@ -2841,11 +2990,12 @@ const GROUPS=[
   [/triceps|extension unilaterale/,[['Triceps',1]]],
   [/curl|biceps/,[['Biceps',1]]],
   [/militaire/,[['Épaules',1],['Triceps',.5]]],
-  [/face pull|oiseau/,[['Épaules',1],['Dos',.5]]],
+  [/face pull|oiseau/,[['Épaules',1],['Dos',.5],['Trapèzes',.5]]],
   [/elevation|menton|epaule/,[['Épaules',1]]],
   [/ecarte|pec/,[['Pectoraux',1]]],
   [/developpe|pompe/,[['Pectoraux',1],['Triceps',.5],['Épaules',.5]]],
-  [/traction|tirage|row|dos/,[['Dos',1],['Biceps',.5]]]
+  [/row|bucheron|horizontal/,[['Dos',1],['Biceps',.5],['Trapèzes',.5],['Épaules',.5]]],
+  [/traction|tirage|dos/,[['Dos',1],['Biceps',.5]]]
 ];
 const muscles=n=>{const t=na(EXO_REV.get(String(n||'').trim().toLowerCase())||n).trim(),c=CAT.get(t);if(c)return c;for(const[r,m]of GROUPS)if(r.test(t))return m;return [['Autres',1]]};
 const groupe=n=>muscles(n)[0][0];
@@ -2853,7 +3003,7 @@ const groupeTxt=n=>{const m=muscles(n);return m[0][0]+(m.length>1?' (+ '+m.slice
 const DEFAULT_EXOS=CATALOG.map(e=>e.nom);
 const IN=2.54, inch=()=>R.reg.len==='in', mesU=u=>u==='kg'?wU():u==='cm'&&inch()?'in':u, mesV=(u,x)=>u==='kg'?wv(x):u==='cm'&&inch()?Math.round(x/IN*10)/10:x;
 const MES=[['poids','Poids','kg'],['mm','Masse musculaire','kg'],['mg','Masse grasse','%'],['eau','Eau','%'],['visc','Graisse viscérale',''],['imc','IMC',''],['age','Âge métabolique','ans'],['taille','Tour de taille','cm'],['poitrine','Poitrine','cm'],['bras','Bras','cm'],['cuisse','Cuisse','cm'],['hanches','Hanches','cm']];
-const TITLES={accueil:"Vue d'ensemble",seance:'Séance en cours',historique:'Mes progrès',programme:'Programme',nuls:'Mon programme pour les nuls',corps:'Poids & mensurations',souplesse:'Souplesse',sports:'Sports',aide:'Guide',reglages:'Paramètres & données'};
+const TITLES={accueil:"Vue d'ensemble",seance:'Séance en cours',historique:'Mes progrès',programme:'Programme',nuls:'Mon programme pour les nuls',corps:'Poids & mensurations',souplesse:'Souplesse',nutrition:'Nutrition',sports:'Sports',aide:'Guide',reglages:'Paramètres & données'};
 
 /* ---------- Données ---------- */
 const R={seances:{},mesures:{},activites:{},reg:{repos:90,auto:true,son:'rock'},prog:{seances:[]}};
@@ -2976,27 +3126,24 @@ function keepExos(a,keep){ // retire des exercices sans casser les supersets res
   (a||[]).forEach((e,i)=>{ if(!e.ss)kept=false; if(!keep(e,i))return; if(e.ss&&!kept)delete e.ss; kept=true; out.push(e) });
   if(out[0])delete out[0].ss; return out;
 }
+/* Évolution entre deux séances d'un même exercice (A avant, B après), en proportion : 0.02 = +2 %, null = pas comparable.
+   À charge égale, toutes les séries comptent (total des répétitions, sur le même nombre de séries) ; monter la charge est un progrès. */
+function evolution(A,B){
+  const haut=l=>{ const x=(l||[]).filter(y=>y&&y.reps>0), kg=Math.max(0,...x.map(y=>y.kg||0)); return {kg,x:x.filter(y=>Math.abs((y.kg||0)-kg)<.05),e1:Math.max(0,...x.map(y=>e1rm(y.kg||0,y.reps)))} };
+  const a=haut(A), b=haut(B); if(!a.x.length||!b.x.length||(a.kg>0)!==(b.kg>0))return null;
+  if(Math.abs(a.kg-b.kg)<.05){ const n=Math.min(a.x.length,b.x.length), moy=l=>l.slice(0,n).reduce((t,y)=>t+y.reps,0)/n, ma=moy(a.x), mb=moy(b.x);
+    return a.kg>0?(1+mb/30)/(1+ma/30)-1:mb/ma-1 }
+  const r=b.e1/a.e1-1; return b.kg>a.kg?Math.max(r,.025):r;
+}
 function fProgramCoachAdvice(program){
   const advice=[];
   for(const exercise of (program.exos||[])){
     const record=index().ex[key(exercise.nom)];
     if(!record||record.sessions.length<3)continue;
     const sessions=record.sessions.slice(-3);
-    const scores=sessions.map(session=>{
-      const sets=(session.sets||[]).filter(x=>x&&x.reps>0);
-      if(!sets.length)return null;
-      const loaded=sets.filter(x=>(x.kg||0)>0);
-      return loaded.length
-        ?{value:Math.max(...loaded.map(x=>e1rm(x.kg,x.reps))),metric:'load'}
-        :{value:Math.max(...sets.map(x=>x.reps)),metric:'reps'};
-    });
-    if(scores.some(x=>!x)||!scores.every(x=>x.metric===scores[0].metric))continue;
-    const values=scores.map(x=>x.value), base=Math.max(...values);
-    if(!(base>0))continue;
-    const spread=(Math.max(...values)-Math.min(...values))/base;
-    const lastChange=(values[2]-values[1])/values[1];
-    const priorChange=(values[1]-values[0])/values[0];
-    if(spread<=.025){
+    const S3=sessions.map(x=>x.sets), priorChange=evolution(S3[0],S3[1]), lastChange=evolution(S3[1],S3[2]), total=evolution(S3[0],S3[2]);
+    if(priorChange===null||lastChange===null||total===null)continue;
+    if(total<=1e-6&&[priorChange,lastChange,total].every(x=>Math.abs(x)<=.025)){
       advice.push({name:exercise.nom,type:'stable',text:'Résultats stables sur trois séances. Vérifie la récupération et la qualité du mouvement avant de modifier quoi que ce soit.'});
     }else if(lastChange<=-.04&&priorChange<=-.04){
       advice.push({name:exercise.nom,type:'down',text:'Baisse observée sur deux séances comparables. Pense à la fatigue, au sommeil et à la récupération ; évite de forcer une hausse de charge.'});
@@ -3424,7 +3571,7 @@ function renderReglages(){
 function renderTab(){
   applyTabs();
   setTimeout(bdgCheck,0);
-  ({accueil:renderAccueil,seance:renderEditor,historique:renderHistorique,programme:renderProgramme,nuls:renderNuls,corps:renderCorps,souplesse:renderSouplesse,sports:renderSports,aide:renderAide,reglages:renderReglages})[S.tab]();
+  ({accueil:renderAccueil,seance:renderEditor,historique:renderHistorique,programme:renderProgramme,nuls:renderNuls,corps:renderCorps,souplesse:renderSouplesse,nutrition:renderNutrition,sports:renderSports,aide:renderAide,reglages:renderReglages})[S.tab]();
 }
 function showTab(t){
   if(t==='aide'&&S.tab!=='aide')S.avantAide=S.tab;
@@ -4113,6 +4260,7 @@ function renderAide(){
     ['<circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/>','Coach intégré',"La Vue d'ensemble montre une carte de tes muscles sur 7 jours, signale un muscle oublié ou un exercice qui stagne, et crée ton bilan du mois en image. Pendant la séance, l'appli propose un échauffement et te demande ton ressenti (RPE) après chaque série : tu peux les désactiver dans Paramètres. Touche un muscle, sur la carte ou dans « À surveiller », pour voir les exercices qui le travaillent et les ajouter."],
     ['<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><path d="M4 16h16"/>','Onglets et cartes',"Appui long sur un onglet : un moins rouge apparaît, touche-le pour retirer l'onglet. Appui long sur l'icône Ferro ou sur un espace vide de la barre pour remettre un onglet retiré. Tu peux aussi choisir tes onglets dans Paramètres. La flèche en haut à droite d'une carte la replie ou la déplie, et l'appli s'en souvient."],
     ['<circle cx="12" cy="6" r="2.5"/><path d="M6 11h12M12 9v6M9 21l3-6 3 6"/>','Poids & mensurations','Note ton poids et tes mensurations environ une fois par mois pour voir la tendance.'],
+    ['<path d="M12 20.9c1.5 0 2.7 1.1 4 1.1 3 0 6-8 6-12.2A4.9 4.9 0 0 0 17 5c-2.2 0-4 1.4-5 2-1-.6-2.8-2-5-2a4.9 4.9 0 0 0-5 4.8C2 14 5 22 8 22z"/>','Nutrition',"Des repères simples, sans compter les calories : tes portions de protéines, ton eau, et quoi manger avant et après chaque type de séance. Tu peux tout afficher sans chiffres."],
     ['<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>','Réglages','Choisis la langue, les couleurs et les unités (km ou miles, kg ou lb).'],
     ['<path d="M4 7h16v12H4zM8 7V5h8v2M9 13h6"/>','Tes données',"Elles restent dans le navigateur de cet appareil. Exporte une sauvegarde de temps en temps (Paramètres) : elle sert aussi à passer sur un autre téléphone."]];
   $('#tab-aide').innerHTML=`<div><h2>Comment ça marche</h2><p class="sub">L'essentiel en quelques étapes</p></div>`+B.map(([d,h,p])=>`<div class="card guide"><span class="gi">${ic(d)}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')+`<p class="small muted" style="margin:0">Astuce : un bouton rouge « Supprimer » demande toujours une deuxième pression pour confirmer.</p>`+onbBtn;
@@ -4544,7 +4692,7 @@ let smLastPts={}, smBlob=null, smBlobUrl=null, smBlobName='';
 function smPoints(list){ const g={}; for(const s of list)for(const e of s.exos||[]){const c=(e.series||[]).filter(isDone).length; if(c)muscles(e.nom).forEach(([m,w])=>g[m]=(g[m]||0)+c*w)} return g }
 const actAll=()=>Object.values(R.activites||{}).filter(a=>a&&a.date&&a.duree>0);
 const ACT_MUS={course:[['Quadriceps',1],['Mollets',1],['Ischios',.5],['Fessiers',.5]],velo:[['Quadriceps',1],['Fessiers',.5],['Mollets',.5],['Ischios',.3]],natation:[['Dos',1],['Épaules',1],['Triceps',.5],['Pectoraux',.5],['Abdominaux',.3]]};
-const WOD_MUS=[[/ring rows?/,[['Dos',1],['Biceps',.5]]],[/overhead squat/,[['Épaules',.5]]],[/thruster/,[['Quadriceps',1],['Épaules',1],['Fessiers',.5]]],[/pull-?up|chest.to.bar|muscle-?up|traction|rope climb/,[['Dos',1],['Biceps',.5],['Avant-bras',.3]]],[/clean|jerk|snatch|épaulé|arraché/,[['Quadriceps',.5],['Fessiers',.5],['Épaules',.5],['Trapèzes',.5],['Dos',.3]]],[/deadlift|soulevé/,[['Ischios',1],['Fessiers',1],['Lombaires',.5],['Dos',.3]]],[/handstand|pike|hspu|press|shoulder/,[['Épaules',1],['Triceps',.5]]],[/\bdips?\b|ring dip/,[['Triceps',1],['Pectoraux',.5]]],[/(^|[^de] |knee )push-?ups?|pompe|burpee/,[['Pectoraux',1],['Triceps',.5]]],[/swing|\bkb\b|kettlebell/,[['Fessiers',1],['Ischios',.5],['Lombaires',.3]]],[/squat|wall ?ball|lunge|fente|box|step|pistol/,[['Quadriceps',1],['Fessiers',.5]]],[/\brun\b|course|\d ?km\b/,[['Quadriceps',.5],['Mollets',.5]]],[/(?<!ring )\brow|rameur/,[['Dos',.5],['Quadriceps',.3]]],[/sit-?up|toes.to.bar|t2b|knees.to|abdo|v-?up|ghd/,[['Abdominaux',1]]],[/double.under|single.under|corde à sauter/,[['Mollets',1]]]];
+const WOD_MUS=[[/ring rows?/,[['Dos',1],['Biceps',.5],['Trapèzes',.5]]],[/overhead squat/,[['Épaules',.5]]],[/thruster/,[['Quadriceps',1],['Épaules',1],['Fessiers',.5]]],[/pull-?up|chest.to.bar|muscle-?up|traction|rope climb/,[['Dos',1],['Biceps',.5],['Avant-bras',.3]]],[/clean|jerk|snatch|épaulé|arraché/,[['Quadriceps',.5],['Fessiers',.5],['Épaules',.5],['Trapèzes',.5],['Dos',.3]]],[/deadlift|soulevé/,[['Ischios',1],['Fessiers',1],['Lombaires',.5],['Dos',.3]]],[/handstand|pike|hspu|press|shoulder/,[['Épaules',1],['Triceps',.5]]],[/\bdips?\b|ring dip/,[['Triceps',1],['Pectoraux',.5]]],[/(^|[^de] |knee )push-?ups?|pompe|burpee/,[['Pectoraux',1],['Triceps',.5]]],[/swing|\bkb\b|kettlebell/,[['Fessiers',1],['Ischios',.5],['Lombaires',.3]]],[/squat|wall ?ball|lunge|fente|box|step|pistol/,[['Quadriceps',1],['Fessiers',.5]]],[/\brun\b|course|\d ?km\b/,[['Quadriceps',.5],['Mollets',.5]]],[/(?<!ring )\brow|rameur/,[['Dos',.5],['Quadriceps',.3]]],[/sit-?up|toes.to.bar|t2b|knees.to|abdo|v-?up|ghd/,[['Abdominaux',1]]],[/double.under|single.under|corde à sauter/,[['Mollets',1]]]];
 function actPts(a){ const g={}, add=(l,f)=>l.forEach(([m,w])=>g[m]=(g[m]||0)+w*f);
   if(a.sport==='crossfit'){ const r=wodRef(a.nom||''), t=((a.nom||'')+' '+(r?wodVer(r,wodNiv(a)).d:'')+' '+(a.note||'')).toLowerCase().replace(/\([^)]*\)/g,''), f=Math.min(8,Math.max(2,2+a.duree/300)); let hit=0; WOD_MUS.forEach(([re,l])=>{ if(re.test(t)){add(l,f);hit++} }); if(!hit)add([['Quadriceps',.5],['Épaules',.5],['Dos',.5],['Abdominaux',.5]],f) }
   else if(ACT_MUS[a.sport])add(ACT_MUS[a.sport],Math.min(9,Math.max(1,a.duree/(a.sport==='velo'?900:600))));
@@ -4558,8 +4706,9 @@ function smForgotten(l){
 }
 function smStag(o){
   const ss=o.sessions; if(ss.length<4||smDays(ss[ss.length-1].date,today())>28)return null;
-  const pdc=ss.every(s=>s.maxKg===0), v=s=>pdc?s.maxReps:s.e1; let best=-1,lr=0;
-  ss.forEach((s,i)=>{ if(v(s)>best+1e-6){best=v(s);lr=i} });
+  const pdc=ss.every(s=>s.maxKg===0); let lr=0;
+  // Dernier progrès : la séance qui dépasse toutes les précédentes (charge plus lourde, ou plus de répétitions au total à charge égale).
+  ss.forEach((s,i)=>{ if(i&&ss.slice(0,i).every(p=>{ const c=evolution(p.sets,s.sets); return c===null||c>1e-6 }))lr=i });
   const n=ss.length-1-lr; if(n<3)return null;
   let hs=0; for(const ch of o.nom)hs=(hs*31+ch.charCodeAt(0))>>>0;
   return {nom:o.nom,n,tip:pdc?SM_TIP_PDC:SM_TIPS[(hs+n)%SM_TIPS.length]};
@@ -4666,7 +4815,7 @@ function mobCard(){
     <div class="row"><button class="btn lime" data-act="mob-go" data-r="${r}">Lancer l'échauffement</button><button class="btn" data-act="mob-skip">Passer</button></div></div>`;
 }
 const MOB={l:[],i:0,left:0,end:0,run:false,iv:0,r:'gen'};
-function mobPlay(l,ctx,r){ audio(); MOB.r=r; MOB.ctx=ctx; MOB.l=l; MOB.i=0; mobStep(); wake(true) }
+function mobPlay(l,ctx,r){ audio(); MOB.r=r; MOB.ctx=ctx; MOB.l=l; MOB.i=0; MOB.auto=ctx==='soup'&&!!(SP_OBJ[r]&&SP_OBJ[r].fixe); mobStep(); wake(true) }
 function mobOpen(r){ mobPlay(mobList(r),'seance',r) }
 function mobStep(){ clearInterval(MOB.iv); MOB.run=false; const x=MOB.l[MOB.i]; MOB.left=x?x[4]:0; mobDraw() }
 function mobBip(){
@@ -4681,7 +4830,7 @@ function mobRun(){
 function mobTick(){
   MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000));
   const el=$('#mob-t'); if(el)el.textContent=mobFmt(MOB.left);
-  if(MOB.left<=0){ mobBip(); MOB.i++; mobStep() }
+  if(MOB.left<=0){ mobBip(); MOB.i++; mobStep(); if(MOB.auto)mobRun() }
 }
 function mobClose(){ clearInterval(MOB.iv); MOB.run=false; const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
 function mobDraw(){
@@ -4694,14 +4843,14 @@ function mobDraw(){
   }
   const x=MOB.l[MOB.i], t=x[4];
   el.innerHTML=`<div class="card exs" role="dialog" aria-modal="true" aria-label="${esc(x[1])}">
-    <div class="head"><div><div class="eyebrow">${MOB.i+1} / ${n} · ${esc(MOB_BL[x[2]]||x[2]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
+    <div class="head"><div><div class="eyebrow">${MOB.auto?MOB.l.slice(0,MOB.i+1).filter(y=>y[0]!=='pause').length+(x[0]==='pause'?1:0)+' / '+MOB.l.filter(y=>y[0]!=='pause').length:MOB.i+1+' / '+n} · ${esc(MOB_BL[x[2]]||x[2]||'')}</div><h2>${esc(x[1])}</h2></div><button class="btn sm" data-act="mob-close">Fermer</button></div>
     <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
-    ${x[0]==='pause'?'<div class="sp-pause">Pause · respire et relâche</div>':(x[7]?'<div class="exanim'+(/\.svg$|^rd1-/i.test(x[7])?' fixe':'')+'" role="img" aria-label="Position de départ et position d\'arrivée"><img src="exos/'+x[7]+(x[7].toLowerCase().endsWith('.svg')?'':'.jpg')+'" alt="" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()"><span class="eximgerr" hidden>Illustration indisponible sur cet appareil.</span>'+(/\.svg$|^rd1-/i.test(x[7])?'':'<span class="exdot"><i></i><i></i></span>')+'</div>'+(/^rd1?-/.test(x[7])?'<p class="small muted" style="margin:0" translate="no"><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>':'')+(/banded-/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre une sangle : tes mains suffisent.</p>':/knee-to-chest/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre un seul genou : ramène les deux.</p>':'')+(/^ek-/.test(x[7])?'<p class="small muted" style="margin:0" translate="no">© <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>':''):'')}
-    ${MOB.ctx==='soup'?spZones(x[0],SP_EX[x[0]]&&SP_EX[x[0]][2]==='h'):''}
+    ${x[0]==='pause'&&!x[7]?'<div class="sp-pause">Pause · respire et relâche</div>':(x[7]?'<div class="exanim'+(/\.svg$|^rd1-/i.test(x[7])?' fixe':'')+'" role="img" aria-label="Position de départ et position d\'arrivée"><img src="exos/'+x[7]+(x[7].toLowerCase().endsWith('.svg')?'':'.jpg')+'" alt="" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()"><span class="eximgerr" hidden>Illustration indisponible sur cet appareil.</span>'+(/\.svg$|^rd1-/i.test(x[7])?'':'<span class="exdot"><i></i><i></i></span>')+'</div>'+(/^rd1?-/.test(x[7])?'<p class="small muted" style="margin:0" translate="no"><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>':'')+(/banded-/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre une sangle : tes mains suffisent.</p>':/knee-to-chest/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre un seul genou : ramène les deux.</p>':/grand-ecart-depart/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre le départ : de là, glisse le talon avant et recule la jambe arrière.</p>':/ecart-lateral-bas/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre les mains jointes : pose plutôt les tiennes au sol.</p>':/mains-derriere/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre les mains sur les reins : croise plutôt les doigts et tends les bras.</p>':'')+(/^ek-/.test(x[7])?'<p class="small muted" style="margin:0" translate="no">© <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>':''):'')}
+    ${MOB.ctx==='soup'?spZones(x[0],SP_EX[x[0]]&&SP_EX[x[0]][2]==='h'&&!/^tenu-/.test(x[0])):''}
     <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
     <p class="mob-txt">${esc(x[5])}</p>
     ${x[9]?`<p class="small muted" style="margin:0"><b>Pourquoi :</b> ${esc(x[9])}</p>`:''}
-    <div class="exerr"><b>Point clé</b><span>${esc(x[6])}</span></div>
+    ${x[6]?`<div class="exerr"><b>Point clé</b><span>${esc(x[6])}</span></div>`:''}
     <div class="row mob-ctl"><button class="btn" data-act="mob-prev"${MOB.i?'':' disabled'}>‹ Précédent</button>${t
       ?`<button class="btn lime" data-act="mob-run">${MOB.run?'Pause':MOB.left<t?'Reprendre':'Démarrer'}</button><button class="btn" data-act="mob-next">Suivant ›</button>`
       :`<button class="btn lime" data-act="mob-next">Fait →</button>`}</div>
@@ -4749,21 +4898,10 @@ function fExerciseInsight(){
     .filter(s=>s.id!==cur.id&&s.date<=cur.date)
     .slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0)):[];
   if(!previous.length)return null;
-  // Ne jamais comparer un e1RM (séries avec charge) à un simple nombre de répétitions.
-  const score=sets=>{
-    const loaded=sets.filter(x=>(x.kg||0)>0&&x.reps>0);
-    if(loaded.length)return {value:Math.max(...loaded.map(x=>e1rm(x.kg,x.reps))),metric:'load'};
-    const reps=sets.filter(x=>x.reps>0).map(x=>x.reps);
-    return reps.length?{value:Math.max(...reps),metric:'reps'}:null;
-  };
-  const current=score(done), last=score(previous[previous.length-1].sets||[]);
-  const before=previous.length>1?score(previous[previous.length-2].sets||[]):null;
-  // Si le type de mesure change (ex. poids ajouté), on attend une séance comparable.
-  if(!current||!last||current.metric!==last.metric)return null;
-  const comparableBefore=before&&before.metric===current.metric?before.value:null;
-  const change=(current.value-last.value)/last.value;
-  const repeatedDrop=comparableBefore>0&&last.value<comparableBefore*.97&&current.value<last.value*.97;
-  if(change>=.025)return {type:'progress',key:'progress',name:e.nom};
+  // Compare les séries déjà faites aux mêmes séries de la fois d'avant ; jamais une charge à un simple nombre de répétitions.
+  const last=previous[previous.length-1].sets, change=evolution(last,done); if(change===null)return null;
+  const avant=previous.length>1?evolution(previous[previous.length-2].sets,last):null, repeatedDrop=avant!==null&&avant<-.03&&change<-.03;
+  if(change>1e-6)return {type:'progress',key:'progress',name:e.nom};
   if(repeatedDrop)return {type:'trend',key:'trend',name:e.nom};
   if(change<=-.05)return {type:'variation',key:'variation',name:e.nom};
   if(Math.abs(change)<.025)return {type:'stable',key:'stable',name:e.nom};
@@ -4939,7 +5077,7 @@ const SP_EX={
 'fente-debout':['Fente debout','Fléchisseurs de hanche (psoas)','h','',1,"Debout, un grand pas en arrière, talon arrière décollé : plie les deux genoux et pousse doucement le bassin vers l'avant.","Serre le fessier de la jambe arrière et rentre un peu le ventre, sans cambrer.","Étire l'avant de la hanche sans poser le genou au sol.",'','rd1-crescent-lunge'],
 'fente-rotation':['Fente avec rotation','Hanches et haut du dos','r','5 par côté',1,"En grande fente, pose les deux mains au sol à l'intérieur du pied avant, puis ouvre le bras du côté de la jambe avant vers le ciel en suivant la main des yeux.","Jambe arrière tendue, mouvement lent. Revient au centre entre chaque ouverture.","Ouvre la hanche, l'aine et le haut du dos en un seul mouvement : un classique des sports de combat.",'genou','rd-worlds-greatest-stretch'],
 'demi-ecart':['Demi grand écart','Ischio-jambiers','h','',1,"Depuis la fente basse, recule le bassin au-dessus du genou arrière et tends la jambe avant, pointe de pied vers toi.","Dos long, mains au sol de chaque côté du pied avant : penche-toi depuis les hanches.","Étire l'arrière de la cuisse, l'autre clé du grand écart antéro-postérieur.",'genou','rd-low-lunge-to-half-split'],
-'ecart-progressif':['Grand écart progressif','Ischios, psoas et quadriceps','h','',1,"Depuis la fente, glisse doucement vers le grand écart antéro-postérieur, mains au sol de chaque côté, et arrête-toi au premier vrai étirement.","Bassin face à l'avant, jambe arrière droite. Garde le poids dans les mains pour contrôler la descente.","La posture objectif, travaillée à ta hauteur du jour, sans jamais forcer.",'genou hanche',''],
+'ecart-progressif':['Grand écart progressif','Ischios, psoas et quadriceps','h','',1,"Depuis la fente, glisse doucement vers le grand écart antéro-postérieur, mains au sol de chaque côté, et arrête-toi au premier vrai étirement.","Bassin face à l'avant, jambe arrière droite. Garde le poids dans les mains pour contrôler la descente.","La posture objectif, travaillée à ta hauteur du jour, sans jamais forcer.",'genou hanche','rd1-grand-ecart-depart'],
 'quadri-4pattes':['Quadriceps à quatre pattes','Quadriceps et hanche','h','',1,"À quatre pattes, lève un pied et attrape-le avec la main du même côté : rapproche doucement le talon des fesses.","Ventre légèrement rentré, sans cambrer. Si tu n'attrapes pas le pied, tiens simplement le genou plié.","Étire le quadriceps et l'avant de la hanche, ce qui retient souvent la jambe arrière du grand écart.",'genou',''],
 'quadri-debout':['Quadriceps debout','Quadriceps et hanche','h','',1,"Debout, attrape un pied derrière toi et rapproche le talon des fesses, genoux côte à côte.","Fixe un point devant toi pour l'équilibre et serre le fessier. L'autre bras peut rester tendu sur le côté.","La version debout de l'étirement du quadriceps, faisable partout.",'genou','rd1-standing-quad-stretch'],
 'ischios-mains':['Ischios allongé','Ischio-jambiers','h','',1,"Allongé sur le dos, un pied au sol, attrape l'autre cuisse à deux mains et tends doucement la jambe vers le ciel.","Bas du dos au sol. Plie un peu le genou si ça tire derrière le genou plutôt que dans la cuisse.","Étire l'arrière de la cuisse sans charger le dos : le point de départ le plus sûr.",'','rd1-banded-hamstring-stretch'],
@@ -4949,7 +5087,7 @@ const SP_EX={
 'releves-actifs':['Levés de jambe actifs','Ischio-jambiers','r','10 par côté',1,"Allongé sur le dos, monte une jambe tendue le plus haut possible sans l'aider avec les mains, puis redescends lentement.","Pointe de pied vers toi, l'autre jambe reste plaquée au sol.","Souplesse active : tes muscles apprennent à utiliser l'amplitude gagnée.",'',''],
 'releve-avant':['Levé de jambe avant','Ischio-jambiers','r','8 par côté',1,"Debout, monte lentement une jambe tendue devant toi le plus haut possible, tiens 2 s, puis redescends sans la laisser tomber.","Buste droit, sans élan. Fixe un point devant toi pour l'équilibre.","La version debout des levés de jambe : de la souplesse que tu contrôles.",'hanche','rd1-releve-avant'],
 'contracte-relache':['Contracté-relâché','Ischio-jambiers','r','3 cycles par côté',1,"Allongé, tiens ta cuisse à deux mains, jambe tendue vers le ciel : pousse la jambe contre tes mains 5 s sans bouger, relâche, puis gagne un peu d'amplitude. Fais 3 cycles.","Pousse à environ 30 % de ta force, jamais à fond.","Cette méthode aide le système nerveux à accepter plus d'amplitude.",'','rd1-banded-hamstring-stretch'],
-'contracte-debout':['Contracté-relâché debout','Ischio-jambiers','r','3 cycles par côté',1,"Debout, talon devant toi, jambe tendue, penché depuis les hanches : appuie le talon dans le sol 5 s sans bouger, relâche, puis penche-toi un peu plus. Fais 3 cycles.","Appuie à environ 30 % de ta force, dos long.","La même méthode que la version au sol, sans t'allonger.",'dos',''],
+'contracte-debout':['Contracté-relâché debout','Ischio-jambiers','r','3 cycles par côté',1,"Debout, talon devant toi, jambe tendue, penché depuis les hanches : appuie le talon dans le sol 5 s sans bouger, relâche, puis penche-toi un peu plus. Fais 3 cycles.","Appuie à environ 30 % de ta force, dos long.","La même méthode que la version au sol, sans t'allonger.",'dos','rd1-pyramid-pose'],
 'pigeon':['Pigeon','Fessiers et rotateurs de hanche','h','',1,"Depuis quatre pattes, ramène un genou derrière le poignet du même côté, tibia en diagonale, jambe arrière tendue : descends doucement le buste.","Si le genou tire, rapproche le pied du bassin ou fais plutôt le chiffre 4.","Ouvre les fessiers et les rotateurs de hanche, utiles pour le squat et les kicks.",'genou hanche','rd1-pigeon-stretch'],
 'chiffre-4':['Chiffre 4 allongé','Fessiers et rotateurs de hanche','h','',1,"Allongé sur le dos, pose une cheville sur le genou opposé et tire la cuisse du dessous vers toi.","Tête et épaules au sol ; pousse doucement le genou croisé vers l'extérieur.","La version douce du pigeon, sans pression sur le genou.",'','rd1-banded-figure-4-stretch'],
 'chiffre4-debout':['Chiffre 4 debout','Fessiers','h','',1,"Debout, pose une cheville sur le genou opposé, puis plie la jambe d'appui comme pour t'asseoir, buste penché vers l'avant.","Mains jointes devant la poitrine, regard fixe. Descends moins si tu perds l'équilibre.","Étire les fessiers sans t'asseoir au sol, et travaille l'équilibre en prime.",'genou',''],
@@ -4977,9 +5115,16 @@ const SP_EX={
 'balancements':['Balancements de jambes','Hanches','r','10 avant + 10 côté, par jambe',1,"Debout, balance une jambe d'avant en arrière, puis de gauche à droite devant toi.","Amplitude progressive, buste stable. Fixe un point devant toi ; réduis l'amplitude si tu perds l'équilibre.","Prépare l'amplitude en mouvement, comme un kick contrôlé.",'','rd-leg-swing-front-to-back'],
 'leve-lateral':['Levé de jambe latéral','Hanches','r','8 par côté',1,"Debout, monte la jambe tendue sur le côté le plus haut possible, tiens 2 s, redescends lentement.","Buste droit, pointe du pied vers l'avant. Fixe un point devant toi pour l'équilibre.","Développe la force dans l'amplitude : c'est ce qui donne des kicks hauts.",'hanche','rd-standing-hip-abduction'],
 'arme-kick':['Armé de kick tenu','Hanches','r','5 par côté',1,"Monte le genou en position d'armé de kick latéral, tends lentement la jambe, tiens 3 s, replie.","Contrôle sur toute la durée, sans élan. Garde la garde haute pour l'équilibre.","Renforce la hanche dans la position exacte du kick.",'genou hanche',''],
+'tete-rotation':['Rotations de la tête','Cou','r','30 s',0,"Debout, dos droit : tourne lentement la tête vers la droite, reviens au centre, puis vers la gauche.","Mouvement lent et sans forcer. Évite les cercles complets, surtout vers l'arrière.","Réveille le cou en douceur.",'','rd1-rotation-tete'],
+'balance-avant':['Levées de jambe avant-arrière','Hanches','r','1 min par côté',1,"Debout, balance une jambe tendue vers l'avant puis vers l'arrière. Commence bas et monte un peu plus à chaque passage.","Dos droit, sans à-coup. Fixe un point devant toi ; réduis l'amplitude si tu perds l'équilibre.","Habitue tes hanches à monter haut : la base du kick de face.",'hanche','rd-leg-swing-front-to-back'],
+'balance-cote':['Levées de jambe sur le côté','Hanches','r','1 min par côté',1,"Debout, balance une jambe tendue sur le côté, puis ramène-la devant l'autre. Commence bas et monte petit à petit.","Laisse pivoter le pied d'appui comme pour un vrai kick : ça libère la hanche.","Habitue tes hanches à monter haut sur le côté : la base du high kick.",'hanche','rd-lateral-leg-swing'],
+'tenu-avant':['Jambe levée devant, tenue','Hanches','h','',1,"Debout, monte une jambe tendue devant toi, sans élan, et tiens-la aussi haut que tu peux.","Buste droit. Si elle redescend, replie, souffle et remonte.","De la force en position étirée : ta jambe monte par le muscle, pas par l'élan.",'hanche','rd1-releve-avant'],
+'tenu-cote':['Jambe levée sur le côté, tenue','Hanches','h','',1,"Debout, monte une jambe tendue sur le côté, sans élan, et tiens-la aussi haut que tu peux.","Ne penche pas trop le buste. Fixe un point devant toi pour l'équilibre.","Renforce la hanche dans l'amplitude du high kick.",'hanche','rd-standing-hip-abduction'],
+'ecart-lateral-bas':['Écart latéral, une jambe pliée','Adducteurs','h','',1,"Pieds très écartés, descends sur une jambe pliée et garde l'autre tendue sur le côté. Pose les mains au sol devant toi.","Dos long, talon de la jambe pliée au sol. Remonte un peu si le genou tire.","Étire l'intérieur de la cuisse tendue, une jambe à la fois.",'genou','rd1-ecart-lateral-bas'],
+'mains-entrelacees':['Mains derrière le dos','Poitrine et épaules','h','',0,"Debout, croise les doigts derrière le dos, tends les bras et éloigne doucement les mains du corps, vers le bas et l'arrière.","Ouvre la poitrine sans cambrer le bas du dos.","Ouvre la poitrine et l'avant des épaules, utile après le développé couché.",'epaule','rd1-mains-derriere'],
 };
 /* Version « debout uniquement » (dehors, sol mouillé…) : chaque mouvement au sol a son équivalent debout. */
-const SP_DEBOUT={'papillon':'fente-laterale','adducteurs-cote':'fente-laterale','grenouille':'ecart-debout','ecart-assis':'ecart-debout','fente-basse':'fente-debout','demi-ecart':'ischios-debout','ecart-progressif':'fente-debout','quadri-4pattes':'quadri-debout','ischios-mains':'ischios-debout','pince-assise':'pince-debout','releves-actifs':'releve-avant','contracte-relache':'contracte-debout','pigeon':'chiffre4-debout','chiffre-4':'chiffre4-debout','bras-cactus':'ouverture-bras','chat-vache':'chat-vache-debout','genoux-poitrine':'dos-rond','torsion-sol':'rotation-debout','sphinx':'extension-debout','enfant':'dorsaux-debout'};
+const SP_DEBOUT={'ecart-lateral-bas':'fente-laterale','papillon':'fente-laterale','adducteurs-cote':'fente-laterale','grenouille':'ecart-debout','ecart-assis':'ecart-debout','fente-basse':'fente-debout','demi-ecart':'ischios-debout','ecart-progressif':'fente-debout','quadri-4pattes':'quadri-debout','ischios-mains':'ischios-debout','pince-assise':'pince-debout','releves-actifs':'releve-avant','contracte-relache':'contracte-debout','pigeon':'chiffre4-debout','chiffre-4':'chiffre4-debout','bras-cactus':'ouverture-bras','chat-vache':'chat-vache-debout','genoux-poitrine':'dos-rond','torsion-sol':'rotation-debout','sphinx':'extension-debout','enfant':'dorsaux-debout'};
 /* t: [test, unité, sens du progrès (-1 = plus bas c'est mieux), comment le faire] ; ph: exercices des phases 1, 2, 3 ; c: explications */
 const SP_OBJ={
 facial:{n:'Grand écart facial',d:'Jambes écartées sur les côtés',
@@ -5016,8 +5161,20 @@ kicks:{n:'Kicks hauts',d:'MMA, boxe pieds-poings, arts martiaux',
   t:['Hauteur du pied en levé de jambe latéral','cm',1,"Debout sans prendre appui, lève lentement une jambe tendue sur le côté, sans élan ni basculer le buste. Mesure la hauteur atteinte par ton pied depuis le sol."],
   ph:[['balancements','papillon','fente-basse','ischios-mains','chiffre-4'],['balancements','cosaque','demi-ecart','pigeon','leve-lateral'],['balancements','fente-rotation','cosaque','leve-lateral','arme-kick']],
   c:["Un kick haut demande de la souplesse (adducteurs, ischios, fessiers), mais surtout de la force dans l'amplitude : savoir monter et tenir la jambe haut, pas seulement y arriver avec l'élan.","C'est pour ça que le programme mélange étirements et exercices actifs (levés de jambe, armé tenu), qui apprennent à tes muscles à travailler en position étirée.","Garde les grands balancements pour l'échauffement, et les étirements longs pour après l'entraînement ou une séance à part."],
-  delai:"Compte plusieurs mois pour gagner nettement en hauteur. La souplesse active progresse moins vite que la passive, mais c'est elle qui sert en combat."}
+  delai:"Compte plusieurs mois pour gagner nettement en hauteur. La souplesse active progresse moins vite que la passive, mais c'est elle qui sert en combat."},
+routine:{n:'Grands écarts et high kick',d:'Routine fixe de 30 min · hanches, dos et épaules',
+  t:null, ph:null,
+  /* [bloc, exercice, secondes par côté] : toujours le même ordre */
+  fixe:[['Échauffement','moulinets',30],['Échauffement','tete-rotation',30],['Échauffement','balance-avant',60],['Échauffement','balance-cote',60],
+    ['Grand écart avant','fente-basse',60],['Grand écart avant','contracte-debout',60],['Grand écart avant','ecart-progressif',60],['Grand écart avant','ecart-progressif',60],
+    ['Force pour le high kick','tenu-avant',30],['Force pour le high kick','tenu-cote',30],
+    ['Grand écart facial','grenouille',60],['Grand écart facial','ecart-assis',60],['Grand écart facial','grenouille',60],['Grand écart facial','ecart-assis',60],['Grand écart facial','ecart-lateral-bas',60],['Grand écart facial','papillon',60],
+    ['Dos et épaules','chat-vache',60],['Dos et épaules','enfant',60],['Dos et épaules','bras-croise',60],['Dos et épaules','mains-entrelacees',60]],
+  c:["Cette routine travaille les deux grands écarts, le dos et les épaules, avec 1 minute par exercice et par côté. L'ordre ne change pas : tu l'apprends vite et tu peux mesurer tes progrès.","Les levées de jambe et les jambes tenues servent au high kick : l'élan ouvre l'amplitude, la force t'apprend à la contrôler.","Fais-la après la muscu ou à part, pas juste avant une grosse séance. Le lendemain des jambes, va plus doucement.","Garde les contractions des ischios pour 3 séances par semaine. Les autres jours, étire-toi simplement."],
+  delai:"Compte plusieurs mois pour des progrès nets. Un grand écart complet peut demander plus d'un an, et l'anatomie des hanches joue beaucoup, surtout pour le facial."}
 };
+SP_OBJ.routine.t=SP_OBJ.antero.t; // même test : les mesures déjà faites sont gardées
+SP_OBJ.routine.ph=[0,1,2].map(()=>[...new Set(SP_OBJ.routine.fixe.map(x=>x[1]))]);
 const SP_ZONES=[['genou','Genoux'],['dos','Dos'],['epaule','Épaules'],['hanche','Hanches']];
 const SP_NIV={deb:'Raide',int:'Moyenne',av:'Déjà souple'};
 const SP_PH=['fondations','progression','approfondissement'];
@@ -5047,6 +5204,7 @@ const SP_MUS={
 'sphinx':['Abdominaux','Lombaires'],'extension-debout':['Dos','Abdominaux,Pectoraux'],'enfant':['Dos,Lombaires','Fessiers,Épaules'],'menton-rentre':['Cou','Trapèzes'],
 'balancements':['Ischios,Avant de la hanche','Adducteurs,Fessiers'],'leve-lateral':['Fessiers','Adducteurs'],'arme-kick':['Fessiers,Avant de la hanche','Quadriceps,Adducteurs'],
 'montees-genoux':['Avant de la hanche,Quadriceps','Mollets,Abdominaux'],'cercles-bras':['Épaules','Trapèzes'],'rotations-bassin':['Avant de la hanche,Fessiers','Lombaires']};
+Object.assign(SP_MUS,{'tete-rotation':['Cou','Trapèzes'],'balance-avant':['Ischios,Avant de la hanche','Fessiers'],'balance-cote':['Adducteurs,Fessiers',''],'tenu-avant':['Avant de la hanche,Quadriceps','Abdominaux'],'tenu-cote':['Fessiers','Adducteurs'],'ecart-lateral-bas':['Adducteurs','Ischios,Fessiers'],'mains-entrelacees':['Pectoraux,Épaules','']});
 const spMus=id=>(SP_MUS[id]||['','']).map(x=>x?x.split(','):[]);
 function spPts(ids){ const g={}; ids.forEach(id=>{ const[a,b]=spMus(id); a.forEach(m=>g[m]=10); b.forEach(m=>{ if(!g[m])g[m]=1 }) }); return g }
 const spMini=id=>SP_MUS[id]?`<div class="sp-mini">${smFig('f',spPts([id]),{soup:1,mini:1})}${smFig('b',spPts([id]),{soup:1,mini:1})}</div>`:'';
@@ -5062,7 +5220,31 @@ const spWeeks=p=>({deb:12,int:10,av:8}[p.niv]||10)+(p.age>=50?2:0);
 const spWeek=p=>Math.max(0,Math.floor((toDate(today())-toDate(p.debut))/864e5/7));
 function spPhase(p){ const L=spWeeks(p), w=Math.min(spWeek(p),L-1); return w<L/3?0:w<2*L/3?1:2 }
 const spHold=(p,ph)=>[30,40,50][ph]+(p.age>=50?10:0);
+/* Routine fixe : retire les zones sensibles, adapte à l'âge et au « debout uniquement », sans dépasser 2 fois le même exercice */
+function spFixe(p){
+  const z=p.zones||[], n={};
+  return SP_OBJ[p.obj].fixe.map(([b,id,sec])=>{ if(p.age>=60&&id==='contracte-debout')id='ischios-debout'; return [b,p.debout&&SP_DEBOUT[id]||id,sec] })
+    .filter(([,id])=>{ const e=SP_EX[id]; if(!e||(e[8]&&e[8].split(' ').some(x=>z.includes(x))))return false; n[id]=(n[id]||0)+1; return n[id]<=2 });
+}
+function spFixeItems(p){
+  const l=[]; let prec=null;
+  spFixe(p).forEach(([b,id,sec])=>{ const e=SP_EX[id];
+    (e[4]?['gauche','droit']:['']).forEach(c=>{
+      const it=[id,e[0]+(c?' · côté '+c:''),b,sec+' s',sec,e[5],e[6],e[9]||'',sec,e[7]];
+      if(prec){ const t=c==='droit'?5:8; l.push(['pause',it[1],'Ensuite',t+' s',t,'Prépare la position.','',it[7],t,'']) }
+      l.push(it); prec=it }) });
+  return l;
+}
+const spSec=x=>x%60?x+' s':x/60+' min';
+function spFixeListe(p){
+  const f=spFixe(p); let h='', bloc='', k=0; const vus=new Set();
+  f.forEach(([b,id,sec])=>{ const cle=b+id; if(vus.has(cle))return; vus.add(cle); const e=SP_EX[id], n=f.filter(x=>x[0]===b&&x[1]===id).length;
+    if(b!==bloc){ bloc=b; h+=`<div class="eyebrow" style="margin-top:${k?10:0}px">${esc(b)}</div>` }
+    h+=`<div class="item"><span class="badge">${++k}</span><div class="tx"><b>${esc(e[0])}</b><span><span>${n>1?n+' × ':''}${spSec(sec)}</span>${e[4]?' <span>par côté</span>':''}</span><span class="small muted">${esc(e[7])}</span></div>${spMini(id)}</div>` });
+  return h;
+}
 function spIds(p){
+  if(SP_OBJ[p.obj].fixe)return [...new Set(spFixe(p).map(x=>x[1]))];
   const o=SP_OBJ[p.obj], z=p.zones||[];
   const ok=id=>{ const e=SP_EX[id]; if(!e)return false; if(/^contracte/.test(id)&&p.age>=60)return false; return !(e[8]&&e[8].split(' ').some(x=>z.includes(x))) };
   // Debout uniquement : chaque mouvement au sol est remplacé par son équivalent debout.
@@ -5077,6 +5259,7 @@ function spIds(p){
   return rotated.slice(0,Math.min(4,rotated.length));
 }
 function spItems(p){
+  if(SP_OBJ[p.obj].fixe)return spFixeItems(p);
   const ph=spPhase(p), out=[], z=p.zones||[];
   const warm=[['montees-genoux',45],['cercles-bras',30],['rotations-bassin',30],[p.debout?'chat-vache-debout':'chat-vache',30]];
   const warmZones={'montees-genoux':'genou','cercles-bras':'epaule','rotations-bassin':'hanche','chat-vache':'dos','chat-vache-debout':'dos'};
@@ -5115,11 +5298,12 @@ function spItems(p){
 const spMin=p=>Math.max(5,Math.round(spItems(p).reduce((a,x)=>a+x[8],0)/60));
 function spWeekDone(p){ const a=addDays(toDate(p.debut),7*spWeek(p)), b=addDays(a,7); return (p.fait||[]).filter(d=>{ const x=toDate(d); return x>=a&&x<b }).length }
 function spAdapt(p){
-  const L=spWeeks(p), out=[], z=(p.zones||[]).map(k=>(SP_ZONES.find(x=>x[0]===k)||[0,k])[1].toLowerCase());
-  out.push(p.age>=50?`À ${p.age} ans, ton programme dure 2 semaines de plus et les postures sont tenues 10 s de plus, sans forcer : on progresse à tout âge, mais les tissus ont besoin de plus de temps pour s'adapter.`
+  const fixe=!!SP_OBJ[p.obj].fixe, L=spWeeks(p), out=[], z=(p.zones||[]).map(k=>(SP_ZONES.find(x=>x[0]===k)||[0,k])[1].toLowerCase());
+  if(!fixe)out.push(p.age>=50?`À ${p.age} ans, ton programme dure 2 semaines de plus et les postures sont tenues 10 s de plus, sans forcer : on progresse à tout âge, mais les tissus ont besoin de plus de temps pour s'adapter.`
     :`À ${p.age} ans, ton corps s'adapte vite, mais la souplesse se construit quand même sur des mois : la régularité compte plus que l'intensité.`);
+  else out.push('Mêmes exercices et mêmes durées à chaque séance : c’est l’amplitude qui progresse, pas le temps.');
   if(p.age>=60)out.push("La méthode contracté-relâché est retirée : on garde des étirements doux et progressifs.");
-  out.push(`Souplesse de départ « ${SP_NIV[p.niv]} » : programme de ${L} semaines en 3 phases (fondations, progression, approfondissement). Les postures passent de ${spHold(p,0)} à ${spHold(p,2)} s.`);
+  if(!fixe)out.push(`Souplesse de départ « ${SP_NIV[p.niv]} » : programme de ${L} semaines en 3 phases (fondations, progression, approfondissement). Les postures passent de ${spHold(p,0)} à ${spHold(p,2)} s.`);
   out.push(`${p.jours} séances par semaine : assez pour progresser, avec des jours de repos pour récupérer.`);
   if(z.length)out.push(`Zones sensibles (${z.join(', ')}) : les exercices qui les sollicitent sont retirés. Si une douleur persiste, demande l'avis d'un médecin ou d'un kiné.`);
   return out;
@@ -5132,9 +5316,9 @@ function spGrab(){ spDraft(); const a=$('#sp-age'), t=$('#sp-test'); if(a)S.spd.
 function spCreate(){
   spGrab(); const d=S.spd, age=Math.round(num(d.age));
   if(!(age>=10&&age<=100)){ toast('Indique ton âge (entre 10 et 100 ans).'); const a=$('#sp-age'); if(a)a.focus(); return }
-  const old=R.reg.soup, same=S.spEdit&&old&&old.obj===d.obj, tv=num(d.test);
+  const old=R.reg.soup, same=S.spEdit&&old&&old.obj===d.obj, tv=num(d.test), memeTest=old&&SP_OBJ[old.obj]&&SP_OBJ[old.obj].t===SP_OBJ[d.obj].t;
   const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debout:d.debout===true})
-    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debout:d.debout===true,debut:today(),tests:[],fait:[]};
+    :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debout:d.debout===true,debut:today(),tests:memeTest?(old.tests||[]).slice():[],fait:[]};
   if(isFinite(tv))p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v:tv}]);
   R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
   toast(same?'Programme mis à jour.':'Ton programme de souplesse est prêt.');
@@ -5156,13 +5340,13 @@ function spSetup(){
   <div class="card"><div><h2>2. Toi</h2><p class="sub">Pour adapter la durée, l'intensité et les exercices</p></div>
     <label class="fld"><span>Ton âge</span><input type="number" inputmode="numeric" id="sp-age" min="10" max="100" value="${esc(d.age)}" placeholder="Ex. 35"></label>
     <div class="fld"><span>Ta souplesse aujourd'hui</span><div class="seg">${Object.entries(SP_NIV).map(([k,l])=>`<button type="button" data-act="sp-niv" data-v="${k}" aria-pressed="${d.niv===k}">${l}</button>`).join('')}</div></div>
-    <div class="fld"><span>Séances par semaine (10 à 15 min)</span><div class="seg">${[2,3,4].map(n=>`<button type="button" data-act="sp-jours" data-v="${n}" aria-pressed="${d.jours===n}">${n}</button>`).join('')}</div></div>
+    <div class="fld"><span>${o.fixe?'Séances par semaine (30 min)':'Séances par semaine (10 à 15 min)'}</span><div class="seg">${(o.fixe?[3,4,5]:[2,3,4]).map(n=>`<button type="button" data-act="sp-jours" data-v="${n}" aria-pressed="${d.jours===n}">${n}</button>`).join('')}</div></div>
     <div class="fld"><span>Zones sensibles (facultatif)</span><div class="seg">${SP_ZONES.map(([k,l])=>`<button type="button" data-act="sp-zone" data-v="${k}" aria-pressed="${d.zones.includes(k)}">${l}</button>`).join('')}</div></div>
     <p class="small muted" style="margin:0">Les exercices qui sollicitent une zone sensible sont retirés du programme. En cas de douleur ou de blessure, demande d'abord l'avis d'un médecin ou d'un kiné.</p>
     <div class="fld"><span>Où pratiques-tu ?</span><div class="seg"><button type="button" data-act="sp-lieu" data-v="0" aria-pressed="${d.debout!==true}">Partout, au sol possible</button><button type="button" data-act="sp-lieu" data-v="1" aria-pressed="${d.debout===true}">Debout uniquement</button></div><span class="small muted">Aucun matériel n'est jamais nécessaire. « Debout uniquement » remplace les mouvements assis ou allongés par leur version debout : pratique dehors ou sur un sol mouillé.</span></div></div>
-  <div class="card"><div><h2>3. Ta préférence de séance</h2><p class="sub">Tu pourras changer ce choix quand tu veux.</p></div>
-    <div class="list">${[['auto','Laisse FERRO choisir','Un équilibre entre routine et variété, selon les semaines.'],['routine','Routine évolutive','Les mêmes exercices de base, avec une progression graduelle.'],['varie','Séances variées','Des exercices qui changent au fil des entraînements.']].map(([k,n,dsc])=>`<button type="button" class="item tabadd" data-act="sp-mode" data-v="${k}" aria-pressed="${(d.mode||'auto')===k}"><div class="tx"><b>${n}</b><span>${dsc}</span></div></button>`).join('')}</div></div>
-  <div class="card"><div><h2>4. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
+  ${o.fixe?'':`<div class="card"><div><h2>3. Ta préférence de séance</h2><p class="sub">Tu pourras changer ce choix quand tu veux.</p></div>
+    <div class="list">${[['auto','Laisse FERRO choisir','Un équilibre entre routine et variété, selon les semaines.'],['routine','Routine évolutive','Les mêmes exercices de base, avec une progression graduelle.'],['varie','Séances variées','Des exercices qui changent au fil des entraînements.']].map(([k,n,dsc])=>`<button type="button" class="item tabadd" data-act="sp-mode" data-v="${k}" aria-pressed="${(d.mode||'auto')===k}"><div class="tx"><b>${n}</b><span>${dsc}</span></div></button>`).join('')}</div></div>`}
+  <div class="card"><div><h2>${o.fixe?3:4}. Ton point de départ</h2><p class="sub">${esc(o.t[0])} (${o.t[1]})</p></div><p class="small muted" style="margin:0">${esc(o.t[3])}</p>
     <label class="fld"><span>Résultat (${o.t[1]}), facultatif</span><input type="number" inputmode="decimal" id="sp-test" step="0.5" min="0" value="${esc(d.test)}"></label>
     <p class="small muted" style="margin:0">Tu pourras faire le test plus tard. Échauffe-toi quelques minutes avant, et ne force jamais pour gagner un centimètre.</p></div>
   <div class="row"><button class="btn lime" data-act="sp-create">${S.spEdit?'Enregistrer':'Créer mon programme'}</button>${S.spEdit?'<button class="btn" data-act="sp-cancel">Annuler</button>':''}</div>
@@ -5201,14 +5385,14 @@ function spMain(p){
   const flexKey='flex|'+p.obj+'|'+(fin?'fin':idle>=7?'retour':done>=p.jours?'semaine':!last?'debut':auj?'fait':'jour')+'|'+w;
   const say=fSay(fin?'explain':idle>=7?'retour':done>=p.jours?'repos':!last?'explain':auj?'repos':'souplesse',fCoachPick(flexKey,flexLines));
   return `<div class="card"><div><div class="eyebrow">Objectif souplesse</div><h2 style="font-size:20px;margin-top:2px">${esc(o.n)}</h2>
-      <p class="sub">${fin?`Programme de ${L} semaines terminé`:`Semaine ${w+1} sur ${L} · phase ${ph+1} : ${SP_PH[ph]}`}</p></div>
+      <p class="sub">${fin?`Programme de ${L} semaines terminé`:o.fixe?`<span>Semaine</span> ${w+1} · <span>routine fixe</span>`:`Semaine ${w+1} sur ${L} · phase ${ph+1} : ${SP_PH[ph]}`}</p></div>
     ${say}
     <div class="sp-dots">${Array.from({length:p.jours},(_,k)=>`<i class="${k<done?'on':''}"></i>`).join('')}<span class="small muted">${Math.min(done,p.jours)} / ${p.jours} séances cette semaine${auj?' · séance du jour faite ✓':''}</span></div>
     <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}${noMatch?'<button class="btn lime" data-act="sp-edit">Adapter mes réglages</button>':`<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button>`}</div></div>
   ${noMatch?'':spCarte(ids)}
-  <div class="card"><div><h2>Au programme</h2><p class="sub">Échauffement (${warmCount} mouvements adaptés), puis ${ids.length} exercices</p></div>
+  <div class="card"><div><h2>Au programme</h2><p class="sub">${o.fixe?'Enchaînement automatique : tu poses le téléphone et tu suis.':`Échauffement (${warmCount} mouvements adaptés), puis ${ids.length} exercices`}</p></div>
     ${noMatch?'<p class="small muted">Aucun exercice ne correspond aux réglages actuels. Pour respecter tes précautions, ajuste ton objectif ou tes zones sensibles avant de lancer une séance.</p>':''}
-    <div class="list">${ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div>${spMini(i)}</div>` }).join('')}</div>
+    <div class="list">${o.fixe?spFixeListe(p):ids.map((i,k)=>{ const e=SP_EX[i]; return `<div class="item"><span class="badge">${k+1}</span><div class="tx"><b>${esc(e[0])}</b><span>${e[2]==='h'?hold+' s'+(e[4]?' par côté':''):esc(e[3])} · ${esc(e[1])}</span><span class="small muted">${esc(e[7])}</span></div>${spMini(i)}</div>` }).join('')}</div>
     ${rem>0?`<p class="small muted" style="margin:0">${rem} exercice${rem>1?'s':''} retiré${rem>1?'s':''} pour s'adapter à ton âge ou à tes zones sensibles.</p>`:''}</div>
   ${spProg(p,o)}
   <div class="card"><div><h2>Comprendre</h2></div>${fSay('explain',"Je t'explique ce qui se passe dans ton corps, pour que tu saches pourquoi tu fais chaque exercice.")}
@@ -5360,7 +5544,7 @@ function smAddExo(n0){
   cur.exos.push({nom,series:newRows(nom,pt?pt.series:0,pt?pt.reps:0,pt?pt.kg:0)}); saveCur(); toast('Ajouté à ta séance du jour.');
 }
 /* Cartes repliables (Poids & mensurations, Paramètres) : flèche en haut à droite, choix retenu */
-const SM_FOLD_DEF={corps:{'Nouvelle mesure':1,'Relevés':1},reglages:'all'};
+const SM_FOLD_DEF={nutrition:{'Comprendre':1,'Une portion, c\'est quoi ?':1},corps:{'Nouvelle mesure':1,'Relevés':1},reglages:'all'};
 function smFold(root,scope){
   if(!root)return; const st=R.reg.fold||{};
   root.querySelectorAll(':scope > .card').forEach(card=>{
@@ -5378,6 +5562,80 @@ function smFold(root,scope){
   renderAccueil=function(){ _a(); smFold($('#tab-accueil'),'accueil') };
   renderCorps=function(){ _c(); smFold($('#tab-corps'),'corps') };
   renderReglages=function(){ _r(); smFold($('#tab-reglages'),'reglages') }; }
+/* ---------- Nutrition : repères simples, sans calories ni régime ---------- */
+const NU_T=[['muscu','Muscu'],['jambes','Jambes'],['endurance','Endurance'],['intense','Combat et cardio intense'],['souplesse','Souplesse'],['repos','Repos']];
+/* [mot de Ferro, avant, pendant, après] */
+const NU_C={
+muscu:["Séance de muscu : arrive avec un peu d'énergie, et pense aux protéines dans la journée.","Un repas normal 2 à 3 h avant. Si tu as faim, une petite collation 30 à 60 min avant : banane, pain ou compote.","De l'eau, à petites gorgées, quand tu as soif.","Un repas avec une portion de protéines et des féculents, quand tu as faim. Pas besoin de courir : c'est le total de la journée qui compte."],
+jambes:["Séance jambes : c'est souvent celle qui demande le plus d'énergie.","Des féculents au repas d'avant (riz, pâtes, pommes de terre, pain), 2 à 3 h avant. Évite un repas très gras juste avant.","De l'eau. Fais une pause et mange un fruit si tu as la tête qui tourne.","Des protéines et une bonne part de féculents pour refaire tes réserves."],
+endurance:["Sortie d'endurance : les glucides sont ton carburant.","Des féculents 2 à 4 h avant, avec peu de gras et de fibres pour bien digérer.","Moins d'1 h : l'eau suffit. Au-delà : ajoute des glucides, par exemple une ou deux bananes par heure, et bois régulièrement.","Bois à ta soif, puis mange des féculents et une portion de protéines. S'il a fait chaud, un repas un peu salé aide à récupérer."],
+intense:["Combat ou cardio intense : arrive léger, mais pas le ventre vide.","Un repas facile à digérer, terminé environ 3 h avant. Une banane ou du pain 1 h avant si besoin.","De l'eau à chaque pause.","Bois, puis mange des protéines et des féculents. Ne te prive jamais d'eau pour perdre du poids."],
+souplesse:["Séance de souplesse : rien de spécial à prévoir.","Évite juste un gros repas dans l'heure qui précède.","De l'eau si tu as soif.","Mange normalement, à ta faim."],
+repos:["Jour de repos : tes muscles se réparent aussi aujourd'hui.","Garde des protéines à chaque repas, comme les jours de séance.","Bois régulièrement, même sans transpirer.","Des légumes, des fruits et une bonne nuit : la récupération se joue là."]};
+const NU_P=[['100 g de poulet ou de dinde, cuit',0],['120 g de poisson',0],['1 petite boîte de thon',0],['3 œufs',1],['250 g de skyr',1],['300 g de fromage blanc',1],['250 g de lentilles cuites',1],['150 g de tofu ferme',1]];
+const NU_L=[
+['Les protéines',"Elles servent à réparer et à construire le muscle. Une portion à chaque repas marche mieux que tout le soir. Le pain, les pâtes et le riz en apportent aussi un peu."],
+['Les glucides',"C'est le carburant des efforts intenses. Ils ne font pas grossir par eux-mêmes, même le soir : c'est l'ensemble de la journée qui compte."],
+["L'eau","Compte environ 6 à 8 verres par jour, plus quand il fait chaud ou que tu transpires. La soif et des urines claires sont de bons repères."],
+['Les compléments',"Aucun n'est indispensable. La poudre de protéines dépanne quand tu manques de temps. La créatine (3 à 5 g par jour) est la mieux étudiée pour la force ; demande l'avis d'un médecin en cas de maladie des reins ou de traitement."],
+['Le plaisir',"Aucun aliment n'est interdit. Un repas de fête ne gâche pas une semaine, et un repas parfait ne fait pas tout."]];
+const nuKg=()=>{ const l=Object.values(R.mesures||{}).filter(x=>x&&x.poids>0).sort((a,b)=>a.date<b.date?-1:1); return l.length?l[l.length-1].poids:null };
+const nuAge=()=>{ const c=R.reg.coach||{}, p=R.reg.soup||{}, n=R.reg.nut||{}; return n.age||c.age||p.age||null };
+/* Même chiffre que « Mon programme pour les nuls » s'il est rempli ; sinon 1,6 g/kg (1,2 à partir de 60 ans). Jamais plus de 160 g proposés ici. */
+function nuProt(){ const n=R.reg.nut, c=R.reg.coach, kg=nuKg(); if(!n||n.sans||!(n.age>=18)||!kg)return 0;
+  return Math.round(Math.min(160,c&&c.seed&&c.age>=18&&n.age<60?coBesoins(c).prot:Math.round(kg*(n.age>=60?1.2:1.6)/5)*5)) }
+const nuPortions=g=>Math.max(2,Math.min(7,Math.round(g/25)));
+function nuType(){
+  if(S.nuT&&S.nuJ===today())return S.nuT;
+  const j=today(), o=seanceOuverte(), s=o||realSessions().filter(x=>x.date===j).pop(); if(s)return mobGuess(s.nom)==='legs'?'jambes':'muscu';
+  const a=actAll().filter(x=>x&&x.date===j).pop(); if(a)return a.sport==='crossfit'?'intense':'endurance';
+  return R.reg.soup&&(R.reg.soup.fait||[]).includes(j)?'souplesse':'repos';
+}
+function nuJour(){ const n=R.reg.nut; n.log=n.log||{}; return n.log[today()]||{p:0,e:0} }
+function nuTick(k,v){ const n=R.reg.nut; if(!n)return; const x=Object.assign({},nuJour()); x[k]=x[k]===v?v-1:v; n.log[today()]=x;
+  Object.keys(n.log).sort().slice(0,-60).forEach(d=>delete n.log[d]); saveReg(); renderNutrition() }
+const nuRow=(k,nb,val,ic,lab)=>`<div class="nu-row" role="group" aria-label="${lab}">${Array.from({length:nb},(_,i)=>`<button type="button" class="nu-b${i<val?' on':''}" data-act="nu-tick" data-k="${k}" data-v="${i+1}" aria-pressed="${i<val}" aria-label="${lab} ${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></button>`).join('')}</div>`;
+const NU_IP='<path d="M12 3c3.5 0 7 5.5 7 10a7 7 0 0 1-14 0c0-4.5 3.5-10 7-10z"/>', NU_IE='<path d="M6 3h12l-1.5 17a1.5 1.5 0 0 1-1.5 1h-6a1.5 1.5 0 0 1-1.5-1z"/><path d="M6.7 10h10.6"/>';
+function nuSetup(){
+  const n=R.reg.nut||{}, a=nuAge(), kg=nuKg(), sans=S.nuSans!=null?S.nuSans:!!n.sans;
+  return `<div class="card">${fSay('idle',"Ici, pas de régime ni de calories à compter. Je te donne quelques repères simples pour bien récupérer et progresser.")}</div>
+  <div class="card"><div><h2>Pour adapter les repères</h2><p class="sub">Ça reste sur ton téléphone</p></div>
+    <div class="mform"><label class="fld"><span>Ton âge</span><input type="text" inputmode="numeric" id="nu-age" maxlength="3" autocomplete="off" value="${a||''}"></label>
+    <label class="fld"><span>Ton poids (${wU()})</span><input type="text" inputmode="decimal" id="nu-kg" maxlength="5" autocomplete="off" value="${kg?String(wv(kg)).replace('.',','):''}"></label></div>
+    <div class="fld"><span>Affichage</span><div class="seg"><button type="button" data-act="nu-sans" data-v="0" aria-pressed="${!sans}">Avec des repères</button><button type="button" data-act="nu-sans" data-v="1" aria-pressed="${sans}">Sans chiffres</button></div></div>
+    <p class="small muted" style="margin:0">Choisis « Sans chiffres » si tu es enceinte ou si tu allaites, si tu as une maladie des reins, un diabète ou un autre suivi médical, ou si la nourriture est un sujet difficile pour toi. Ton médecin ou un diététicien pourra te donner des repères à toi.</p>
+    <div class="row"><button class="btn lime" data-act="nu-ok">C'est parti</button>${R.reg.nut?'<button class="btn" data-act="nu-annule">Annuler</button>':''}</div></div>`;
+}
+function nuOk(){
+  const age=Math.round(num($('#nu-age').value)), t=$('#nu-kg').value.trim(), kg=t?wIn(num(t)):null, sans=S.nuSans!=null?S.nuSans:!!(R.reg.nut||{}).sans;
+  if(!(age>=10&&age<=100)){ toast('Indique ton âge (entre 10 et 100 ans).'); $('#nu-age').focus(); return }
+  if(t&&!(kg>=25&&kg<=300)){ toast('Une valeur est illisible. Utilise des chiffres, par exemple 78,4.'); $('#nu-kg').focus(); return }
+  if(kg&&Math.abs(kg-(nuKg()||0))>.06){ const d=today(), o=Object.assign({},R.mesures[d],{date:d,poids:Math.round(kg*100)/100}); R.mesures[d]=o; persist('mesures/'+d,o) }
+  R.reg.nut=Object.assign({log:{}},R.reg.nut,{age,sans}); saveReg(); S.nuEdit=false; S.nuSans=null; renderNutrition(); window.scrollTo(0,0);
+}
+function renderNutrition(){
+  const el=$('#tab-nutrition'), n=R.reg.nut; if(!n||S.nuEdit){ el.innerHTML=nuSetup(); return }
+  const t=nuType(), c=NU_C[t], g=nuProt(), chiffres=!n.sans&&n.age>=18, j=nuJour(), np=g?nuPortions(g):0;
+  const bloc=(l,x,i)=>`<div class="item"><span class="badge"><svg viewBox="0 0 24 24" class="nu-i" aria-hidden="true">${i}</svg></span><div class="tx"><b>${l}</b><span>${esc(x)}</span></div></div>`;
+  el.innerHTML=`<div class="card">${fSay(t==='repos'?'repos':t==='souplesse'?'souplesse':t==='endurance'?'course':'muscu',esc(c[0]))}</div>
+  ${chiffres?`<div class="card"><div><h2>Aujourd'hui</h2><p class="sub">Touche pour cocher, sans rien peser</p></div>
+    ${g?`<div><div class="nu-l"><b>Protéines</b><span class="num">~${g} g</span></div>${nuRow('p',np,j.p,NU_IP,'Portion de protéines')}<p class="small muted" style="margin:6px 0 0"><span>1 case = 1 portion, environ 25 g.</span> <span>C'est un repère, pas un minimum à atteindre à tout prix.</span></p></div>`
+      :`<div class="item"><div class="tx"><b>Protéines</b><span>Ajoute ton poids pour avoir ton repère.</span></div><button class="btn sm" data-act="nu-edit">Ajouter</button></div>`}
+    <div><div class="nu-l"><b>Eau</b><span>6 à 8 verres</span></div>${nuRow('e',8,j.e,NU_IE,'Verre d\'eau')}<p class="small muted" style="margin:6px 0 0">1 verre = 25 cl. Bois plus s'il fait chaud ou si tu transpires beaucoup.</p></div></div>`
+  :`<div class="card"><div><h2>L'essentiel</h2></div><div class="list">${[['Des protéines à chaque repas','Œufs, poisson, viande, laitages, lentilles ou tofu.'],['Des féculents selon ton effort','Un peu plus les jours où tu bouges beaucoup.'],['Des fruits et des légumes','À chaque repas, frais, surgelés ou en conserve.'],['De l\'eau','Bois quand tu as soif, et un peu plus pendant le sport.']].map(([a,b])=>`<div class="item"><div class="tx"><b>${a}</b><span>${b}</span></div></div>`).join('')}</div></div>`}
+  <div class="card"><div><h2>Autour de ta séance</h2><p class="sub">Choisis ce que tu fais aujourd'hui</p></div>
+    <div class="chips">${NU_T.map(([k,l])=>`<button type="button" class="btn sm${k===t?' lime':''}" data-act="nu-type" data-v="${k}" aria-pressed="${k===t}">${l}</button>`).join('')}</div>
+    <div class="list">${t==='repos'?bloc('Aux repas',c[1],'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>')+bloc('Dans la journée',c[2],NU_IE)+bloc('Pour récupérer',c[3],'<path d="M20 14.500A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.500z"/>')
+      :bloc('Avant',c[1],'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>')+bloc('Pendant',c[2],NU_IE)+bloc('Après',c[3],'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>')}</div></div>
+  <div class="card"><div><h2>Une portion, c'est quoi ?</h2><p class="sub">${chiffres?'Chaque ligne apporte environ 20 à 25 g de protéines':'Des idées simples pour chaque repas'}</p></div>
+    <div class="seg"><button type="button" data-act="nu-veg" data-v="0" aria-pressed="${!n.veg}">Tout</button><button type="button" data-act="nu-veg" data-v="1" aria-pressed="${!!n.veg}">Sans viande ni poisson</button></div>
+    <div class="list">${NU_P.filter(x=>!n.veg||x[1]).map(([x])=>`<div class="item"><div class="tx"><b>${esc(chiffres?x:x.replace(/^(\d+ g de |\d+ petite boîte de |\d+ )/,'').replace(/^./,l=>l.toUpperCase()).replace('ou de dinde, cuit','ou dinde'))}</b></div></div>`).join('')}</div></div>
+  <div class="card"><div><h2>Comprendre</h2></div>${NU_L.map(([a,b])=>[a,!chiffres&&a==='Les compléments'?"Aucun n'est indispensable. Avant 18 ans, ou si tu as un suivi médical, demande l'avis d'un médecin avant d'en prendre.":b]).map(([a,b])=>`<p style="margin:0"><b>${esc(a)}</b><br><span class="muted">${esc(b)}</span></p>`).join('')}
+    <p class="small muted" style="margin:0"><span>Sources :</span> <a href="https://pubmed.ncbi.nlm.nih.gov/28642676/" target="_blank" rel="noopener" translate="no">ISSN 2017</a> · <a href="https://www.anses.fr/fr/content/proteines-role-sources-et-apports-recommandes" target="_blank" rel="noopener" translate="no">Anses</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26920240/" target="_blank" rel="noopener" translate="no">ACSM 2016</a></p></div>
+  <p class="small muted" style="margin:0">Ces repères sont pour des adultes en bonne santé et ne remplacent pas un avis médical. Si manger devient une source de stress, parles-en à un médecin ou à un proche.</p>
+  <div class="row"><button class="btn" data-act="nu-edit">Modifier mes infos</button></div>`;
+  smFold(el,'nutrition');
+}
 function smDetFill(){ const html=S.det&&S.det[S.detOpen]; if(!html)return; let el=$('#volsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="volsheet" hidden></div>'); el=$('#volsheet') }
   el.innerHTML=`<div class="volbox" role="dialog" aria-modal="true">${html}<button class="btn" data-act="det-close">Fermer</button></div>`; el.hidden=false }
 document.addEventListener('click',e=>{ if(e.target.id==='bilansheet'||e.target.id==='volsheet')e.target.hidden=true });
@@ -5393,7 +5651,7 @@ function hideTab(t){ if(TAB_FIXED.includes(t))return; const off=new Set(R.reg.ta
   if(S.tab===t)showTab('accueil'); else if(S.tab==='reglages')renderReglages(); toast('Onglet retiré. Appui long sur la barre pour le remettre.') }
 function unhideTab(t){ R.reg.tabsOff=(R.reg.tabsOff||[]).filter(x=>x!==t); saveReg(); applyTabs(); renderSheet(); if(S.tab==='reglages')renderReglages() }
 /* Première ouverture : seulement la musculation et les onglets obligatoires, le reste s'ajoute par appui long. */
-const TABS_START_OFF=['sports','corps','souplesse'];
+const TABS_START_OFF=['sports','corps','souplesse','nutrition'];
 function initTabsDefault(){
   if(Array.isArray(R.reg.tabsOff))return;
   const fresh=!Object.keys(R.seances||{}).length&&!Object.keys(R.mesures||{}).length&&!Object.keys(R.activites||{}).length&&!((R.prog&&R.prog.seances)||[]).length;
@@ -6089,11 +6347,11 @@ const ACT={
   'mob-go':b=>mobOpen(b.dataset.r||'gen'),
   'mob-skip':()=>{ S.mobSkip=cur.id; renderEditor() },
   'mob-run':()=>mobRun(),
-  'mob-next':()=>{ MOB.i++; mobStep() },
-  'mob-prev':()=>{ if(MOB.i>0){ MOB.i--; mobStep() } },
+  'mob-next':()=>{ const r=MOB.auto&&MOB.run; MOB.i++; mobStep(); if(r)mobRun() },
+  'mob-prev':()=>{ if(MOB.i>0){ const r=MOB.auto&&MOB.run; MOB.i--; if(MOB.auto&&MOB.i>0&&MOB.l[MOB.i][0]==='pause')MOB.i--; mobStep(); if(r)mobRun() } },
   'mob-close':()=>mobClose(),
   'mob-end':()=>{ mobClose(); if(MOB.ctx==='soup')spDone(); else { cur.mob=MOB.r; saveCur(); renderEditor() } },
-  'sp-obj':b=>{ spGrab(); S.spd.obj=b.dataset.o; renderSouplesse() },
+  'sp-obj':b=>{ spGrab(); S.spd.obj=b.dataset.o; S.spd.jours=SP_OBJ[S.spd.obj].fixe?Math.max(4,S.spd.jours):Math.min(4,S.spd.jours); renderSouplesse() },
   'sp-niv':b=>{ spGrab(); S.spd.niv=b.dataset.v; renderSouplesse() },
   'sp-jours':b=>{ spGrab(); S.spd.jours=+b.dataset.v; renderSouplesse() },
   'sp-zone':b=>{ spGrab(); const z=b.dataset.v, l=S.spd.zones; S.spd.zones=l.includes(z)?l.filter(x=>x!==z):l.concat([z]); renderSouplesse() },
@@ -6110,6 +6368,13 @@ const ACT={
   'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
   spz:b=>{ const g=b.dataset.g, p=R.reg.soup, el=$('#spz-info'); $$('#tab-souplesse .bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`#tab-souplesse .bm .m[data-g="${g}"]`).forEach(x=>x.classList.add('sel')); if(!el||!p)return;
     const l=spIds(p).filter(i=>spMus(i).some(z=>z.includes(g))); el.innerHTML=`<b>${esc(g)}</b> : `+(l.length?l.map(i=>`<span>${esc(SP_EX[i][0])}</span>`).join(', '):'<span>pas étiré aujourd\'hui</span>') },
+  'nu-ok':()=>nuOk(),
+  'nu-edit':()=>{ S.nuEdit=true; S.nuSans=null; renderNutrition(); window.scrollTo(0,0) },
+  'nu-annule':()=>{ S.nuEdit=false; S.nuSans=null; renderNutrition() },
+  'nu-sans':b=>{ S.nuSans=b.dataset.v==='1'; $$('#tab-nutrition [data-act="nu-sans"]').forEach(x=>x.setAttribute('aria-pressed',x===b)) },
+  'nu-tick':b=>nuTick(b.dataset.k,+b.dataset.v),
+  'nu-type':b=>{ S.nuT=b.dataset.v; S.nuJ=today(); renderNutrition() },
+  'nu-veg':b=>{ R.reg.nut.veg=b.dataset.v==='1'; saveReg(); renderNutrition() },
   reprendre:()=>reprendre(),
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
@@ -6482,7 +6747,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v126';
+const FERRO_V='v127';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

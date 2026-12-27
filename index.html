@@ -3458,9 +3458,10 @@ function seanceOuverte(){
 function reprendre(){ const s=seanceOuverte(); if(!s)return false; if(s!==cur){ cur=clone(s); cur.exos=cur.exos||[]; editOld=false; touched=true } showTab('seance'); return true }
 function bandeSeance(){
   const el=$('#encours'); if(!el)return; const s=S.tab==='seance'?null:seanceOuverte();
-  const g=s||S.tab==='seance'||S.tab==='souplesse'||($('#mobsheet')&&!$('#mobsheet').hidden)?null:mobGarde();
-  if(g){ const id='soup|'+g.i; if(el.dataset.id!==id||el.hidden){ el.dataset.id=id; el.hidden=false;
-    el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7.5v5M6 9.5l6 1.5 6-1.5M12 12.5l-8 6.5M12 12.5l8 6.5"/></svg><div class="tx"><span>Séance en cours</span><b><span style="font:inherit;color:inherit">Souplesse</span> · ${mobNum(g.l,g.i)}</b></div><button class="btn lime" data-act="sp-reprendre">Reprendre</button>` }
+  const ouvert=$('#mobsheet')&&!$('#mobsheet').hidden, d=!s&&!ouvert&&S.tab!=='sports'&&(G?['Sortie en cours',SPORTS[G.sport].nom,'direct',G.sport]:WL?[WL.phase==='done'?'WOD terminé':'WOD en cours',WL.nom||WTYPE[WL.type],'direct','crossfit']:null);
+  const g=s||d||ouvert||S.tab==='seance'||S.tab==='souplesse'?null:mobGarde(), b=d||(g&&['Séance en cours','Souplesse','sp-reprendre','',' · '+mobNum(g.l,g.i)]);
+  if(b){ const id=b.join('|'); if(el.dataset.id!==id||el.hidden){ el.dataset.id=id; el.hidden=false;
+    el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${d?TB_ICO:'<circle cx="12" cy="5" r="2"/><path d="M12 7.5v5M6 9.5l6 1.5 6-1.5M12 12.5l-8 6.5M12 12.5l8 6.5"/>'}</svg><div class="tx"><span>${b[0]}</span><b><span style="font:inherit;color:inherit">${esc(b[1])}</span>${b[4]||''}</b></div><button class="btn lime" data-act="${b[2]}" data-s="${b[3]}">Reprendre</button>` }
     return }
   if(!s){ if(!el.hidden){ el.hidden=true; el.innerHTML=''; delete el.dataset.id } return }
   if(el.dataset.id!==s.id||el.hidden){ el.dataset.id=s.id; el.hidden=false;
@@ -4030,6 +4031,19 @@ const wlTone=(f,d,v,vib)=>{ if(natOk)return; tbTone(f,d,v); if(vib)try{navigator
 let WL=null, wlI=null, wlLock=null;
 const WL_PREP=10000;
 async function wlWake(on){ try{ if(on){ if(!wlLock&&navigator.wakeLock&&!document.hidden){ wlLock=await navigator.wakeLock.request('screen'); wlLock.addEventListener('release',()=>{wlLock=null}) } } else if(wlLock){ await wlLock.release(); wlLock=null } }catch(e){ wlLock=null } }
+/* WOD en cours : gardé sur le téléphone. Le chrono suit l'heure réelle, comme une montre. */
+const WK='ferro-v2-wod';
+function wlGarde(){ try{ if(WL)localStorage.setItem(WK,JSON.stringify(WL)); else localStorage.removeItem(WK) }catch(e){} }
+function wlRestore(){
+  let o=null; try{ o=JSON.parse(localStorage.getItem(WK)||'null') }catch(e){}
+  if(!o||!WTYPE[o.type]||!(o.t0>0)||Date.now()-o.t0>12*3600e3){ if(o){ WL=null; wlGarde() } return false }
+  WL=o; WL.beep=99; const el=wlEl();
+  if(WL.phase!=='done'){
+    if(WL.cap&&el>=WL.cap*1000){ WL.phase='done'; WL.res=WL.cap; wlGarde() }
+    else { WL.phase=el>=0?'go':'prep'; if(WL.phase==='go')WL.beep=Math.floor(el/60000); wlWake(true); clearInterval(wlI); wlI=setInterval(wlTick,200) }
+  }
+  return true;
+}
 const wlEl=()=>WL?Date.now()-WL.t0-WL_PREP:0;
 function wodPrev(nom,type,niv){ if(!nom)return null; const a=wodsOf().filter(x=>x.nom===nom&&x.type===type&&wodNiv(x)===niv); if(!a.length)return null;
   return {last:a[a.length-1],best:a.reduce((x,y)=>wodScore(y)>wodScore(x)?y:x)} }
@@ -4040,12 +4054,12 @@ function wodStart(){
   let cap=0; if(t==='amrap'||t==='emom'){ const c=num(g('w-cap')||(ref?String(wodVer(ref,wodCurNiv(ref)).cap):'')); if(!(c>0&&c<=600)){toast('Indique la durée en minutes, par exemple 20.');const e=$('#w-cap');e&&e.focus();return} cap=Math.round(c*60) }
   wodKeep(); audio();
   WL={ref:ref?ref[0]:'',type:t,nom:ref?ref[0]:g('w-nom'),note:g('w-note'),date:g('w-date')||today(),cap,rx:wodCurNiv(ref)==='rx',niv:wodCurNiv(ref),t0:Date.now(),tours:0,beep:-1,phase:'prep'};
-  wlPlan(); wlWake(true); clearInterval(wlI); wlI=setInterval(wlTick,200); renderSports(); wlTick();
+  wlGarde(); wlPlan(); wlWake(true); clearInterval(wlI); wlI=setInterval(wlTick,200); renderSports(); wlTick();
 }
 function wlTick(){
   if(!WL){clearInterval(wlI);wlI=null;return}
   const el=wlEl();
-  if(WL.phase==='prep'){ const sec=Math.ceil(-el/1000); if(el>=0){ WL.phase='go'; WL.beep=0; wlTone(1320,.45,.3,300); renderSports() } else if(sec<=3&&sec!==WL.beep){ WL.beep=sec; wlTone(880,.15,.25) } }
+  if(WL.phase==='prep'){ const sec=Math.ceil(-el/1000); if(el>=0){ WL.phase='go'; WL.beep=0; wlGarde(); wlTone(1320,.45,.3,300); renderSports() } else if(sec<=3&&sec!==WL.beep){ WL.beep=sec; wlTone(880,.15,.25) } }
   else if(WL.phase==='go'){
     if(WL.type==='emom'){ const m=Math.floor(el/60000); if(m>WL.beep&&el<WL.cap*1000){ WL.beep=m; wlTone(1320,.3,.28) } }
     if(WL.cap&&el>=WL.cap*1000){ wlStop(true); return }
@@ -4064,17 +4078,17 @@ function wlStop(auto){
   if(!WL||WL.phase!=='go')return; const el=wlEl();
   WL.res=WL.cap?Math.min(WL.cap,Math.round(el/1000)):Math.round(el/1000); WL.phase='done'; if(auto)wlTone(660,.6,.3,[200,100,200]); else{ if(NAT)NAT.seanceStop('wod'); tbTone(990,.6,.3); try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){} }
   clearInterval(wlI); wlI=null; wlWake(false);
-  if(WL.type!=='amrap'){ wlSave(); return } renderSports();
+  if(WL.type!=='amrap'){ wlSave(); return } wlGarde(); renderSports();
 }
 function wlSave(){
   if(!WL)return; const a={id:newId(WL.date),sport:'crossfit',type:WL.type,date:WL.date,ts:Date.now(),rx:WL.rx,niv:WL.niv,duree:WL.type==='emom'?Math.max(60,Math.round(WL.res/60)*60):Math.max(1,WL.res)};
   if(WL.type==='amrap'){ const tr=num(($('#wl-tours')||{}).value||'0'), rp=num(($('#wl-reps')||{}).value||'0'); a.duree=WL.cap; a.tours=tr>=0&&Number.isInteger(tr)?tr:WL.tours; if(rp>0&&Number.isInteger(rp))a.reps=rp }
   if(WL.nom)a.nom=WL.nom; if(WL.note)a.note=WL.note;
   const p=wodPrev(a.nom,a.type,a.niv), rec=p&&wodScore(a)>wodScore(p.best);
-  R.activites[a.id]=a; persist('activites/'+a.id,a); WL=null; S.wd=null; renderSports();
+  R.activites[a.id]=a; persist('activites/'+a.id,a); WL=null; wlGarde(); S.wd=null; renderSports();
   toast(rec?'Nouveau record ! WOD enregistré.':'WOD enregistré.');
 }
-function wlCancel(b){ if(WL&&WL.phase==='go'&&!arm(b))return; clearInterval(wlI); wlI=null; wlWake(false); if(NAT)NAT.seanceStop('wod'); WL=null; renderSports() }
+function wlCancel(b){ if(WL&&WL.phase==='go'&&!arm(b))return; clearInterval(wlI); wlI=null; wlWake(false); if(NAT)NAT.seanceStop('wod'); WL=null; wlGarde(); renderSports() }
 function wlView(){
   const r=wodRef(WL.ref), el=wlEl(), go=WL.phase==='go', done=WL.phase==='done';
   return `<div class="card glive" id="wl"><div class="g-head"><div><h2>${esc(WL.nom||WTYPE[WL.type])}</h2><p class="sub">${WTYPE[WL.type]}${WL.cap?' · '+WL.cap/60+' min':''} · ${NIVN[WL.niv]}</p></div><span class="pill${go?'':' grey'}">${WL.phase==='prep'?'Prépare-toi':go?"C'est parti !":'WOD terminé'}</span></div>
@@ -4083,7 +4097,7 @@ function wlView(){
     ${WL.type==='emom'&&go?'<p class="small" id="wl-sub" style="margin:0;text-align:center"></p>':''}
     ${WL.cap&&!done?'<div class="tb-bar" style="margin:0"><i id="wl-bar"></i></div>':''}
     ${WL.type==='amrap'&&go?`<button class="btn lime g-go" data-act="wl-tour"><span>+1 tour</span> <b id="wl-tc">${WL.tours}</b></button>`:''}
-    ${done&&WL.type==='amrap'?`<div class="aform"><label class="fld"><span>Tours</span><input type="text" inputmode="numeric" id="wl-tours" value="${WL.tours}" maxlength="4"></label><label class="fld"><span>Reps en plus (facultatif)</span><input type="text" inputmode="numeric" id="wl-reps" placeholder="Ex. 8" maxlength="4"></label></div><div><button class="btn lime" data-act="wl-save">Enregistrer le WOD</button></div>`:''}
+    ${done&&WL.type==='amrap'?`<div class="aform"><label class="fld"><span>Tours</span><input type="text" inputmode="numeric" id="wl-tours" value="${WL.tours}" maxlength="4"></label><label class="fld"><span>Reps en plus (facultatif)</span><input type="text" inputmode="numeric" id="wl-reps" placeholder="Ex. 8" maxlength="4"></label></div>`:''}${done?'<div><button class="btn lime" data-act="wl-save">Enregistrer le WOD</button></div>':''}
     ${go?`<div class="g-btns"><button class="btn${WL.type==='amrap'?'':' lime'}" data-act="wl-stop">Terminé</button></div>`:''}
     ${wodPrevHtml(WL.nom,WL.type,WL.niv)}
     <button class="btn sm red" data-act="wl-cancel" style="align-self:center">${done?'Ne pas enregistrer':'Annuler'}</button></div>` }
@@ -4307,15 +4321,26 @@ function tbNext(){ const c=tbCfg();
   if(TB.ph==='prep'){ TB.rd=1; tbGo('work',c.work) }
   else if(TB.ph==='work'){ if(TB.rd>=c.rounds){ tbStop(true); return } tbGo('rest',c.rest) }
   else if(TB.ph==='rest'){ TB.rd++; tbGo('work',c.work) } }
+/* Tabata en cours : gardé à la seconde près, retrouvé en pause */
+const TBK='ferro-v2-tabata'; let tbSv='';
+function tbGarde(){
+  const act=TB.ph!=='idle'&&TB.ph!=='done', k=act?TB.ph+TB.rd+'|'+Math.ceil(TB.left/1000):''; if(k===tbSv)return; tbSv=k;
+  try{ if(act)localStorage.setItem(TBK,JSON.stringify({ph:TB.ph,rd:TB.rd,left:TB.left,len:TB.len,at:Date.now()})); else localStorage.removeItem(TBK) }catch(e){}
+}
+function tbRestore(){
+  let o=null; try{ o=JSON.parse(localStorage.getItem(TBK)||'null') }catch(e){}
+  if(!o||!['prep','work','rest'].includes(o.ph)||!(o.left>0)||!(Date.now()-o.at<6*3600e3))return;
+  Object.assign(TB,{ph:o.ph,rd:o.rd,left:o.left,len:o.len,running:false}); T.mode='tabata';
+}
 function tbTick(){ if(!TB.running)return; let n=0; while(TB.running&&Date.now()>=TB.end&&n++<500){ const over=Date.now()-TB.end; tbNext(); if(TB.running)TB.end-=over }
-  if(!TB.running)return; TB.left=Math.max(0,TB.end-Date.now()); const sec=Math.ceil(TB.left/1000); if(sec<=3&&sec>0&&sec!==TB.last){TB.last=sec; if(!tbMute())tbTone(880,.12,.2)} tbDraw() }
+  if(!TB.running)return; TB.left=Math.max(0,TB.end-Date.now()); const sec=Math.ceil(TB.left/1000); if(sec<=3&&sec>0&&sec!==TB.last){TB.last=sec; if(!tbMute())tbTone(880,.12,.2)} tbGarde(); tbDraw() }
 function tbStart(){ audio(); const c=tbCfg();
   if(TB.ph==='idle'||TB.ph==='done'){ TB.rd=0; if(c.prep>0)tbGo('prep',c.prep); else { TB.rd=1; tbGo('work',c.work) } }
   else TB.end=Date.now()+TB.left;
   TB.running=true; tbPlan(); clearInterval(TB.iv); TB.iv=setInterval(tbTick,100); wake(true); keepAlive(true); tbDraw() }
-function tbPause(){ if(NAT)NAT.seanceStop('tabata'); TB.left=Math.max(0,TB.end-Date.now()); TB.running=false; clearInterval(TB.iv); if(!T.running){wake(false); keepAlive(false)} tbDraw() }
+function tbPause(){ if(NAT)NAT.seanceStop('tabata'); TB.left=Math.max(0,TB.end-Date.now()); TB.running=false; clearInterval(TB.iv); if(!T.running){wake(false); keepAlive(false)} tbGarde(); tbDraw() }
 function tbStop(done){ const nat=tbMute(); if(NAT&&!done)NAT.seanceStop('tabata'); TB.running=false; clearInterval(TB.iv); if(!T.running){wake(false); setTimeout(()=>{ if(!T.running&&!TB.running)keepAlive(false) },4000)} TB.rd=0; TB.left=0;
-  if(done){ TB.ph='done'; if(!nat)beep(); toast('Tabata terminé, bravo !') } else TB.ph='idle'; tbDraw() }
+  if(done){ TB.ph='done'; if(!nat)beep(); toast('Tabata terminé, bravo !') } else TB.ph='idle'; tbGarde(); tbDraw() }
 function tabataView(){
   const c=tbCfg(), act=TB.ph!=='idle'&&TB.ph!=='done';
   const stp=(k,lab,sub,v,txt)=>`<div class="rowx"><div>${lab}<small>${sub}</small></div><span class="step"><button data-act="tb-adj" data-k="${k}" data-d="-1" aria-label="Baisser ${lab}"${act?' disabled':''}>−</button><b class="num">${txt}</b><button data-act="tb-adj" data-k="${k}" data-d="1" aria-label="Augmenter ${lab}"${act?' disabled':''}>+</button></span></div>`;
@@ -5039,31 +5064,31 @@ function mobCard(){
   if(R.reg.mob===false||!cur.ouverte||!cur.exos.length||S.mobSkip===cur.id)return '';
   if(cur.mob)return `<div class="card"><div class="item"><span class="badge">✓</span><div class="tx"><b>Échauffement mobilité fait</b><span>${esc(MOB_RN[cur.mob]||'')}</span></div></div></div>`;
   if(cur.exos.some(e=>e.series.some(isDone)))return '';
-  const r=S.mobR&&S.mobR[0]===cur.id?S.mobR[1]:mobGuess(cur.nom), l=mobList(r), mn=Math.max(1,Math.round(l.reduce((a,x)=>a+x[8],0)/60));
+  const gd=mobGarde('seance'), r=S.mobR&&S.mobR[0]===cur.id?S.mobR[1]:mobGuess(cur.nom), l=mobList(r), mn=Math.max(1,Math.round(l.reduce((a,x)=>a+x[8],0)/60));
   return `<div class="card">${fOn()?fSay('echauffement',`<b>Échauffement mobilité</b><br>${l.length} mouvements, environ ${mn} min, guidés avec minuteur.`):`<div><div class="eyebrow">Avant de commencer</div><h2>Échauffement mobilité</h2><p class="sub">${l.length} mouvements · environ ${mn} min · guidé avec minuteur</p></div>`}
     <div class="chips">${Object.keys(MOB_RN).map(k=>`<button type="button" class="btn sm${k===r?' lime':''}" data-act="mob-r" data-r="${k}" aria-pressed="${k===r}">${MOB_RN[k]}</button>`).join('')}</div>
     <p class="small muted" style="margin:0">${l.map(x=>esc(x[1])).join(' · ')}</p>
-    <div class="row"><button class="btn lime" data-act="mob-go" data-r="${r}">Lancer l'échauffement</button><button class="btn" data-act="mob-skip">Passer</button></div></div>`;
+    <div class="row">${gd?`<button class="btn lime" data-act="mob-reprendre"><span>Reprendre</span> · ${mobNum(gd.l,gd.i)}</button><button class="btn" data-act="mob-go" data-r="${r}">Recommencer au début</button>`:`<button class="btn lime" data-act="mob-go" data-r="${r}">Lancer l'échauffement</button>`}<button class="btn" data-act="mob-skip">Passer</button></div></div>`;
 }
 const MOB={l:[],i:0,left:0,end:0,run:false,iv:0,r:'gen'};
 function mobPlay(l,ctx,r){ audio(); MOB.r=r; MOB.ctx=ctx; MOB.l=l; MOB.i=0; MOB.auto=ctx==='soup'&&!!(SP_OBJ[r]&&SP_OBJ[r].fixe); mobStep(); wake(true) }
-/* Séance de souplesse en cours : gardée sur le téléphone, pour la retrouver si l'appli est fermée en arrière-plan */
+/* Séance guidée en cours (souplesse ou échauffement) : gardée sur le téléphone, pour la retrouver si l'appli est fermée en arrière-plan */
 const MK='ferro-v2-souplesse', MK_MAX=6*3600e3; let mSv='';
 function mobSave(ouvert){
-  if(MOB.ctx!=='soup'||!MOB.l.length)return;
-  const k=MOB.i+'|'+MOB.left+'|'+ouvert; if(k===mSv)return; mSv=k;
-  try{ localStorage.setItem(MK,JSON.stringify({r:MOB.r,l:MOB.l,i:MOB.i,left:MOB.left,ouvert,at:Date.now()})) }catch(e){}
+  if(!MOB.l.length)return;
+  const k=MOB.ctx+'|'+MOB.i+'|'+MOB.left+'|'+ouvert; if(k===mSv)return; mSv=k;
+  try{ localStorage.setItem(MK+'-'+MOB.ctx,JSON.stringify({r:MOB.r,s:MOB.ctx==='soup'?'':cur.id,l:MOB.l,i:MOB.i,left:MOB.left,ouvert,at:Date.now()})) }catch(e){}
 }
-function mobOubli(){ mSv=''; try{ localStorage.removeItem(MK) }catch(e){} }
-function mobGarde(){
-  let o=null; try{ o=JSON.parse(localStorage.getItem(MK)||'null') }catch(e){}
-  if(!o||!Array.isArray(o.l)||!(o.i>=0&&o.i<=o.l.length)||!R.reg.soup||R.reg.soup.obj!==o.r||!(Date.now()-o.at<MK_MAX))return null;
+function mobOubli(ctx){ mSv=''; try{ localStorage.removeItem(MK+'-'+(ctx||'soup')) }catch(e){} }
+function mobGarde(ctx){ ctx=ctx||'soup';
+  let o=null; try{ o=JSON.parse(localStorage.getItem(MK+'-'+ctx)||'null') }catch(e){}
+  if(!o||!Array.isArray(o.l)||!(o.i>=0&&o.i<=o.l.length)||(ctx==='soup'?!R.reg.soup||R.reg.soup.obj!==o.r:!cur||cur.id!==o.s||!cur.ouverte||!!cur.mob||S.mobSkip===cur.id)||!(Date.now()-o.at<MK_MAX))return null;
   return o.i||o.left<o.l[0][4]?o:null;
 }
 const mobNum=(l,i)=>{ const v=x=>x[0]!=='pause', n=l.filter(v).length; return Math.min(n,l.slice(0,i).filter(v).length+1)+' / '+n };
-function mobReprendre(){
-  const o=mobGarde(); if(!o)return false;
-  clearInterval(MOB.iv); Object.assign(MOB,{r:o.r,ctx:'soup',l:o.l,i:o.i,left:o.left,run:false,auto:!!(SP_OBJ[o.r]&&SP_OBJ[o.r].fixe)});
+function mobReprendre(ctx){ ctx=ctx||'soup';
+  const o=mobGarde(ctx); if(!o)return false;
+  clearInterval(MOB.iv); Object.assign(MOB,{r:o.r,ctx,l:o.l,i:o.i,left:o.left,run:false,auto:ctx==='soup'&&!!(SP_OBJ[o.r]&&SP_OBJ[o.r].fixe)});
   mobDraw(); mobSave(true); wake(true); return true;
 }
 function mobOpen(r){ mobPlay(mobList(r),'seance',r) }
@@ -6689,9 +6714,11 @@ const ACT={
   'mob-run':()=>mobRun(),
   'mob-next':()=>{ const r=MOB.auto&&MOB.run; MOB.i++; mobStep(); if(r)mobRun() },
   'mob-prev':()=>{ if(MOB.i>0){ const r=MOB.auto&&MOB.run; MOB.i--; if(MOB.auto&&MOB.i>0&&MOB.l[MOB.i][0]==='pause')MOB.i--; mobStep(); if(r)mobRun() } },
-  'mob-close':()=>{ mobClose(); if(S.tab==='souplesse')renderSouplesse(); bandeSeance() },
+  'mob-close':()=>{ mobClose(); if(S.tab==='souplesse')renderSouplesse(); else if(S.tab==='seance')renderEditor(); bandeSeance() },
+  'mob-reprendre':()=>{ if(!mobReprendre('seance'))renderEditor() },
+  direct:b=>{ S.sport=b.dataset.s; showTab('sports') },
   'sp-reprendre':()=>{ if(S.tab!=='souplesse')showTab('souplesse'); if(mobReprendre())bandeSeance(); else renderSouplesse() },
-  'mob-end':()=>{ mobClose(); if(MOB.ctx==='soup'){ mobOubli(); spDone() } else { cur.mob=MOB.r; saveCur(); renderEditor() } },
+  'mob-end':()=>{ mobClose(); if(MOB.ctx==='soup'){ mobOubli(); spDone() } else { mobOubli('seance'); cur.mob=MOB.r; saveCur(); renderEditor() } },
   'sp-obj':b=>{ spGrab(); S.spd.obj=b.dataset.o; S.spd.jours=SP_OBJ[S.spd.obj].fixe?Math.max(4,S.spd.jours):Math.min(4,S.spd.jours); renderSouplesse() },
   'sp-niv':b=>{ spGrab(); S.spd.niv=b.dataset.v; renderSouplesse() },
   'sp-jours':b=>{ spGrab(); S.spd.jours=+b.dataset.v; renderSouplesse() },
@@ -6781,7 +6808,7 @@ const ACT={
   'mw-del':b=>{ if(!arm(b))return; R.reg.myWods=myWods().filter(w=>w.nom!==b.dataset.n); if(!R.reg.myWods.length)delete R.reg.myWods; saveReg(); if(S.mode==='local')saveLocal(); S.wodRef=''; renderSports(); toast('WOD supprimé. Tes résultats restent dans l\'historique.') },
   'wod-sx':b=>{ wodKeep(); R.reg.sexe=b.dataset.v; saveReg(); if(S.mode==='local')saveLocal(); renderSports() },
   'wod-start':()=>wodStart(), 'wl-stop':()=>wlStop(false), 'wl-save':()=>wlSave(), 'wl-cancel':b=>wlCancel(b),
-  'wl-tour':()=>{ if(!WL)return; WL.tours++; tbTone(1100,.08,.2); const c=$('#wl-tc'); if(c)c.textContent=WL.tours },
+  'wl-tour':()=>{ if(!WL)return; WL.tours++; wlGarde(); tbTone(1100,.08,.2); const c=$('#wl-tc'); if(c)c.textContent=WL.tours },
   'wod-type':b=>{ wodKeep(); S.wodType=b.dataset.t; renderSports() },
   'wod-niv':b=>{ wodKeep(); S.wodNiv=b.dataset.v; if(S.wd)S.wd.cap=S.wodRef?undefined:S.wd.cap; renderSports() },
   spm:b=>{ S.spm=b.dataset.m; renderSports() },
@@ -7072,7 +7099,7 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&T.runnin
 setInterval(()=>{ bandeSeance(); const el=document.getElementById('sess-time'); if(el&&cur&&cur.debut&&cur.ouverte)el.textContent=hms((Date.now()-cur.debut)/1000) },1000);
 /* ---------- Démarrage ---------- */
 applyLangAttrs(); OBS.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','label']}); trTree(document.body);
-gRestore(); pickCurrent(); applyTheme(); setStatus(); renderTab(); loadT(); drawTimer(true);
+gRestore(); pickCurrent(); applyTheme(); setStatus(); renderTab(); loadT(); tbRestore(); drawTimer(true);
 document.addEventListener('pointerdown',audio,{passive:true});
 const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(hsh);
 (async()=>{
@@ -7081,7 +7108,10 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
   if(db){ S.mode='db'; subscribe(); pump() }
   else{ S.mode='local'; S.loaded=true; loadLocal(); if(q.length){q.length=0;saveLocal()} initTabsDefault(); syncTimerFromReg(); onData() }
   setStatus();
-  { const g=mobGarde(); if(g&&g.ouvert){ showTab('souplesse'); mobReprendre(); toast('Ta séance reprend là où tu en étais.') } }
+  { const g=mobGarde(), e=mobGarde('seance'), w=wlRestore(), dit=()=>toast('Ta séance reprend là où tu en étais.');
+    if(w||G){ S.sport=G?G.sport:'crossfit'; showTab('sports') }
+    else if(e&&e.ouvert&&!(g&&g.ouvert&&g.at>e.at)){ showTab('seance'); mobReprendre('seance'); dit() }
+    else if(g&&g.ouvert){ showTab('souplesse'); mobReprendre(); dit() } }
   try{ dl=C?await C.use('downloads'):null }catch(e){ dl=null }
   if(NAT)dl={save:NAT.enregistrer};
   if(!dl&&!C)dl={save:async o=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.data],{type:'application/octet-stream'}));a.download=o.filename;document.body.appendChild(a);a.click();a.remove()}};

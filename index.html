@@ -1100,6 +1100,8 @@ Entre ton résultat en chiffres.|Enter your result as a number.
 Test enregistré.|Test saved.
 Séance de souplesse enregistrée.|Flexibility session saved.
 Reprendre la séance|Resume session
+Si tu changes de charge, c'est elle qui compte en premier.|If you change the weight, that counts first.
+Charges réparties autrement|Weights spread differently
 Recommencer au début|Start over
 Ta séance reprend là où tu en étais.|Your session picks up where you left off.
 ! Choisis un objectif de souplesse : je te prépare un programme adapté à ton âge, ton niveau et tes points sensibles, et je t'explique chaque étape.|! Pick a flexibility goal: I'll prepare a program suited to your age, level and sensitive areas, and explain every step.
@@ -2908,6 +2910,14 @@ const TPL=`{} (principal)|{} (main)
 {} exercices affichés sur {}|{} of {} exercises shown
 {} exercice affiché sur {}|{} of {} exercises shown
 +{} rép. vs dernière fois|+{} reps vs last time
+{} kg vs dernière fois|{} kg vs last time
+{} lb vs dernière fois|{} lb vs last time
++{} rép.|+{} reps
+−{} rép.|−{} reps
+Plus lourd sur {} série|Heavier on {} set
+Plus lourd sur {} séries|Heavier on {} sets
+Plus léger sur {} série|Lighter on {} set
+Plus léger sur {} séries|Lighter on {} sets
 −{} rép. vs dernière fois|−{} reps vs last time
 {}Superset avec le suivant|{}Superset with the next one
 Durée : {}|Duration: {}
@@ -3377,11 +3387,25 @@ function fProgramCoachAdvice(program){
 }
 function progTarget(nom){ for(const p of R.prog.seances||[])for(const e of p.exos||[])if(key(e.nom)===key(nom))return e; return null }
 function prevSet(i,j){const e=cur.exos[i]; const l=e&&lastTime(key(e.nom),cur.id); return l&&l.sets[j]||null}
-function cmpPrev(p,kg,reps){
+/* La charge compte d'abord ; à charge égale, on compare les répétitions. Tractions assistées : un élastique plus fort aide plus, donc l'inverse. */
+const dKgTxt=d=>(d>0?'+':'−')+String(Math.round(Math.abs(wv(d))*10)/10).replace('.',LANG==='en'?'.':',')+' '+wU();
+const cmpInv=nom=>/assiste/.test(na(nom||''))?-1:1;
+function cmpPrev(p,kg,reps,inv){
   if(!p||!(reps>0)||!isFinite(kg))return null;
-  const pk=p.kg||0, d=reps-p.reps; let s;
-  if(Math.abs(kg-pk)<0.05)s=Math.sign(d); else if(kg>0&&pk>0){const a=e1rm(kg,reps),b=e1rm(pk,p.reps); s=Math.abs(a-b)<1e-6?0:a>b?1:-1} else s=kg>pk?1:-1;
-  return {txt:d===0?'=':(d>0?'+':'−')+Math.abs(d),cls:s>0?'up':s<0?'down':''};
+  const dk=kg-(p.kg||0), d=reps-p.reps;
+  if(Math.abs(dk)<0.05)return {txt:d===0?'=':(d>0?'+':'−')+Math.abs(d),cls:d>0?'up':d<0?'down':'',dk:0,d};
+  const mieux=dk*(inv||1)>0, compense=!mieux&&kg>0&&p.kg>0&&e1rm(kg,reps)>=e1rm(p.kg,p.reps);
+  return {txt:dKgTxt(dk),cls:mieux?'up':compense?'':'down',dk,d};
+}
+/* Bilan de l'exercice, sur les séries validées qui existaient la dernière fois */
+function cmpBilan(l,inv){
+  if(!l.length)return '';
+  const dr=l.reduce((t,c)=>t+c.d,0), ch=l.filter(c=>c.dk), sk=ch.reduce((t,c)=>t+c.dk,0)*inv, rep=(c,fin)=>`<span class="pill${c}">${dr>0?'+':'−'}${Math.abs(dr)} rép.${fin}</span>`;
+  if(!ch.length)return dr?rep(dr<0?' red':'',' vs dernière fois'):'<span class="pill grey">= dernière fois</span>';
+  const tous=ch.length===l.length&&ch.every(c=>Math.abs(c.dk-ch[0].dk)<.05), n=ch.filter(c=>c.dk*inv*(sk<0?-1:1)>0).length;
+  const h=tous?`<span class="pill${sk>0?'':ch.every(c=>!c.cls)?' grey':' red'}">${dKgTxt(ch[0].dk)} vs dernière fois</span>`
+    :Math.abs(sk)<.05?'<span class="pill grey">Charges réparties autrement</span>':`<span class="pill${sk>0?'':' red'}">${sk>0?'Plus lourd':'Plus léger'} sur ${n} ${n>1?'séries':'série'}</span>`;
+  return h+(dr?rep(' grey',''):'');
 }
 const dlHtml=c=>c?`<b class="dl ${c.cls}" aria-hidden="true">${c.txt}</b>`:'<b class="dl" hidden aria-hidden="true"></b>';
 const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -3389,10 +3413,10 @@ function exoBody(e,i){
   const k=key(e.nom), last=lastTime(k,cur.id), prior=priorSessions(k), pt=progTarget(e.nom);
   let bKg=0,bE1=0,bReps=0,has=prior.length>0,anyPr=false;
   for(const p of prior){bKg=Math.max(bKg,p.maxKg);bE1=Math.max(bE1,p.e1);bReps=Math.max(bReps,p.maxReps)}
-  let nowR=0,prevR=0,cmpN=0; const bx=isBandEx(e.nom)&&bands().length>0;
+  const cmpL=[], inv=cmpInv(e.nom); const bx=isBandEx(e.nom)&&bands().length>0;
   const rows=e.series.map((x,j)=>{
-    const kg=x.kg||0, d=isDone(x), e1=d&&kg>0?e1rm(kg,x.reps):0, ps=last&&last.sets[j]||null, cp=cmpPrev(ps,kg,x.reps);
-    if(d&&ps){nowR+=x.reps;prevR+=ps.reps;cmpN++}
+    const kg=x.kg||0, d=isDone(x), e1=d&&kg>0?e1rm(kg,x.reps):0, ps=last&&last.sets[j]||null, cp=cmpPrev(ps,kg,x.reps,inv);
+    if(d&&cp)cmpL.push(cp);
     const pr=d&&has&&(kg>0?(kg>bKg||e1>bE1+1e-6):(bKg===0&&x.reps>bReps));
     if(d){bKg=Math.max(bKg,kg);bE1=Math.max(bE1,e1);bReps=Math.max(bReps,x.reps)} if(pr)anyPr=true;
     return `<div class="set${d?' done':''}${pr?' pr':''}${bx?' bandrow':''}"><span class="n">${pr?'★':j+1}</span>
@@ -3408,7 +3432,7 @@ function exoBody(e,i){
     ${last?`<div class="last">Dernière fois (${esc(dShort.format(toDate(last.date)))}) : <span class="num">${esc(last.sets[0].band&&bandName(last.sets[0].band)||kgTxt(last.sets[0].kg||0))} × ${last.sets.map(x=>x.reps).join(' / ')}</span></div>`:''}
     ${smExoHints(e,i,k,last)}
     ${isBandEx(e.nom)&&!bands().length?`<p class="small muted" style="margin:0">Ajoute tes élastiques dans Paramètres pour suivre leur résistance.</p>`:''}${rows?`<div class="sethead${bx?' bandrow':''}"><span>N°</span><span>${bx?'Élastique':'Charge'}</span><span></span><span>Reps</span><span>Fait</span><span></span></div><div class="sets">${rows}</div>`:''}
-    <div class="row" style="align-items:center;justify-content:space-between"><button class="btn sm" data-act="add-set" data-i="${i}">+ Série</button><span class="chips">${cmpN?(nowR>prevR?`<span class="pill">+${nowR-prevR} rép. vs dernière fois</span>`:nowR<prevR?`<span class="pill red">−${prevR-nowR} rép. vs dernière fois</span>`:'<span class="pill grey">= dernière fois</span>'):''}${anyPr?'<span class="pill">★ Record battu</span>':''}</span></div>`;
+    <div class="row" style="align-items:center;justify-content:space-between"><button class="btn sm" data-act="add-set" data-i="${i}">+ Série</button><span class="chips">${cmpBilan(cmpL,inv)}${anyPr?'<span class="pill">★ Record battu</span>':''}</span></div>`;
 }
 const ssHead=(n,i)=>`<div class="ss-h"><span class="pill">${LINK}${n>2?'Tri-set':'Superset'}</span><span class="small muted">Enchaîne sans repos, puis repos</span>${i!=null?`<span class="sp"></span><button class="btn sm" data-act="ed-unss" data-i="${i}">Délier</button>`:''}</div>`;
 function exoCards(){
@@ -3435,7 +3459,7 @@ function renderEditor(){
     ${exoCards()}
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label><button class="btn sm" type="button" data-act="exo-library">Parcourir tous les exercices</button>${cur.exos.length?`<div class="fld"><span>Type d'exercice</span><div class="seg"><button type="button" data-act="add-mode" data-v="0" aria-pressed="${!S.addSS}">Exercice normal</button><button type="button" data-act="add-mode" data-v="1" aria-pressed="${!!S.addSS}">En superset avec le précédent</button></div></div>`:''}<button class="btn" type="submit">Ajouter l'exercice</button></form>
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
-    <p class="small muted" style="margin:0">Astuce : les chiffres en gris sont tes répétitions de la dernière fois. Si tu as fait pareil, coche sans rien saisir ; sinon tape ton nombre : la pastille verte (+) ou rouge (−) te montre en direct si tu fais mieux ou moins bien.</p>`;
+    <p class="small muted" style="margin:0">Astuce : les chiffres en gris sont tes répétitions de la dernière fois. Si tu as fait pareil, coche sans rien saisir ; sinon tape ton nombre : la pastille verte (+) ou rouge (−) te montre en direct si tu fais mieux ou moins bien. <span>Si tu changes de charge, c'est elle qui compte en premier.</span></p>`;
   renderDatalist(); if(LANG==='fr')Dit.pose(); // la dictée ne comprend que le français pour l'instant
 }
 function renderDatalist(){
@@ -7090,7 +7114,7 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='c-bg'||t.id==='c-ink'||t.id==='c-acc'){ const c=readColors(); applyTheme(c); const w=$('#c-warn'); if(w)w.hidden=contrast(c.bg,c.ink)>=4; return } if(!t.dataset||!t.dataset.f)return; const i=+t.dataset.i,j=+t.dataset.j, b=t.closest('.set')&&t.closest('.set').querySelector('.dl'); if(!b)return;
   const rr=$(`#rp-${i}-${j}`).value.trim();
-  const c=cmpPrev(prevSet(i,j),kgOfField($(`#kg-${i}-${j}`)),rr===''?null:Math.round(num(rr)));
+  const c=cmpPrev(prevSet(i,j),kgOfField($(`#kg-${i}-${j}`)),rr===''?null:Math.round(num(rr)),cmpInv(cur.exos[i]&&cur.exos[i].nom));
   b.hidden=!c; if(c){b.textContent=c.txt; b.className='dl '+c.cls}
 });
 let rz, rzW=window.innerWidth; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ if(window.innerWidth===rzW)return; rzW=window.innerWidth; /* le clavier du téléphone ne change que la hauteur : on ne redessine pas, sinon le champ en cours de saisie disparaît */ if(S.tab==='historique'||S.tab==='corps')renderTab()},200)});
@@ -7122,7 +7146,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v130';
+const FERRO_V='v131';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

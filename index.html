@@ -1099,6 +1099,9 @@ Ton programme de souplesse est prêt.|Your flexibility program is ready.
 Entre ton résultat en chiffres.|Enter your result as a number.
 Test enregistré.|Test saved.
 Séance de souplesse enregistrée.|Flexibility session saved.
+Reprendre la séance|Resume session
+Recommencer au début|Start over
+Ta séance reprend là où tu en étais.|Your session picks up where you left off.
 ! Choisis un objectif de souplesse : je te prépare un programme adapté à ton âge, ton niveau et tes points sensibles, et je t'explique chaque étape.|! Pick a flexibility goal: I'll prepare a program suited to your age, level and sensitive areas, and explain every step.
 1. Ton objectif|1. Your goal
 3. Ta préférence de séance|3. Your session preference
@@ -3455,6 +3458,10 @@ function seanceOuverte(){
 function reprendre(){ const s=seanceOuverte(); if(!s)return false; if(s!==cur){ cur=clone(s); cur.exos=cur.exos||[]; editOld=false; touched=true } showTab('seance'); return true }
 function bandeSeance(){
   const el=$('#encours'); if(!el)return; const s=S.tab==='seance'?null:seanceOuverte();
+  const g=s||S.tab==='seance'||S.tab==='souplesse'||($('#mobsheet')&&!$('#mobsheet').hidden)?null:mobGarde();
+  if(g){ const id='soup|'+g.i; if(el.dataset.id!==id||el.hidden){ el.dataset.id=id; el.hidden=false;
+    el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7.5v5M6 9.5l6 1.5 6-1.5M12 12.5l-8 6.5M12 12.5l8 6.5"/></svg><div class="tx"><span>Séance en cours</span><b><span style="font:inherit;color:inherit">Souplesse</span> · ${mobNum(g.l,g.i)}</b></div><button class="btn lime" data-act="sp-reprendre">Reprendre</button>` }
+    return }
   if(!s){ if(!el.hidden){ el.hidden=true; el.innerHTML=''; delete el.dataset.id } return }
   if(el.dataset.id!==s.id||el.hidden){ el.dataset.id=s.id; el.hidden=false;
     el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><div class="tx"><span>Séance en cours</span><b>${esc(s.nom||'Séance')}${s.debut?' · <i class="num"></i>':''}</b></div><button class="btn lime" data-act="reprendre">Reprendre</button>` }
@@ -5040,23 +5047,43 @@ function mobCard(){
 }
 const MOB={l:[],i:0,left:0,end:0,run:false,iv:0,r:'gen'};
 function mobPlay(l,ctx,r){ audio(); MOB.r=r; MOB.ctx=ctx; MOB.l=l; MOB.i=0; MOB.auto=ctx==='soup'&&!!(SP_OBJ[r]&&SP_OBJ[r].fixe); mobStep(); wake(true) }
+/* Séance de souplesse en cours : gardée sur le téléphone, pour la retrouver si l'appli est fermée en arrière-plan */
+const MK='ferro-v2-souplesse', MK_MAX=6*3600e3; let mSv='';
+function mobSave(ouvert){
+  if(MOB.ctx!=='soup'||!MOB.l.length)return;
+  const k=MOB.i+'|'+MOB.left+'|'+ouvert; if(k===mSv)return; mSv=k;
+  try{ localStorage.setItem(MK,JSON.stringify({r:MOB.r,l:MOB.l,i:MOB.i,left:MOB.left,ouvert,at:Date.now()})) }catch(e){}
+}
+function mobOubli(){ mSv=''; try{ localStorage.removeItem(MK) }catch(e){} }
+function mobGarde(){
+  let o=null; try{ o=JSON.parse(localStorage.getItem(MK)||'null') }catch(e){}
+  if(!o||!Array.isArray(o.l)||!(o.i>=0&&o.i<=o.l.length)||!R.reg.soup||R.reg.soup.obj!==o.r||!(Date.now()-o.at<MK_MAX))return null;
+  return o.i||o.left<o.l[0][4]?o:null;
+}
+const mobNum=(l,i)=>{ const v=x=>x[0]!=='pause', n=l.filter(v).length; return Math.min(n,l.slice(0,i).filter(v).length+1)+' / '+n };
+function mobReprendre(){
+  const o=mobGarde(); if(!o)return false;
+  clearInterval(MOB.iv); Object.assign(MOB,{r:o.r,ctx:'soup',l:o.l,i:o.i,left:o.left,run:false,auto:!!(SP_OBJ[o.r]&&SP_OBJ[o.r].fixe)});
+  mobDraw(); mobSave(true); wake(true); return true;
+}
 function mobOpen(r){ mobPlay(mobList(r),'seance',r) }
-function mobStep(){ clearInterval(MOB.iv); MOB.run=false; const x=MOB.l[MOB.i]; MOB.left=x?x[4]:0; mobDraw() }
+function mobStep(){ clearInterval(MOB.iv); MOB.run=false; const x=MOB.l[MOB.i]; MOB.left=x?x[4]:0; mobDraw(); mobSave(true) }
 function mobBip(){
   try{ const c=T.ctx; if(c){ const o=c.createOscillator(), g=c.createGain(), t=c.currentTime; o.frequency.value=880; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.45) } }catch(e){}
   try{ navigator.vibrate&&navigator.vibrate(250) }catch(e){}
 }
 function mobRun(){
   const x=MOB.l[MOB.i]; if(!x||!x[4])return;
-  if(MOB.run){ clearInterval(MOB.iv); MOB.run=false; MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000)); mobDraw(); return }
+  if(MOB.run){ clearInterval(MOB.iv); MOB.run=false; MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000)); mobDraw(); mobSave(true); return }
   audio(); MOB.end=Date.now()+MOB.left*1000; MOB.run=true; MOB.iv=setInterval(mobTick,250); mobDraw();
 }
 function mobTick(){
   MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000));
   const el=$('#mob-t'); if(el)el.textContent=mobFmt(MOB.left);
+  if(MOB.left>0)mobSave(true);
   if(MOB.left<=0){ mobBip(); MOB.i++; mobStep(); if(MOB.auto)mobRun() }
 }
-function mobClose(){ clearInterval(MOB.iv); MOB.run=false; const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
+function mobClose(){ clearInterval(MOB.iv); MOB.run=false; mobSave(false); const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
 function mobDraw(){
   let el=$('#mobsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="mobsheet" hidden></div>'); el=$('#mobsheet') }
   const n=MOB.l.length;
@@ -5544,7 +5571,7 @@ function spCreate(){
   const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debout:d.debout===true})
     :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debout:d.debout===true,debut:today(),tests:memeTest?(old.tests||[]).slice():[],fait:[]};
   if(isFinite(tv))p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v:tv}]);
-  R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
+  mobOubli(); R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
   toast(same?'Programme mis à jour.':'Ton programme de souplesse est prêt.');
 }
 function spTest(){
@@ -5606,13 +5633,14 @@ function spMain(p){
     :auj
     ?["La séance du jour est enregistrée. Laisse maintenant le corps assimiler le travail.","C'est fait pour aujourd'hui. Inutile d'ajouter de l'intensité."]
     :["Prévois environ "+mn+" minutes. Entre dans chaque posture progressivement, sans forcer.","La séance du jour dure environ "+mn+" minutes. Respire calmement et reste dans une amplitude maîtrisée."];
+  const gd=mobGarde();
   const flexKey='flex|'+p.obj+'|'+(fin?'fin':idle>=7?'retour':done>=p.jours?'semaine':!last?'debut':auj?'fait':'jour')+'|'+w;
   const say=fSay(fin?'explain':idle>=7?'retour':done>=p.jours?'repos':!last?'explain':auj?'repos':'souplesse',fCoachPick(flexKey,flexLines));
   return `<div class="card"><div><div class="eyebrow">Objectif souplesse</div><h2 style="font-size:20px;margin-top:2px">${esc(o.n)}</h2>
       <p class="sub">${fin?`Programme de ${L} semaines terminé`:o.fixe?`<span>Semaine</span> ${w+1} · <span>routine fixe</span>`:`Semaine ${w+1} sur ${L} · phase ${ph+1} : ${SP_PH[ph]}`}</p></div>
     ${say}
     <div class="sp-dots">${Array.from({length:p.jours},(_,k)=>`<i class="${k<done?'on':''}"></i>`).join('')}<span class="small muted">${Math.min(done,p.jours)} / ${p.jours} séances cette semaine${auj?' · séance du jour faite ✓':''}</span></div>
-    <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}${noMatch?'<button class="btn lime" data-act="sp-edit">Adapter mes réglages</button>':`<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button>`}</div></div>
+    <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}${noMatch?'<button class="btn lime" data-act="sp-edit">Adapter mes réglages</button>':gd?`<button class="btn lime" data-act="sp-reprendre"><span>Reprendre la séance</span> · ${mobNum(gd.l,gd.i)}</button><button class="btn" data-act="sp-go">Recommencer au début</button>`:`<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button>`}</div></div>
   ${noMatch?'':spCarte(ids)}
   <div class="card"><div><h2>Au programme</h2><p class="sub">${o.fixe?'Enchaînement automatique : tu poses le téléphone et tu suis.':`Échauffement (${warmCount} mouvements adaptés), puis ${ids.length} exercices`}</p></div>
     ${noMatch?'<p class="small muted">Aucun exercice ne correspond aux réglages actuels. Pour respecter tes précautions, ajuste ton objectif ou tes zones sensibles avant de lancer une séance.</p>':''}
@@ -6661,8 +6689,9 @@ const ACT={
   'mob-run':()=>mobRun(),
   'mob-next':()=>{ const r=MOB.auto&&MOB.run; MOB.i++; mobStep(); if(r)mobRun() },
   'mob-prev':()=>{ if(MOB.i>0){ const r=MOB.auto&&MOB.run; MOB.i--; if(MOB.auto&&MOB.i>0&&MOB.l[MOB.i][0]==='pause')MOB.i--; mobStep(); if(r)mobRun() } },
-  'mob-close':()=>mobClose(),
-  'mob-end':()=>{ mobClose(); if(MOB.ctx==='soup')spDone(); else { cur.mob=MOB.r; saveCur(); renderEditor() } },
+  'mob-close':()=>{ mobClose(); if(S.tab==='souplesse')renderSouplesse(); bandeSeance() },
+  'sp-reprendre':()=>{ if(S.tab!=='souplesse')showTab('souplesse'); if(mobReprendre())bandeSeance(); else renderSouplesse() },
+  'mob-end':()=>{ mobClose(); if(MOB.ctx==='soup'){ mobOubli(); spDone() } else { cur.mob=MOB.r; saveCur(); renderEditor() } },
   'sp-obj':b=>{ spGrab(); S.spd.obj=b.dataset.o; S.spd.jours=SP_OBJ[S.spd.obj].fixe?Math.max(4,S.spd.jours):Math.min(4,S.spd.jours); renderSouplesse() },
   'sp-niv':b=>{ spGrab(); S.spd.niv=b.dataset.v; renderSouplesse() },
   'sp-jours':b=>{ spGrab(); S.spd.jours=+b.dataset.v; renderSouplesse() },
@@ -6677,7 +6706,7 @@ const ACT={
   'sp-edit':()=>{ S.spEdit=true; S.spd=null; renderSouplesse(); window.scrollTo(0,0) },
   'sp-cancel':()=>{ S.spEdit=false; S.spd=null; renderSouplesse() },
   'sp-cycle':()=>{ const p=R.reg.soup; if(!p)return; p.debut=today(); saveReg(); renderSouplesse(); toast('Nouveau cycle lancé.') },
-  'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
+  'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; mobOubli(); delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
   spz:b=>{ const g=b.dataset.g, p=R.reg.soup, el=$('#spz-info'); $$('#tab-souplesse .bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`#tab-souplesse .bm .m[data-g="${g}"]`).forEach(x=>x.classList.add('sel')); if(!el||!p)return;
     const l=spIds(p).filter(i=>spMus(i).some(z=>z.includes(g))); el.innerHTML=`<b>${esc(g)}</b> : `+(l.length?l.map(i=>`<span>${esc(SP_EX[i][0])}</span>`).join(', '):'<span>pas étiré aujourd\'hui</span>') },
   'nu-ok':()=>nuOk(),
@@ -7052,6 +7081,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
   if(db){ S.mode='db'; subscribe(); pump() }
   else{ S.mode='local'; S.loaded=true; loadLocal(); if(q.length){q.length=0;saveLocal()} initTabsDefault(); syncTimerFromReg(); onData() }
   setStatus();
+  { const g=mobGarde(); if(g&&g.ouvert){ showTab('souplesse'); mobReprendre(); toast('Ta séance reprend là où tu en étais.') } }
   try{ dl=C?await C.use('downloads'):null }catch(e){ dl=null }
   if(NAT)dl={save:NAT.enregistrer};
   if(!dl&&!C)dl={save:async o=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.data],{type:'application/octet-stream'}));a.download=o.filename;document.body.appendChild(a);a.click();a.remove()}};
@@ -7062,7 +7092,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v129';
+const FERRO_V='v130';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

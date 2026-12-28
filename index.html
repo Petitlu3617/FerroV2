@@ -1680,6 +1680,7 @@ Exercice|Exercise|Ejercicio|Esercizio|التمرين|动作|एक्सरस�
 Mesure|Measure|Medida|Misura|المقياس|指标|माप|মাপ|Medida|Показатель|Ukuran
 Mesure affichée|Displayed metric|Medida mostrada|Misura visualizzata|المقياس المعروض|显示的指标|दिखाया गया माप|দেখানো মাপ|Métrica exibida|Отображаемый показатель|Ukuran yang ditampilkan
 Charge (kg)|Weight (kg)|Peso (kg)|Carico (kg)|الوزن (كغ)|重量（kg）|वज़न (kg)|ওজন (kg)|Carga (kg)|Вес (кг)|Beban (kg)
+Répétitions (total de la séance)|Reps (session total)|Repeticiones (total de la sesión)|Ripetizioni (totale della seduta)|التكرارات (مجموع الحصة)|次数（本次训练总计）|रेप्स (वर्कआउट का कुल)|রেপস (ওয়ার্কআউটের মোট)|Repetições (total do treino)|Повторения (всего за тренировку)|Repetisi (total latihan)
 Répétitions (meilleure série)|Reps (best set)|Repeticiones (mejor serie)|Ripetizioni (serie migliore)|التكرارات (أفضل مجموعة)|次数（最佳一组）|रेप्स (सबसे अच्छा सेट)|রেপস (সেরা সেট)|Repetições (melhor série)|Повторения (лучший подход)|Repetisi (set terbaik)
 Volume (kg)|Volume (kg)|Volumen (kg)|Volume (kg)|الحجم (كغ)|训练量（kg）|वॉल्यूम (kg)|ভলিউম (kg)|Volume (kg)|Объём (кг)|Volume (kg)
 1RM estimé (kg)|Estimated 1RM (kg)|1RM estimado (kg)|1RM stimato (kg)|1RM التقديري (كغ)|估算 1RM（kg）|अनुमानित 1RM (kg)|আনুমানিক 1RM (kg)|1RM estimado (kg)|Расчётный 1ПМ (кг)|Perkiraan 1RM (kg)
@@ -3240,7 +3241,7 @@ const TITLES={accueil:"Vue d'ensemble",seance:'Séance en cours',historique:'Mes
 /* ---------- Données ---------- */
 const R={seances:{},mesures:{},activites:{},reg:{repos:90,auto:true,son:'rock'},prog:{seances:[]}};
 let ver=0, idxCache=null, idxVer=-1;
-const S={addSS:false,sport:'course',spm:'dist',pe:null,mode:'loading',loaded:false,tab:'accueil',exo:null,metric:'max',mes:'poids',histN:15,filtre:'',err:''};
+const S={addSS:false,sport:'course',spm:'dist',pe:null,mode:'loading',loaded:false,tab:'accueil',exo:null,metric:'vol',mes:'poids',histN:15,filtre:'',err:''};
 const NAT=window.FerroNatif||null; // présent seulement dans l'appli Android (dossier android-app)
 let natOk=!!NAT; // passe à faux si le minuteur natif échoue : la sonnerie web prend alors le relais
 let db=null, dl=null, working=false; const pending={}, over={}, q=[];
@@ -3606,7 +3607,7 @@ function renderAccueil(){
 }
 
 /* ---------- Historique, progression, records ---------- */
-const METRICS_=()=>({max:['Charge ('+wU()+')',wU(),s=>wv(s.maxKg)],reps:['Répétitions (meilleure série)','reps',s=>s.maxReps],vol:['Volume ('+wU()+')',wU(),s=>Math.round(wLb()?s.vol/LB:s.vol)],e1:['1RM estimé ('+wU()+')',wU(),s=>wv(Math.round(s.e1*10)/10)]});
+const METRICS_=()=>({max:['Charge ('+wU()+')',wU(),s=>wv(s.maxKg)],reps:['Répétitions (meilleure série)','reps',s=>s.maxReps],tot:['Répétitions (total de la séance)','reps',s=>s.sets.reduce((n,x)=>n+x.reps,0)],vol:['Volume ('+wU()+')',wU(),s=>Math.round(wLb()?s.vol/LB:s.vol)],e1:['1RM estimé ('+wU()+')',wU(),s=>wv(Math.round(s.e1*10)/10)]});
 function progTiles(){ // volume de la semaine et dernier record, en tête de « Mes progrès »
   const w0=iso(monday(new Date())), volW=realSessions().filter(s=>s.date>=w0).reduce((a,s)=>a+sumS(s).v,0), rec=lastRecord();
   return `<div class="tiles">
@@ -3630,11 +3631,11 @@ function renderHistorique(){
   const keys=Object.keys(ex).sort((a,b)=>ex[a].nom.localeCompare(ex[b].nom,LANG));
   if(!keys.length){ el.innerHTML=h; return }
   if(!S.exo||!ex[S.exo])S.exo=keys.slice().sort((a,b)=>ex[b].sessions.length-ex[a].sessions.length)[0];
-  const o=ex[S.exo], pdc=o.sessions.every(s=>s.maxKg===0); let mk=S.metric; if(pdc)mk='reps';
+  const o=ex[S.exo], pdc=o.sessions.every(s=>s.maxKg===0); let mk=S.metric; if(pdc&&mk!=='reps')mk='tot'; // au poids du corps : total des répétitions
   const METRICS=METRICS_(), [lab,unit,fn]=METRICS[mk], pts=o.sessions.map(s=>({d:s.date,v:fn(s)}));
   h+=`<div class="card"><div><h2>Progression par exercice</h2><p class="sub">Compare tes charges, répétitions et volume au fil du temps.</p></div>
     <select id="sel-exo" aria-label="Exercice">${keys.map(k=>`<option value="${esc(k)}"${k===S.exo?' selected':''}>${esc(ex[k].nom)}</option>`).join('')}</select>
-    <select id="sel-metric" aria-label="Mesure">${Object.keys(METRICS).map(k=>`<option value="${k}"${k===mk?' selected':''}${pdc&&k!=='reps'?' disabled':''}>${METRICS[k][0]}</option>`).join('')}</select>
+    <select id="sel-metric" aria-label="Mesure">${Object.keys(METRICS).map(k=>`<option value="${k}"${k===mk?' selected':''}${pdc&&k!=='reps'&&k!=='tot'?' disabled':''}>${METRICS[k][0]}</option>`).join('')}</select>
     <div class="chart" id="ch-exo"></div>${deltaLine(pts,unit)}${tableOf(pts,unit,lab)}</div>`;
   const lim=iso(addDays(new Date(),-14));
   const cards=keys.map(k=>{
@@ -7146,7 +7147,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v131';
+const FERRO_V='v132';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

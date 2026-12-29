@@ -370,10 +370,13 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .bm .m.l3,.bm-leg .l3{fill:var(--lime);background:var(--lime)}
 .bm .m.sel{stroke:var(--ink);stroke-width:1.6}
 /* Séance guidée : l'en-tête et le texte défilent, les boutons restent visibles en bas */
-#mobsheet>.card{display:flex;flex-direction:column;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 88px);overflow:auto;padding-bottom:0}
+#mobsheet>.card{display:flex;flex-direction:column;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 88px);overflow:auto;padding-bottom:0}
 #mobsheet>.card>*{flex-shrink:0}
 #mobsheet .mob-done{padding-bottom:16px}
-#mobsheet .mob-ctl{position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:12px 16px 16px;background:var(--card);border-top:1px solid var(--line);flex-wrap:nowrap}
+#mobsheet .mob-foot{position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:6px 16px 16px;background:var(--card);border-top:1px solid var(--line)}
+#mobsheet .mob-foot .mob-big{font-size:48px;margin:0 0 8px}#mobsheet .mob-foot .mob-big.reps{font-size:26px}
+#mobsheet .mob-ctl{flex-wrap:nowrap}
+#mobsheet .head{flex-wrap:nowrap;align-items:flex-start}#mobsheet .head>div{min-width:0}#mobsheet .head .btn{flex:none}
 #mobsheet .mob-ctl .btn{white-space:nowrap;padding-inline:8px;min-width:0}
 .encours{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
 .encours[hidden]{display:none}.encours svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -3565,6 +3568,19 @@ function kcalAct(a){ if(a.kcal>0)return a.kcal; const kg=bodyKg(), h=a.duree/360
 function kcalSeance(s){ const t=sumS(s); if(!t.n)return 0; const h=Math.max(s.duree||0,t.n*150)/3600; return Math.round(5*bodyKg()*h) }
 const kcalTxt=k=>'~'+nf0.format(k)+' kcal';
 function seanceItem(s){const t=sumS(s);return `<div class="item"><span class="badge">${esc(tag(s.nom))}</span><div class="tx"><b>${esc(s.nom||'Séance')} · ${esc(dShort.format(toDate(s.date)))}</b><span>${t.ex} exercice${t.ex>1?'s':''} · ${t.n} série${t.n>1?'s':''} validée${t.n>1?'s':''}${s.duree?' · '+durTxt(s.duree):''}${t.n?' · '+kcalTxt(kcalSeance(s)):''}</span></div><span class="muted small num" style="white-space:nowrap">${wvol(t.v)} ${wU()}</span></div>`}
+/* Calendrier des 16 dernières semaines (Vue d'ensemble et Souplesse) */
+function heatCells(byDay){
+  const now=new Date(), m0=monday(now);
+  const first=addDays(m0,-7*15), tISO=iso(now); let cells='', prevM=-1;
+  for(let w=0;w<16;w++){
+    const ws=addDays(first,w*7); if((ws.getMonth()!==prevM&&w<15)||w===0)cells+=`<span class="mo" style="grid-column:${w+2};grid-row:1">${esc(dMon.format(ws))}</span>`;
+    prevM=ws.getMonth();
+    for(let d=0;d<7;d++){const day=addDays(ws,d),k=iso(day),fut=k>tISO;
+      cells+=`<span class="c${byDay[k]?' on':''}${fut?' fut':''}${k===tISO?' today':''}" style="grid-column:${w+2};grid-row:${d+2}" title="${esc(dLong.format(day))}${byDay[k]?' : séance':''}"></span>`}
+  }
+  [0,1,2,3,4,5,6].map(i=>new Intl.DateTimeFormat(LOC(),{weekday:'narrow'}).format(new Date(2024,0,1+i))).forEach((c,i)=>cells+=`<span class="lab" style="grid-column:1;grid-row:${i+2}">${c}</span>`);
+  return cells;
+}
 function renderAccueil(){
   const el=$('#tab-accueil'), l=realSessions(), now=new Date(), m0=monday(now), obj=R.reg.obj||0;
   const byDay={}, acts=actAll(); l.forEach(s=>byDay[s.date]=(byDay[s.date]||0)+1); acts.forEach(a=>byDay[a.date]=(byDay[a.date]||0)+1);
@@ -3575,14 +3591,7 @@ function renderAccueil(){
     <div class="tile tap" data-act="det" data-k="reg" role="button" tabindex="0" aria-label="Voir la régularité"><div class="l"><span>Cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${cw}${obj?`<small> / ${obj} séances</small>`:''}</div><div class="d">${!obj?'<button class="link" data-act="det" data-k="reg">Fixer un objectif</button>':streak>0?streak+' semaine'+(streak>1?'s':'')+" d'affilée à l'objectif":'Objectif pas encore atteint'}</div></div>
     <div class="tile tap" data-act="tab" data-t="historique" role="button" tabindex="0" aria-label="Voir mes progrès"><div class="l"><span>Mes progrès</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${l.length}<small> ${l.length>1?'séances':'séance'}</small></div><div class="d">Historique, courbes et records</div></div></div>`;
   S.det={};
-  const first=addDays(m0,-7*15), tISO=iso(now); let cells='', prevM=-1;
-  for(let w=0;w<16;w++){
-    const ws=addDays(first,w*7); if((ws.getMonth()!==prevM&&w<15)||w===0)cells+=`<span class="mo" style="grid-column:${w+2};grid-row:1">${esc(dMon.format(ws))}</span>`;
-    prevM=ws.getMonth();
-    for(let d=0;d<7;d++){const day=addDays(ws,d),k=iso(day),fut=k>tISO;
-      cells+=`<span class="c${byDay[k]?' on':''}${fut?' fut':''}${k===tISO?' today':''}" style="grid-column:${w+2};grid-row:${d+2}" title="${esc(dLong.format(day))}${byDay[k]?' : séance':''}"></span>`}
-  }
-  [0,1,2,3,4,5,6].map(i=>new Intl.DateTimeFormat(LOC(),{weekday:'narrow'}).format(new Date(2024,0,1+i))).forEach((c,i)=>cells+=`<span class="lab" style="grid-column:1;grid-row:${i+2}">${c}</span>`);
+  const cells=heatCells(byDay);
   S.det.reg=`<div class="card"><div class="head"><div><h2>Régularité</h2><p class="sub">Jours d'entraînement · 16 dernières semaines</p></div>
     <span class="step"><button data-act="obj" data-d="-1" aria-label="Baisser l'objectif hebdomadaire">−</button><b class="num">${obj?obj+' / sem.':'–'}</b><button data-act="obj" data-d="1" aria-label="Augmenter l'objectif hebdomadaire">+</button></span></div>
     <div class="heat" role="img" aria-label="Calendrier des jours d'entraînement">${cells}</div></div>`;
@@ -5148,13 +5157,13 @@ function mobDraw(){
     <div class="mob-bar"><i style="width:${Math.round(MOB.i/n*100)}%"></i></div>
     ${x[0]==='pause'&&!x[7]?'<div class="sp-pause">Pause · respire et relâche</div>':(x[7]?'<div class="exanim'+(/\.svg$|^rd1-/i.test(x[7])?' fixe':'')+'" role="img" aria-label="Position de départ et position d\'arrivée"><img src="exos/'+x[7]+(x[7].toLowerCase().endsWith('.svg')?'':'.jpg')+'" alt="" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()"><span class="eximgerr" hidden>Illustration indisponible sur cet appareil.</span>'+(/\.svg$|^rd1-/i.test(x[7])?'':'<span class="exdot"><i></i><i></i></span>')+'</div>'+(/^rd1?-/.test(x[7])?'<p class="small muted" style="margin:0" translate="no"><a href="https://repdb.co" target="_blank" rel="noopener">Exercise data by RepDB (repdb.co)</a></p>':'')+(/banded-/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre une sangle : tes mains suffisent.</p>':/knee-to-chest/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre un seul genou : ramène les deux.</p>':/grand-ecart-depart/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre le départ : de là, glisse le talon avant et recule la jambe arrière.</p>':/ecart-lateral-bas/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre les mains jointes : pose plutôt les tiennes au sol.</p>':/mains-derriere/.test(x[7])?'<p class="small muted" style="margin:0">L\'image montre les mains sur les reins : croise plutôt les doigts et tends les bras.</p>':'')+(/^ek-/.test(x[7])?'<p class="small muted" style="margin:0" translate="no">© <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>':''):'')}
     ${MOB.ctx==='soup'?spZones(x[0],SP_EX[x[0]]&&SP_EX[x[0]][2]==='h'&&!/^tenu-/.test(x[0])):''}
-    <div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
     <p class="mob-txt">${esc(x[5])}</p>
     ${x[9]?`<p class="small muted" style="margin:0"><b>Pourquoi :</b> ${esc(x[9])}</p>`:''}
     ${x[6]?`<div class="exerr"><b>Point clé</b><span>${esc(x[6])}</span></div>`:''}
+    <div class="mob-foot"><div class="mob-big${t?'':' reps'}" id="mob-t">${t?mobFmt(MOB.left):esc(x[3])}</div>
     <div class="row mob-ctl"><button class="btn" data-act="mob-prev"${MOB.i?'':' disabled'}>‹ Précédent</button>${t
       ?`<button class="btn lime" data-act="mob-run">${MOB.run?'Pause':MOB.left<t?'Reprendre':'Démarrer'}</button><button class="btn" data-act="mob-next">Suivant ›</button>`
-      :`<button class="btn lime" data-act="mob-next">Fait →</button>`}</div>
+      :`<button class="btn lime" data-act="mob-next">Fait →</button>`}</div></div>
   </div>`;
   el.hidden=false;
 }
@@ -5621,7 +5630,7 @@ function spCreate(){
   const p=same?Object.assign({},old,{age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debout:d.debout===true})
     :{obj:d.obj,age,niv:d.niv,jours:d.jours,zones:d.zones.slice(),mode:d.mode||'auto',debout:d.debout===true,debut:today(),tests:memeTest?(old.tests||[]).slice():[],fait:[]};
   if(isFinite(tv))p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v:tv}]);
-  mobOubli(); R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
+  mobOubli(); R.reg.soupLog=spLog(); R.reg.soup=p; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); window.scrollTo(0,0);
   toast(same?'Programme mis à jour.':'Ton programme de souplesse est prêt.');
 }
 function spTest(){
@@ -5629,9 +5638,19 @@ function spTest(){
   if(!isFinite(v)||v<0||v>600){ toast('Entre ton résultat en chiffres.'); el.focus(); return }
   p.tests=(p.tests||[]).filter(x=>x.d!==today()).concat([{d:today(),v}]); saveReg(); renderSouplesse(); toast('Test enregistré.');
 }
+/* Journal des séances de souplesse : gardé même si l'objectif change ou si le programme est arrêté */
+function spLog(){ return [...new Set((R.reg.soupLog||[]).concat((R.reg.soup||{}).fait||[]))].sort() }
+function spLogCard(){
+  const l=spLog(); if(!l.length)return '';
+  const m0=iso(monday(new Date())), t=today(), by={}; l.forEach(d=>by[d]=1);
+  const tile=(n,v)=>`<div class="tile"><div class="l"><span>${n}</span></div><div class="n" style="margin-top:auto">${v}</div></div>`;
+  return `<div class="card"><div><h2>Séances enregistrées</h2><p class="sub">Jours d'entraînement · 16 dernières semaines</p></div>
+    <div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))">${tile('Total',l.length)}${tile('Ce mois-ci',l.filter(d=>d.slice(0,7)===t.slice(0,7)).length)}${tile('Cette semaine',l.filter(d=>d>=m0).length)}</div>
+    <div class="heat" role="img" aria-label="Calendrier des jours d'entraînement">${heatCells(by)}</div></div>`;
+}
 function spDone(){
   const p=R.reg.soup; if(!p)return; const t=today();
-  p.fait=(p.fait||[]).filter(d=>d!==t).concat([t]).slice(-300); saveReg(); if(S.tab==='souplesse')renderSouplesse(); toast('Séance de souplesse enregistrée.');
+  p.fait=(p.fait||[]).filter(d=>d!==t).concat([t]).slice(-300); R.reg.soupLog=spLog(); saveReg(); if(S.tab==='souplesse')renderSouplesse(); toast('Séance de souplesse enregistrée.');
 }
 function spSetup(){
   const d=spDraft(), o=SP_OBJ[d.obj], chg=S.spEdit&&R.reg.soup&&R.reg.soup.obj!==d.obj;
@@ -5691,6 +5710,7 @@ function spMain(p){
     ${say}
     <div class="sp-dots">${Array.from({length:p.jours},(_,k)=>`<i class="${k<done?'on':''}"></i>`).join('')}<span class="small muted">${Math.min(done,p.jours)} / ${p.jours} séances cette semaine${auj?' · séance du jour faite ✓':''}</span></div>
     <div class="row">${fin?'<button class="btn lime" data-act="sp-cycle">Nouveau cycle</button>':''}${noMatch?'<button class="btn lime" data-act="sp-edit">Adapter mes réglages</button>':gd?`<button class="btn lime" data-act="sp-reprendre"><span>Reprendre la séance</span> · ${mobNum(gd.l,gd.i)}</button><button class="btn" data-act="sp-go">Recommencer au début</button>`:`<button class="btn${fin?'':' lime'}" data-act="sp-go">${auj?'Refaire une séance':'Lancer la séance'} · ~${mn} min</button>`}</div></div>
+  ${spLogCard()}
   ${noMatch?'':spCarte(ids)}
   <div class="card"><div><h2>Au programme</h2><p class="sub">${o.fixe?'Enchaînement automatique : tu poses le téléphone et tu suis.':`Échauffement (${warmCount} mouvements adaptés), puis ${ids.length} exercices`}</p></div>
     ${noMatch?'<p class="small muted">Aucun exercice ne correspond aux réglages actuels. Pour respecter tes précautions, ajuste ton objectif ou tes zones sensibles avant de lancer une séance.</p>':''}
@@ -5706,7 +5726,7 @@ function spMain(p){
 }
 function renderSouplesse(){
   const el=$('#tab-souplesse'), p=R.reg.soup;
-  el.innerHTML=p&&SP_OBJ[p.obj]&&!S.spEdit?spMain(p):spSetup();
+  el.innerHTML=p&&SP_OBJ[p.obj]&&!S.spEdit?spMain(p):(p?'':spLogCard())+spSetup();
 }
 /* Séance : échauffement, stagnation, ressenti */
 function smWarmIdx(){ for(let i=0;i<cur.exos.length;i++){ const e=cur.exos[i], W=(e.series[0]&&e.series[0].kg)||0; if(muscles(e.nom).length>1&&W>=20)return i } return -1 }
@@ -6758,7 +6778,7 @@ const ACT={
   'sp-edit':()=>{ S.spEdit=true; S.spd=null; renderSouplesse(); window.scrollTo(0,0) },
   'sp-cancel':()=>{ S.spEdit=false; S.spd=null; renderSouplesse() },
   'sp-cycle':()=>{ const p=R.reg.soup; if(!p)return; p.debut=today(); saveReg(); renderSouplesse(); toast('Nouveau cycle lancé.') },
-  'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; mobOubli(); delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
+  'sp-stop':b=>{ if(!S.spStop||Date.now()-S.spStop>4000){ S.spStop=Date.now(); b.textContent="Touche encore pour confirmer"; return } S.spStop=0; mobOubli(); R.reg.soupLog=spLog(); delete R.reg.soup; saveReg(); S.spd=null; S.spEdit=false; renderSouplesse(); toast('Programme de souplesse arrêté.') },
   spz:b=>{ const g=b.dataset.g, p=R.reg.soup, el=$('#spz-info'); $$('#tab-souplesse .bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`#tab-souplesse .bm .m[data-g="${g}"]`).forEach(x=>x.classList.add('sel')); if(!el||!p)return;
     const l=spIds(p).filter(i=>spMus(i).some(z=>z.includes(g))); el.innerHTML=`<b>${esc(g)}</b> : `+(l.length?l.map(i=>`<span>${esc(SP_EX[i][0])}</span>`).join(', '):'<span>pas étiré aujourd\'hui</span>') },
   'nu-ok':()=>nuOk(),
@@ -7147,7 +7167,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v132';
+const FERRO_V='v133';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

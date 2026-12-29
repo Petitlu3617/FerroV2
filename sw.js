@@ -1,7 +1,14 @@
 /* Ferro : fonctionne hors connexion après la première ouverture */
-const CACHE='ferro-v2-cache-v132'; // même numéro que FERRO_V dans index.html
+const CACHE='ferro-v2-cache-v133'; // même numéro que FERRO_V dans index.html
 const IMG='ferro-v2-cache-img-1'; // à augmenter seulement si une image change sans changer de nom
 const APP=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-48.png','./assets/ferro-kangourou.svg','./fonts/inter-latin.woff2','./confidentialite.html'];
+
+/* Images recentrées en v133 : retéléchargées une seule fois (hors ligne, l'ancienne reste) */
+const RECENTREES=new Set(["rd-bulgarian-split-squat.jpg", "rd-dumbbell-front-raise.jpg", "rd-hang-clean.jpg", "rd-one-arm-kettlebell-row.jpg", "rd-pistol-squat.jpg", "rd-push-jerk.jpg", "rd-push-up.jpg", "rd-snatch.jpg", "rd-split-squat.jpg", "rd-standing-hip-abduction.jpg", "rd1-banded-figure-4-stretch.jpg", "rd1-childs-pose.jpg", "rd1-cross-body-shoulder-stretch.jpg", "rd1-ecart-lateral-bas.jpg", "rd1-grand-ecart-depart.jpg", "rd1-releve-avant.jpg", "rd1-standing-forward-fold.jpg"].map(n=>'./exos/'+n));
+async function rafraichirImages(){
+  const cache=await caches.open(IMG);
+  await Promise.all([...RECENTREES].map(async p=>{ try{ const r=await fetch(new Request(p,{cache:'reload'})); if(r.ok)await cache.put(p,r) }catch(_){} }));
+}
 
 async function cacheExerciseImages(){
   try{
@@ -35,6 +42,7 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
     await self.clients.claim();
+    await rafraichirImages();
     await cacheExerciseImages(); // reprend les images déjà sur le téléphone, ne télécharge que les nouvelles
     for(const k of await caches.keys())if(k.startsWith('ferro-v2-cache-')&&k!==CACHE&&k!==IMG)await caches.delete(k);
   })());

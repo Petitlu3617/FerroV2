@@ -389,7 +389,7 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 .bm-leg .l0{background:color-mix(in srgb,var(--ink) 13%,var(--card))}
 .warm{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13.5px;background:var(--lime-soft);color:var(--ink);border-radius:12px;padding:8px 12px}
 .warm b{color:var(--lime);font-weight:700} .mob-big{font-size:56px;font-weight:800;line-height:1.1;text-align:center;color:var(--lime);font-variant-numeric:tabular-nums;margin:4px 0} .mob-big.reps{font-size:30px} .mob-bar{height:6px;border-radius:3px;background:var(--chip);overflow:hidden}.mob-bar i{display:block;height:100%;background:var(--lime);transition:width .3s} .mob-ctl{justify-content:space-between}.mob-ctl .btn{flex:1} .mob-txt{margin:0;font-size:15px} .fm{width:92px;height:auto;flex:none;display:block;object-fit:contain;overflow:visible;transform-origin:50% 85%}.mob-done .fm{width:128px}.fm-idle{animation:ferro-breathe 3s ease-in-out infinite}.fm-cheer,.fm-record{animation:ferro-hop .85s ease-in-out infinite}.fm-retour,.fm-explain{animation:ferro-sway 2s ease-in-out infinite}.fm-course{animation:ferro-run .38s ease-in-out infinite alternate}.fm-muscu,.fm-crossfit{animation:ferro-flex 1.8s ease-in-out infinite}.fm-sleep,.fm-repos{animation:ferro-sleep 3s ease-in-out infinite}.fm-souplesse{animation:ferro-stretch 2.2s ease-in-out infinite}.fm-echauffement{animation:ferro-hop 1.1s ease-in-out infinite}@keyframes ferro-breathe{50%{transform:translateY(-2px) scale(1.012)}}@keyframes ferro-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px)}}@keyframes ferro-sway{50%{transform:rotate(3deg)}}@keyframes ferro-run{to{transform:translateY(-3px) rotate(2deg)}}@keyframes ferro-flex{50%{transform:scale(1.025)}}@keyframes ferro-sleep{50%{transform:translateY(3px) rotate(-2deg)}}@keyframes ferro-stretch{50%{transform:scale(1.025,1.04)}}@media(prefers-reduced-motion:reduce){.fm{animation:none!important}}.fm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fm-grid div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;color:var(--ink2);text-align:center}.fm-grid .fm{width:100%;max-width:96px}.fm-say{display:flex;gap:12px;align-items:center}.fm-bub{flex:1;min-width:0;background:var(--chip);border-radius:14px;padding:10px 12px;font-size:14.5px;position:relative}.fm-bub:before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--chip);border-left:0}.fm-say.sm .fm{width:66px}.fm-say.sm .fm-bub{font-size:14px} .fm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fm-grid div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;color:var(--ink2);text-align:center}.fm-grid .fm{width:100%;max-width:96px} .fm-say{display:flex;gap:12px;align-items:center}.fm-bub{flex:1;min-width:0;background:var(--chip);border-radius:14px;padding:10px 12px;font-size:14.5px;position:relative} .fm-bub:before{content:'';position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--chip);border-left:0} @media (prefers-reduced-motion:reduce){.fm *{animation:none!important}} .sp-o{text-align:start}.sp-o[aria-pressed=true]{border-color:var(--lime);background:var(--lime-soft)} #tab-souplesse input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-height:44px;font-size:16px;width:100%;text-align:start} .sp-dots{display:flex;gap:6px;align-items:center}.sp-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--lime)}.sp-dots i.on{background:var(--lime)} .sp-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center}.sp-bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}.sp-bar i{display:block;height:100%;background:var(--lime);border-radius:5px} .sp-learn summary{cursor:pointer;font-weight:600;color:var(--lime);min-height:32px}.sp-learn p{margin:8px 0 0} .sp-ul{margin:6px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px}
-.tip-up{color:var(--lime)}
+.tip-up{color:var(--lime)}.plusp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;font-size:13.5px}
 .rpe{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 2px 25px;font-size:13px;color:var(--ink2)}
 .rpe button[data-v]{min-width:36px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:700;font-variant-numeric:tabular-nums}
 .rpe button[data-v="10"]{border-color:var(--danger-line);color:var(--danger)}
@@ -3316,7 +3316,7 @@ function index(){
       vol+=kg*x.reps;
       if(x.reps>maxReps||(x.reps===maxReps&&kg>maxRepsKg)){maxReps=x.reps;maxRepsKg=kg}
     }
-    o.sessions.push({id:s.id,date:s.date,sets,maxKg,maxKgReps,e1,vol,maxReps,maxRepsKg});
+    o.sessions.push({id:s.id,date:s.date,plus:e.plus||0,sets,maxKg,maxKgReps,e1,vol,maxReps,maxRepsKg});
   }
   idxVer=ver; return idxCache={list,ex};
 }
@@ -3413,6 +3413,27 @@ function cmpBilan(l,inv){
 }
 const dlHtml=c=>c?`<b class="dl ${c.cls}" aria-hidden="true">${c.txt}</b>`:'<b class="dl" hidden aria-hidden="true"></b>';
 const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+/* Charge suivante : « plus » (en kg, négatif pour les machines assistées) est noté sur l'exercice de la séance ; newRows l'ajoute à la séance d'après, une seule fois */
+const plusKg=(kg,d)=>kg>0&&d?Math.max(0,Math.round((kg+d)*1000)/1000):kg;
+const plusPas=()=>wLb()?[2.5,5,10]:[1,2,2.5,5];
+const plusDef=k=>{ const v=(R.reg.plusPas||{})[k]; return plusPas().includes(v)?v:wLb()?5:2.5 };
+const cibleMax=v=>{ const m=String(v==null?'':v).match(/\d+/g); return m?Math.max(...m.map(Number)):0 };
+const plusOk=e=>e.series.some(x=>x.kg>0)&&!(isBandEx(e.nom)&&bands().length);
+function plusSet(e,pas){ const k=key(e.nom); e.plus=Math.round(wIn(pas)*cmpInv(e.nom)*1e4)/1e4; R.reg.plusPas=Object.assign({},R.reg.plusPas,{[k]:pas}); saveReg() }
+const plusBtn=(e,i,ok)=>plusOk(e)?`<button class="btn sm${e.plus||ok?' lime':''}" data-act="plus" data-i="${i}" aria-pressed="${!!e.plus}">${e.plus?'✓ ':'↑ '}<span>${T5('Plus lourd la prochaine fois','Heavier next time','Más peso la próxima vez','Più peso la prossima volta','وزن أثقل المرة القادمة','下次加重','अगली बार ज़्यादा वज़न','পরের বার বেশি ওজন','Mais carga na próxima','В следующий раз тяжелее','Lebih berat lain kali')}</span></button>`:'';
+const plusFait=(e,pt)=>e.series.length>0&&e.series.every(x=>{ const c=cibleMax(x.cible||(pt&&pt.reps)); return isDone(x)&&c>0&&x.reps>=c });
+function plusPanel(e,i){
+  if(!e.plus||!plusOk(e))return '';
+  const l=e.series.filter(isDone), b=(l.length?l:e.series).map(x=>x.kg||0), uni=b.every(v=>Math.abs(v-b[0])<.01), pas=Math.round(Math.abs(wv(e.plus))*10)/10, sg=e.plus<0?'−':'+';
+  return `<div class="plusp"><span>${T5('Prochaine fois','Next time','La próxima vez','Prossima volta','المرة القادمة','下次','अगली बार','পরের বার','Próxima vez','В следующий раз','Lain kali')} : <b class="num">${uni?kgTxt(plusKg(b[0],e.plus)):dKgTxt(e.plus)}</b></span><span class="chips">${plusPas().map(v=>`<button class="btn sm${v===pas?' lime':''}" data-act="plus-pas" data-i="${i}" data-v="${v}" aria-pressed="${v===pas}">${sg}${String(v).replace('.',LANG==='en'?'.':',')}</button>`).join('')}</span></div>`;
+}
+/* En début d'exercice : la hausse prévue a été appliquée, ou l'objectif était atteint la dernière fois sans que la charge ait été montée */
+function plusInfo(e,i,k,last,pt){
+  if(!last||!plusOk(e)||e.series.some(isDone))return '';
+  if(last.plus)return `<div class="last tip-up">↑ ${T5('Charge changée comme prévu','Load changed as planned','Carga cambiada como estaba previsto','Carico cambiato come previsto','تم تغيير الوزن كما خططت','已按计划调整重量','योजना के अनुसार वज़न बदला गया','পরিকল্পনা মতো ওজন বদলানো হয়েছে','Carga alterada como planejado','Вес изменён, как запланировано','Beban diubah sesuai rencana')} : ${dKgTxt(last.plus)}</div>`;
+  const c=pt?cibleMax(pt.reps):0; if(!c||last.sets.length<(+pt.series||1)||!last.sets.every(x=>x.reps>=c)||!e.series.every((x,j)=>Math.abs((x.kg||0)-((last.sets[j]||last.sets[last.sets.length-1]).kg||0))<.01))return '';
+  return `<div class="plusp"><span class="tip-up">${T5('Objectif atteint la dernière fois, tu peux monter','You hit your target last time, you can go up','Objetivo alcanzado la última vez, puedes subir','Obiettivo raggiunto la volta scorsa, puoi salire','بلغت الهدف المرة السابقة، يمكنك الزيادة','上次已达成目标，可以加重','पिछली बार लक्ष्य पूरा हुआ, वज़न बढ़ा सकते हो','গতবার লক্ষ্য পূরণ হয়েছে, ওজন বাড়াতে পারো','Meta atingida da última vez, pode subir','В прошлый раз цель достигнута, можно прибавить','Target tercapai terakhir kali, bisa naik')}</span><button class="btn sm lime" data-act="plus-now" data-i="${i}">${dKgTxt(wIn(plusDef(k))*cmpInv(e.nom))}</button></div>`;
+}
 function exoBody(e,i){
   const k=key(e.nom), last=lastTime(k,cur.id), prior=priorSessions(k), pt=progTarget(e.nom);
   let bKg=0,bE1=0,bReps=0,has=prior.length>0,anyPr=false;
@@ -3434,9 +3455,11 @@ function exoBody(e,i){
     <div class="exo-top"><span class="badge">${pad(i+1)}</span><div class="tx"><h3>${esc(e.nom)}${qBtn(e.nom)}</h3><span>${esc(groupeTxt(e.nom))}${pt?` · cible ${pt.series} × ${pt.reps}`:''}</span></div><button class="btn sm" data-act="del-exo" data-i="${i}">Retirer</button></div>
     ${/elastique/.test(na(e.nom))?'':`<div><button class="btn sm${isBandEx(e.nom)?' lime':''}" data-act="band-ex" data-i="${i}" aria-pressed="${isBandEx(e.nom)}">À l'élastique</button></div>`}
     ${last?`<div class="last">Dernière fois (${esc(dShort.format(toDate(last.date)))}) : <span class="num">${esc(last.sets[0].band&&bandName(last.sets[0].band)||kgTxt(last.sets[0].kg||0))} × ${last.sets.map(x=>x.reps).join(' / ')}</span></div>`:''}
+    ${plusInfo(e,i,k,last,pt)}
     ${smExoHints(e,i,k,last)}
     ${isBandEx(e.nom)&&!bands().length?`<p class="small muted" style="margin:0">Ajoute tes élastiques dans Paramètres pour suivre leur résistance.</p>`:''}${rows?`<div class="sethead${bx?' bandrow':''}"><span>N°</span><span>${bx?'Élastique':'Charge'}</span><span></span><span>Reps</span><span>Fait</span><span></span></div><div class="sets">${rows}</div>`:''}
-    <div class="row" style="align-items:center;justify-content:space-between"><button class="btn sm" data-act="add-set" data-i="${i}">+ Série</button><span class="chips">${cmpBilan(cmpL,inv)}${anyPr?'<span class="pill">★ Record battu</span>':''}</span></div>`;
+    <div class="row" style="align-items:center;justify-content:space-between"><button class="btn sm" data-act="add-set" data-i="${i}">+ Série</button><span class="chips">${cmpBilan(cmpL,inv)}${anyPr?'<span class="pill">★ Record battu</span>':''}</span></div>
+    ${plusOk(e)?`<div>${plusBtn(e,i,plusFait(e,pt))}</div>${plusPanel(e,i)}`:''}`;
 }
 const ssHead=(n,i)=>`<div class="ss-h"><span class="pill">${LINK}${n>2?'Tri-set':'Superset'}</span><span class="small muted">Enchaîne sans repos, puis repos</span>${i!=null?`<span class="sp"></span><button class="btn sm" data-act="ed-unss" data-i="${i}">Délier</button>`:''}</div>`;
 function exoCards(){
@@ -3474,7 +3497,7 @@ function renderDatalist(){
 }
 function newRows(nom,n,cible,kg){
   const last=lastTime(key(nom),cur.id); const c=n||(last?last.sets.length:4);
-  return Array.from({length:c},(_,j)=>{const p=last&&(last.sets[j]||last.sets[last.sets.length-1]); const r={kg:p?(p.kg||0):(kg||0),reps:null,done:false}; if(p&&p.band&&bandsOf(p.band))r.band=p.band; if(cible)r.cible=cible; return r});
+  return Array.from({length:c},(_,j)=>{const p=last&&(last.sets[j]||last.sets[last.sets.length-1]); const r={kg:p?plusKg(p.kg||0,last.plus):(kg||0),reps:null,done:false}; if(p&&p.band&&bandsOf(p.band))r.band=p.band; if(cible)r.cible=cible; return r});
 }
 /* Séance ouverte à reprendre : celle affichée, ou celle laissée de côté pendant qu'on modifie une ancienne séance */
 const SEANCE_MAX=6*36e5; // au-delà, une séance lancée sans aucune série validée est considérée comme oubliée
@@ -6879,6 +6902,9 @@ const ACT={
   'pe-unss':b=>{ const a=R.prog.seances[S.pe].exos, bl=blocks(a).find(x=>x.includes(+b.dataset.j)); if(!bl)return; bl.forEach(i=>delete a[i].ss); saveProg(); renderProgramme() },
   'del-exo':b=>{ const i=+b.dataset.i; if(cur.exos[i].series.some(isDone)&&!arm(b))return; cur.exos=keepExos(cur.exos,(e,k)=>k!==i); saveCur(); renderEditor() },
   'del-set':b=>{ cur.exos[+b.dataset.i].series.splice(+b.dataset.j,1); saveCur(); renderEditor() },
+  plus:b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; if(e.plus)delete e.plus; else plusSet(e,plusDef(key(e.nom))); saveCur(); renderEditor() },
+  'plus-pas':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; plusSet(e,+b.dataset.v); saveCur(); renderEditor() },
+  'plus-now':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; const d=wIn(plusDef(key(e.nom)))*cmpInv(e.nom); e.series.forEach(x=>{x.kg=plusKg(x.kg||0,d)}); saveCur(); renderEditor() },
   'add-set':b=>{ const e=cur.exos[+b.dataset.i], l=e.series[e.series.length-1], r={kg:l?l.kg||0:0,reps:null,done:false}; if(l&&l.band)r.band=l.band; if(l&&l.cible)r.cible=l.cible; e.series.push(r); saveCur(); renderEditor() },
   'warm-chk':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; if(!(e.warm&&e.warm.length))e.warm=smWarmList(e); const w=e.warm[+b.dataset.j]; if(!w)return; w.done=!isDone(w); saveCur(); renderEditor() },
   chk:b=>{ const i=+b.dataset.i,j=+b.dataset.j,s=cur.exos[i].series[j];
@@ -7167,7 +7193,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v133';
+const FERRO_V='v134';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

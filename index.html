@@ -3468,7 +3468,18 @@ function exoCards(){
     ?`<article class="card ss">${ssHead(b.length,b[0])}${b.map(i=>exoBody(cur.exos[i],i)).join('<hr class="ss-sep">')}</article>`
     :`<article class="card">${exoBody(cur.exos[b[0]],b[0])}</article>`)+(bl[bi+1]?`<button class="sslink" data-act="ed-ss" data-i="${bl[bi+1][0]}" aria-label="Lier ${esc(cur.exos[b[b.length-1]].nom)} et ${esc(cur.exos[bl[bi+1][0]].nom)} en superset">${LINK}Superset avec le suivant</button>`:'')).join('');
 }
+/* La page est redessinée à chaque appui : on note où est la coche touchée (sinon la première série visible) pour le laisser au même endroit,
+   même si le message du coach, au-dessus, change de hauteur ou disparaît. */
+let appui=null;
+function repereEcran(){
+  if(S.tab!=='seance'||!appui||!appui.isConnected||!appui.closest('#tab-seance'))return null;
+  const D=appui.dataset, sels=[];
+  if(D.act==='chk'||D.act==='warm-chk')sels.push([`#tab-seance [data-act="${D.act}"][data-i="${D.i}"][data-j="${D.j}"]`,appui.getBoundingClientRect().top]);
+  for(const c of $$('#tab-seance input[id^="kg-"],#tab-seance select[id^="kg-"]')){ const y=c.getBoundingClientRect().top; if(y>80&&y<innerHeight){ sels.push(['#'+c.id,y]); break } }
+  return ()=>{ for(const [q,y] of sels){ const n=$(q); if(!n)continue; const d=n.getBoundingClientRect().top-y; if(Math.abs(d)>=1)window.scrollBy({top:d,behavior:'instant'}); return } };
+}
 function renderEditor(){
+  const recale=repereEcran();
   const el=$('#tab-seance'), st=sumS(cur), isToday=cur.date===today(), stored=!!R.seances[cur.id];
   const progs=(R.prog.seances||[]);
   el.innerHTML=`<div class="card">
@@ -3488,6 +3499,7 @@ function renderEditor(){
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
     <p class="small muted" style="margin:0">Astuce : les chiffres en gris sont tes répétitions de la dernière fois. Si tu as fait pareil, coche sans rien saisir ; sinon tape ton nombre : la pastille verte (+) ou rouge (−) te montre en direct si tu fais mieux ou moins bien. <span>Si tu changes de charge, c'est elle qui compte en premier.</span></p>`;
   renderDatalist(); if(LANG==='fr')Dit.pose(); // la dictée ne comprend que le français pour l'instant
+  if(recale)recale();
 }
 function renderDatalist(){
   const seen=new Set(), out=[];
@@ -7080,7 +7092,7 @@ const Dit=(()=>{
   return {lire,pose,ecouter,fermer,annuler,comprendre,
     ici(){ const l=attente; attente=null; if(l){ l.forEach(o=>o.reste=''); ranger(l,true) } }, neuf(n){ const l=attente; attente=null; if(l){ l.forEach(o=>{ if(!o.nom&&o.reste)o.nom=n }); ranger(l,true) } }};
 })();
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]'); if(b&&!b.disabled&&ACT[b.dataset.act])ACT[b.dataset.act](b,e)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]'); if(b&&!b.disabled&&ACT[b.dataset.act]){ appui=b; try{ ACT[b.dataset.act](b,e) }finally{ appui=null } }});
 document.addEventListener('submit',e=>{
   const f=e.target.closest('[data-form]'); if(!f)return; e.preventDefault();
   if(f.dataset.form==='exo'){
@@ -7193,7 +7205,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v134';
+const FERRO_V='v135';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

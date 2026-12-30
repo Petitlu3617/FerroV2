@@ -4876,6 +4876,8 @@ function tPause(){
   T.running=false; clearInterval(T.iv); tUnsched(); if(!TB.running)keepAlive(false); wake(false); drawTimer();
 }
 function tReset(){ T.running=false; clearInterval(T.iv); tUnsched(); if(!TB.running)keepAlive(false); T.done=false; T.left=D()*1000; T.acc=0; wake(false); drawTimer() }
+/* Séance terminée ou annulée : plus rien ne doit sonner. Sans effet quand on modifie une ancienne séance. */
+function chronoFin(){ if(editOld)return; if(T.running)tReset(); if(TB.running)tbStop(false) }
 function tick(){
   // Écran verrouillé, Android bloque le démarrage d'un fichier audio : on garde alors la sonnerie web.
   // Juste avant la fin, si l'écran est allumé : on coupe la sonnerie web programmée
@@ -6843,7 +6845,7 @@ const ACT={
   lancer:b=>{const p=(R.prog.seances||[])[+b.dataset.p]; if(p)lancer(p)},
   'focus-exo':()=>{const f=$('#f-exo'); f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true})},
   terminer:()=>{
-    const awardEligible=!editOld;
+    const awardEligible=!editOld; chronoFin();
     if(cur.ouverte&&cur.debut)cur.duree=Math.round((Date.now()-cur.debut)/1000);
     cur.exos.forEach(e=>{ e.series=e.series.filter(isDone); if(e.warm){ e.warm=e.warm.filter(isDone); e.warm.forEach(w=>delete w.done); if(!e.warm.length)delete e.warm } }); cur.exos=keepExos(cur.exos,e=>e.series.length>0); delete cur.ouverte; cur.exos.forEach(e=>e.series.forEach(x=>{delete x.cible;delete x.done}));
     const t=sumS(cur); if(!cur.exos.length)cur.note=''; saveCur(); let pr=false; try{ const r=lastRecord(); pr=!!(r&&r.date===cur.date) }catch(e){}
@@ -6852,6 +6854,7 @@ const ACT={
   },
   annuler:b=>{
     if(!arm(b))return;
+    chronoFin();
     if(R.seances[cur.id]){ delete R.seances[cur.id]; persist('seances/'+cur.id,null) }
     cur=blank(); touched=false; editOld=false; showTab('seance'); toast('Séance annulée : rien n\'a été enregistré.');
   },
@@ -7205,7 +7208,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v135';
+const FERRO_V='v136';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

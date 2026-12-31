@@ -1692,6 +1692,9 @@ Dernière|Latest|Último|Ultimo|الأخيرة|最近|नवीनतम|সর�
 Évolution|Change|Evolución|Variazione|التطور|变化|बदलाव|পরিবর্তন|Evolução|Изменение|Perubahan
 Meilleure|Best|Mejor|Migliore|الأفضل|最佳|सबसे अच्छा|সেরা|Melhor|Лучшая|Terbaik
 Encore une séance et la courbe se dessine.|One more workout and the curve appears.|Una sesión más y aparece la curva.|Ancora un allenamento e appare la curva.|حصة أخرى ويظهر المنحنى.|再练一次，曲线就会出现。|एक और वर्कआउट और ग्राफ़ दिखने लगेगा।|আর একটা ওয়ার্কআউট, তারপরই গ্রাফ দেখা যাবে।|Mais um treino e a curva aparece.|Ещё одна тренировка — и появится график.|Satu latihan lagi dan grafiknya muncul.
+Évolution des séances|Workout trend|Evolución de las sesiones|Andamento degli allenamenti|تطور الحصص|训练变化|वर्कआउट का विकास|ওয়ার্কআউটের অগ্রগতি|Evolução dos treinos|Динамика тренировок|Perkembangan latihan
+La séance entière, tous exercices réunis.|The whole workout, all exercises combined.|La sesión completa, con todos los ejercicios juntos.|L'allenamento intero, tutti gli esercizi insieme.|الحصة كاملة، بكل تمارينها.|整次训练，所有动作合计。|पूरा वर्कआउट, सभी एक्सरसाइज़ मिलाकर।|পুরো ওয়ার্কআউট, সব ব্যায়াম মিলিয়ে।|O treino inteiro, todos os exercícios juntos.|Вся тренировка, все упражнения вместе.|Seluruh latihan, semua gerakan digabung.
+Choisis une séance dans la liste pour voir son évolution générale.|Pick a workout in the list to see its overall trend.|Elige una sesión en la lista para ver su evolución general.|Scegli un allenamento nell'elenco per vederne l'andamento generale.|اختر حصة من القائمة لرؤية تطورها العام.|在列表中选择一种训练，查看整体变化。|कुल विकास देखने के लिए सूची से कोई वर्कआउट चुनो।|সামগ্রিক অগ্রগতি দেখতে তালিকা থেকে একটি ওয়ার্কআউট বেছে নাও।|Escolhe um treino na lista para ver a evolução geral.|Выбери тренировку в списке, чтобы увидеть общую динамику.|Pilih latihan di daftar untuk melihat perkembangannya.
 Voir le tableau|Show table|Ver la tabla|Mostra tabella|عرض الجدول|查看表格|तालिका देखें|টেবিল দেখো|Ver tabela|Показать таблицу|Lihat tabel
 Records personnels|Personal records|Récords personales|Record personali|الأرقام القياسية الشخصية|个人纪录|निजी रिकॉर्ड|ব্যক্তিগত রেকর্ড|Recordes pessoais|Личные рекорды|Rekor pribadi
 Tes meilleures performances par exercice|Your best performances per exercise|Tus mejores marcas por ejercicio|Le tue migliori prestazioni per esercizio|أفضل أداء لك في كل تمرين|你在每个动作上的最佳表现|हर एक्सरसाइज़ में तुम्हारा सबसे अच्छा प्रदर्शन|প্রতিটি ব্যায়ামে তোমার সেরা পারফরম্যান্স|Seus melhores desempenhos por exercício|Твои лучшие результаты по упражнениям|Performa terbaikmu per gerakan
@@ -3557,6 +3560,7 @@ function drawChart(host,pts,unit,F=fmt){
   const ts=pts.map(p=>toDate(p.d).getTime()), vs=pts.map(p=>p.v);
   let x0=ts[0], x1=ts[ts.length-1]; if(x0===x1){x0-=3*864e5;x1+=3*864e5}
   const ticks=niceTicks(Math.min(...vs),Math.max(...vs),4), lo=ticks[0], hi=ticks[ticks.length-1];
+  m.l=Math.max(40,Math.max(...ticks.map(t=>String(F(t)).length))*7.5+6); m.r=Math.max(50,String(F(vs[vs.length-1])).length*8.5+10); // place pour les grands nombres
   const X=t=>m.l+(t-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>m.t+(1-(v-lo)/(hi-lo))*(H-m.t-m.b);
   const P=pts.map((p,i)=>[X(ts[i]),Y(p.v)]);
   let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Courbe d'évolution, ${pts.length} points, de ${F(vs[0])} à ${F(vs[vs.length-1])} ${unit}">`;
@@ -3658,22 +3662,44 @@ function progTiles(){ // volume de la semaine et dernier record, en tête de « 
     <div class="tile tap" data-act="det" data-k="vol" role="button" tabindex="0" aria-label="Voir le volume d'entraînement"><div class="l"><span>Volume cette semaine</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${wvol(volW)}<small> ${wU()}</small></div><div class="d">Charge × répétitions</div></div>
     <div class="tile tap" data-act="records" role="button" tabindex="0" aria-label="Voir les records personnels"><div class="l"><span>Dernier record</span>${rec?'<span style="color:var(--lime);margin-inline-start:auto" aria-hidden="true">★</span>':''}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div><div class="n">${rec?esc(rec.set.kg>0?wf(rec.set.kg)+'×'+rec.set.reps:rec.set.reps+' reps'):'–'}</div><div class="d">${rec?esc(rec.nom)+' · '+esc(dShort.format(toDate(rec.date))):'Il apparaîtra ici'}</div></div></div>`;
 }
+/* Évolution générale d'une séance type (Legs, Push…) : la séance entière, tous exercices réunis */
+const SM_=()=>({vol:['Volume ('+wU()+')',wU(),s=>{const v=sumS(s).v;return Math.round(wLb()?v/LB:v)}],
+  tot:['Répétitions (total de la séance)','reps',s=>(s.exos||[]).reduce((n,e)=>n+(e.series||[]).filter(isDone).reduce((a,x)=>a+(x.reps||0),0),0)],
+  ser:['Séries','',s=>sumS(s).n]});
+/* Première et dernière séance comparées sur leurs seuls exercices communs : ajouter un exercice ne gonfle pas ce chiffre */
+function seanceCommuns(a,b){
+  const m=s=>{const o={};for(const e of s.exos||[])if((e.series||[]).some(isDone)){const k=key(e.nom);(o[k]=o[k]||[]).push(e)}return o}, x=m(a), y=m(b);
+  const ks=Object.keys(x).filter(k=>y[k]), v=o=>sumS({exos:ks.flatMap(k=>o[k])}).v, va=v(x), vb=v(y);
+  return va>0&&vb>0?{n:ks.length,p:Math.round((vb-va)/va*100)}:null;
+}
+function seanceEvo(l){ // l : séances du type choisi, de la plus récente à la plus ancienne
+  const ss=l.filter(s=>!s.ouverte&&sumS(s).n).reverse(); if(!ss.length)return null;
+  const M=SM_(), pdc=ss.every(s=>!sumS(s).v); let mk=M[S.smetric]?S.smetric:'vol'; if(pdc&&mk==='vol')mk='tot';
+  const [lab,unit,fn]=M[mk], pts=ss.map(s=>({d:s.date,v:fn(s)})), c=ss.length>1&&mk==='vol'?seanceCommuns(ss[0],ss[ss.length-1]):null, p=c&&(c.p>0?'+':'')+c.p+' %';
+  return {pts,unit,html:`<div class="card"><div><h2>Évolution des séances</h2><p class="sub">La séance entière, tous exercices réunis.</p></div>
+    <select id="sel-smetric" aria-label="Mesure">${Object.keys(M).map(k=>`<option value="${k}"${k===mk?' selected':''}${pdc&&k==='vol'?' disabled':''}>${M[k][0]}</option>`).join('')}</select>
+    <div class="chart" id="ch-seance"></div>${deltaLine(pts,unit)}
+    ${c?`<p class="small muted" style="margin:0" translate="no">${c.n>1?T5(`Sur les ${c.n} exercices communs à ta première et ta dernière séance :`,`On the ${c.n} exercises shared by your first and latest workout:`,`En los ${c.n} ejercicios comunes a tu primera y última sesión:`,`Sui ${c.n} esercizi comuni al primo e all'ultimo allenamento:`,`في التمارين المشتركة (${c.n}) بين أول حصة وآخر حصة:`,`首次与最近一次训练共有的 ${c.n} 个动作：`,`पहले और आख़िरी वर्कआउट की ${c.n} समान एक्सरसाइज़ पर:`,`প্রথম ও শেষ ওয়ার্কআউটের ${c.n}টি একই ব্যায়ামে:`,`Nos ${c.n} exercícios comuns ao primeiro e ao último treino:`,`По ${c.n} общим упражнениям первой и последней тренировки:`,`Pada ${c.n} gerakan yang sama di latihan pertama dan terakhir:`)
+      :T5("Sur l'exercice commun à ta première et ta dernière séance :",'On the exercise shared by your first and latest workout:','En el ejercicio común a tu primera y última sesión:',"Sull'esercizio comune al primo e all'ultimo allenamento:",'في التمرين المشترك بين أول حصة وآخر حصة:','首次与最近一次训练共有的动作：','पहले और आख़िरी वर्कआउट की समान एक्सरसाइज़ पर:','প্রথম ও শেষ ওয়ার্কআউটের একই ব্যায়ামে:','No exercício comum ao primeiro e ao último treino:','По общему упражнению первой и последней тренировки:','Pada gerakan yang sama di latihan pertama dan terakhir:')} <b style="color:var(--ink)">${p}</b></p>`:''}
+    ${tableOf(pts,unit,lab)}</div>`};
+}
 function renderHistorique(){
   const el=$('#tab-historique'), all=realSessions().slice().reverse(), ex=index().ex;
   if(!all.length){ el.innerHTML='<div><button class="link" data-act="tab" data-t="accueil">← Vue d\'ensemble</button></div>'+loadingOr("Tes séances terminées, tes courbes et tes records s'afficheront ici."); return }
   const noms=[...new Set(all.map(s=>s.nom||'Séance'))];
   if(S.filtre&&!noms.includes(S.filtre))S.filtre='';
-  const l=S.filtre?all.filter(s=>(s.nom||'Séance')===S.filtre):all;
+  const l=S.filtre?all.filter(s=>(s.nom||'Séance')===S.filtre):all, evo=S.filtre?seanceEvo(l):null;
   let h=`<div><button class="link" data-act="tab" data-t="accueil">← Vue d'ensemble</button></div>${progTiles()}<div class="head"><div><h2>Historique des séances</h2><p class="sub">${l.length} séance${l.length>1?'s':''}. Touche une séance pour voir le détail.</p></div></div>
     <div class="row"><label class="fld grow"><span>Afficher</span><select id="sel-filtre"><option value="">Toutes les séances</option>${noms.map(n=>`<option value="${esc(n)}"${n===S.filtre?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
     </div>
+    ${evo?evo.html:noms.length>1&&!S.filtre?'<p class="small muted" style="margin:0">Choisis une séance dans la liste pour voir son évolution générale.</p>':''}
     <div class="list">${l.slice(0,S.histN).map(s=>{const t=sumS(s);return `<details class="s"><summary><span class="badge">${esc(tag(s.nom))}</span><div class="tx"><b>${esc(s.nom||'Séance')} · ${esc(dYear.format(toDate(s.date)))}${s.ouverte?' · en cours':''}</b><span>${t.ex} exercice${t.ex>1?'s':''} · ${t.n} série${t.n>1?'s':''}${s.duree?' · '+durTxt(s.duree):''}${t.n?' · '+kcalTxt(kcalSeance(s)):''}</span></div><span class="vol">${wvol(t.v)} ${wU()}</span></summary>
       <div class="in"><div class="lines">${(s.exos||[]).map(e=>{const d=(e.series||[]).filter(isDone); if(!d.length)return '';const same=d.every(x=>(x.kg||0)===(d[0].kg||0));return `<div><b style="font-weight:600">${esc(e.nom)}</b><span>${(same?esc(d[0].band&&bandName(d[0].band)||kgTxt(d[0].kg||0))+' × '+d.map(x=>x.reps).join(' / '):d.map(x=>esc(setTxt(x))).join(' · '))+smRpeTxt(d)}${(e.warm||[]).some(isDone)?` · <span>échauffement</span> ${e.warm.filter(isDone).map(w=>(wLb()?fmt(Math.round(w.kg/LB)):fmt(w.kg))+'×'+w.reps).join(' / ')}`:''}</span></div>`}).join('')}</div>
       ${s.note?`<div class="small muted">${esc(s.note)}</div>`:''}
       <div class="row"><button class="btn sm" data-act="open" data-id="${esc(s.id)}">Modifier</button><button class="btn sm" data-act="as-prog" data-id="${esc(s.id)}">En faire un modèle du programme</button><button class="btn sm red" data-act="del-seance" data-id="${esc(s.id)}">Supprimer</button></div></div></details>`}).join('')}</div>
     ${l.length>S.histN?'<div><button class="link" data-act="more">Afficher les séances plus anciennes</button></div>':''}`;
   const keys=Object.keys(ex).sort((a,b)=>ex[a].nom.localeCompare(ex[b].nom,LANG));
-  if(!keys.length){ el.innerHTML=h; return }
+  if(!keys.length){ el.innerHTML=h; if(evo)drawChart($('#ch-seance'),evo.pts,evo.unit); return }
   if(!S.exo||!ex[S.exo])S.exo=keys.slice().sort((a,b)=>ex[b].sessions.length-ex[a].sessions.length)[0];
   const o=ex[S.exo], pdc=o.sessions.every(s=>s.maxKg===0); let mk=S.metric; if(pdc&&mk!=='reps')mk='tot'; // au poids du corps : total des répétitions
   const METRICS=METRICS_(), [lab,unit,fn]=METRICS[mk], pts=o.sessions.map(s=>({d:s.date,v:fn(s)}));
@@ -3699,7 +3725,7 @@ function renderHistorique(){
   }).sort((a,b)=>a.lastD<b.lastD?1:-1);
   h+=cmpCard(ex);
   h+=`<div class="head" id="records" style="scroll-margin-top:90px"><div><h2>Records personnels</h2><p class="sub">Tes meilleures performances par exercice</p></div></div>`+cards.map(c=>c.html).join('');
-  el.innerHTML=h; drawChart($('#ch-exo'),pts,unit);
+  el.innerHTML=h; if(evo)drawChart($('#ch-seance'),evo.pts,evo.unit); drawChart($('#ch-exo'),pts,unit);
 }
 
 /* ---------- Depuis le début : première fois vs dernière fois, par exercice ---------- */
@@ -7147,6 +7173,7 @@ document.addEventListener('change',e=>{
   else if(t.dataset.peReps!=null){ const e=R.prog.seances[S.pe]&&R.prog.seances[S.pe].exos[+t.dataset.peReps], v=Math.round(num(t.value)); if(e&&v>=1&&v<=999){e.reps=v; saveProg()} else if(e)t.value=e.reps||'' }
   else if(t.id==='f-note'){ cur.note=t.value; if(!R.seances[cur.id]&&!cur.exos.length)cur.ouverte=true; saveCur() }
   else if(t.id==='sel-exo'){ S.exo=t.value; renderHistorique() }
+  else if(t.id==='sel-smetric'){ S.smetric=t.value; renderHistorique() }
   else if(t.id==='sel-metric'){ S.metric=t.value; renderHistorique() }
   else if(t.id==='sel-filtre'){ S.filtre=t.value; S.histN=15; renderHistorique() }
   else if(t.id==='c-ex'||t.id==='c-rm'){ S.calc=S.calc||{pct:70}; if(t.id==='c-ex')S.calc.ex=t.value; else S.calc.rm=t.value; const y=window.scrollY; renderTab(); window.scrollTo(0,y) }
@@ -7208,7 +7235,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v137';
+const FERRO_V='v138';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

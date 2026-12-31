@@ -5578,7 +5578,7 @@ function spFixeItems(p){
   spFixe(p).forEach(([b,id,sec])=>{ const e=SP_EX[id];
     (e[4]?['gauche','droit']:['']).forEach(c=>{
       const it=[id,e[0]+(c?' · côté '+c:''),b,sec+' s',sec,e[5],e[6],e[9]||'',sec,e[7]];
-      if(prec){ const t=c==='droit'?5:8; l.push(['pause',it[1],'Ensuite',t+' s',t,'Prépare la position.','',it[7],t,'']) }
+      if(prec){ const t=10; /* au moins 10 s pour se placer, y compris pour changer de côté */ l.push(['pause',it[1],'Ensuite',t+' s',t,'Prépare la position.','',it[7],t,'']) }
       l.push(it); prec=it }) });
   return l;
 }
@@ -7208,7 +7208,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v136';
+const FERRO_V='v137';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

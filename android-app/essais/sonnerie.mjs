@@ -36,7 +36,11 @@ const vivant=()=>{ try{return adb('shell','pidof',ID).trim()}catch(e){return ''}
 const regler=()=>js(`for(let i=0;i<40&&!/0:15/.test(document.querySelector('#dock').innerText);i++)document.querySelector('[data-act="t-minus"]').click()`);
 if(vivant()!==pidAvant)console.log('NOTE : Android a fermé l\'écran de Ferro avec les services Google, la sonnerie est quand même partie');
 /* Pire cas : l'écran de Ferro est fermé de force en plein repos, la sonnerie doit partir quand même. */
-if(vivant()!==pidAvant){ await ouvrir(); await dors(12000); await regler() }
+/* Les services Google peuvent redémarrer une 2e fois juste après et refermer Ferro : on rouvre, 5 fois au plus, jusqu'à ce qu'il reste ouvert. */
+if(vivant()!==pidAvant){ let ok=false;
+  for(let i=1;i<=5&&!ok;i++){ await ouvrir(); const p=vivant(); await dors(20000); ok=!!p&&vivant()===p; if(!ok)console.log('NOTE : Ferro refermé avec les services Google, réouverture '+i) }
+  if(!ok)throw new Error('Ferro ne reste pas ouvert après le redémarrage des services Google');
+  await regler() }
 await repos('Écran de Ferro fermé par Android',()=>adb('shell','kill -9 $(pidof '+ID+')'));
 await ouvrir(); await dors(12000); await regler();
 /* Un repos lancé avant une réouverture doit pouvoir être arrêté. */

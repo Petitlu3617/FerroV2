@@ -4780,6 +4780,7 @@ function ring(son){
    garde l'audio actif pendant le décompte (il se mélange à ta musique sans la couper). */
 function keepAlive(on){
   if(on&&natOk)return; // appli Android : le minuteur natif s'en charge
+  if(!on&&MOB.run)return; // souplesse en cours : son bip de fin en a besoin
   const c=T.ctx;
   if(on){ if(!c||T.ka)return; try{ const o=c.createOscillator(), g=c.createGain(); o.frequency.value=30; g.gain.value=.002; o.connect(g); g.connect(c.destination); o.start(); T.ka={o,g} }catch(e){} return }
   if(T.ka){ try{T.ka.o.stop(); T.ka.g.disconnect()}catch(e){} T.ka=null }
@@ -5189,23 +5190,42 @@ function mobReprendre(ctx){ ctx=ctx||'soup';
   mobDraw(); mobSave(true); wake(true); return true;
 }
 function mobOpen(r){ mobPlay(mobList(r),'seance',r) }
-function mobStep(){ clearInterval(MOB.iv); MOB.run=false; const x=MOB.l[MOB.i]; MOB.left=x?x[4]:0; mobDraw(); mobSave(true) }
-function mobBip(){
-  try{ const c=T.ctx; if(c){ const o=c.createOscillator(), g=c.createGain(), t=c.currentTime; o.frequency.value=880; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.45) } }catch(e){}
-  try{ navigator.vibrate&&navigator.vibrate(250) }catch(e){}
+function mobStep(){ clearInterval(MOB.iv); MOB.run=false; mobMuet(); const x=MOB.l[MOB.i]; MOB.left=x?x[4]:0; mobDraw(); mobSave(true) }
+/* Bip de fin d'exercice. Joué « au moment voulu », il sortait 2 à 3 s en retard : après un long silence,
+   le téléphone met le son en veille et doit le réveiller. Il est donc programmé d'avance, son gardé actif ;
+   dans l'appli Android, c'est le téléphone qui joue toute la suite, comme pour le Tabata. */
+function mobBip(dans){
+  const c=T.ctx; if(!c||c.state!=='running')return null;
+  try{ const o=c.createOscillator(), g=c.createGain(), t=c.currentTime+Math.max(0,dans||0); o.frequency.value=880; g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.35,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.45); return g }catch(e){ return null }
 }
+function mobMuet(){ if(MOB.bip){ try{MOB.bip.disconnect()}catch(e){} MOB.bip=null } }
+/* Programme le bip de l'étape en cours ; réessayé à chaque tic si l'audio n'était pas encore prêt. */
+function mobProg(){ if(natOk||MOB.bip||!MOB.run)return; keepAlive(true); MOB.bip=mobBip((MOB.end-Date.now())/1000) }
+function mobPlan(){ const L=[]; let e=MOB.end;
+  for(let i=MOB.i;;){ L.push([e,880,.4,.35,250]); const x=MOB.l[++i]; if(!MOB.auto||!x||!x[4])break; e+=x[4]*1000 }
+  natSeance('souplesse','Séance en cours',L,e,'') }
+function mobArret(){ clearInterval(MOB.iv); MOB.run=false; mobMuet(); if(NAT)NAT.seanceStop('souplesse'); if(!T.running&&!TB.running)keepAlive(false) }
 function mobRun(){
   const x=MOB.l[MOB.i]; if(!x||!x[4])return;
-  if(MOB.run){ clearInterval(MOB.iv); MOB.run=false; MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000)); mobDraw(); mobSave(true); return }
-  audio(); MOB.end=Date.now()+MOB.left*1000; MOB.run=true; MOB.iv=setInterval(mobTick,250); mobDraw();
+  if(MOB.run){ mobArret(); MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000)); mobDraw(); mobSave(true); return }
+  audio(); MOB.end=Date.now()+MOB.left*1000; MOB.run=true; mobPlan(); mobProg(); clearInterval(MOB.iv); MOB.iv=setInterval(mobTick,100); mobDraw();
 }
+/* Précédent / Suivant : la séance automatique continue, sinon le décompte s'arrête. */
+function mobVa(i){ const r=MOB.run; MOB.i=i; mobStep(); const x=MOB.l[i]; if(r&&MOB.auto&&x&&x[4])mobRun(); else if(r)mobArret() }
 function mobTick(){
-  MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000));
+  if(!MOB.run)return;
+  while(MOB.run&&Date.now()>=MOB.end){
+    if(!natOk){ if(!MOB.bip)mobBip(); try{ navigator.vibrate&&navigator.vibrate(250) }catch(e){} }
+    MOB.bip=null; MOB.i++; const x=MOB.l[MOB.i], suite=MOB.auto&&x&&x[4];
+    if(suite){ MOB.end+=x[4]*1000; MOB.left=x[4]; mobProg(); mobDraw(); mobSave(true) } // enchaîné sur l'heure prévue : aucun décalage ne s'accumule
+    else { mobStep(); setTimeout(()=>{ if(!T.running&&!TB.running&&!MOB.run)keepAlive(false) },1000) }
+  }
+  if(!MOB.run)return;
+  mobProg(); MOB.left=Math.max(0,Math.ceil((MOB.end-Date.now())/1000));
   const el=$('#mob-t'); if(el)el.textContent=mobFmt(MOB.left);
-  if(MOB.left>0)mobSave(true);
-  if(MOB.left<=0){ mobBip(); MOB.i++; mobStep(); if(MOB.auto)mobRun() }
+  mobSave(true);
 }
-function mobClose(){ clearInterval(MOB.iv); MOB.run=false; mobSave(false); const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
+function mobClose(){ if(MOB.run)mobArret(); mobSave(false); const el=$('#mobsheet'); if(el)el.hidden=true; if(!T.running&&!TB.running)wake(false) }
 function mobDraw(){
   let el=$('#mobsheet'); if(!el){ document.body.insertAdjacentHTML('beforeend','<div class="tabsheet" id="mobsheet" hidden></div>'); el=$('#mobsheet') }
   const n=MOB.l.length;
@@ -6820,8 +6840,8 @@ const ACT={
   'mob-go':b=>mobOpen(b.dataset.r||'gen'),
   'mob-skip':()=>{ S.mobSkip=cur.id; renderEditor() },
   'mob-run':()=>mobRun(),
-  'mob-next':()=>{ const r=MOB.auto&&MOB.run; MOB.i++; mobStep(); if(r)mobRun() },
-  'mob-prev':()=>{ if(MOB.i>0){ const r=MOB.auto&&MOB.run; MOB.i--; if(MOB.auto&&MOB.i>0&&MOB.l[MOB.i][0]==='pause')MOB.i--; mobStep(); if(r)mobRun() } },
+  'mob-next':()=>mobVa(MOB.i+1),
+  'mob-prev':()=>{ if(MOB.i>0){ let i=MOB.i-1; if(MOB.auto&&i>0&&MOB.l[i][0]==='pause')i--; mobVa(i) } },
   'mob-close':()=>{ mobClose(); if(S.tab==='souplesse')renderSouplesse(); else if(S.tab==='seance')renderEditor(); bandeSeance() },
   'mob-reprendre':()=>{ if(!mobReprendre('seance'))renderEditor() },
   direct:b=>{ S.sport=b.dataset.s; showTab('sports') },
@@ -7207,7 +7227,7 @@ document.addEventListener('input',e=>{
   b.hidden=!c; if(c){b.textContent=c.txt; b.className='dl '+c.cls}
 });
 let rz, rzW=window.innerWidth; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ if(window.innerWidth===rzW)return; rzW=window.innerWidth; /* le clavier du téléphone ne change que la hauteur : on ne redessine pas, sinon le champ en cours de saisie disparaît */ if(S.tab==='historique'||S.tab==='corps')renderTab()},200)});
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&T.running){wake(true);tick()} if(!document.hidden&&TB.running){wake(true);tbTick()} });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&T.running){wake(true);tick()} if(!document.hidden&&TB.running){wake(true);tbTick()} if(!document.hidden&&MOB.run){audio();wake(true);mobTick()} });
 
 setInterval(()=>{ bandeSeance(); const el=document.getElementById('sess-time'); if(el&&cur&&cur.debut&&cur.ouverte)el.textContent=hms((Date.now()-cur.debut)/1000) },1000);
 /* ---------- Démarrage ---------- */
@@ -7235,7 +7255,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v138';
+const FERRO_V='v139';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

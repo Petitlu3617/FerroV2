@@ -382,6 +382,14 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0} input[type=color]::-w
 #mobsheet .mob-ctl{flex-wrap:nowrap}
 #mobsheet .head{flex-wrap:nowrap;align-items:flex-start}#mobsheet .head>div{min-width:0}#mobsheet .head .btn{flex:none}
 #mobsheet .mob-ctl .btn{white-space:nowrap;padding-inline:8px;min-width:0}
+/* Session invité : un onglet par personne au-dessus de la séance */
+.dit.inv{display:none!important}
+.gbar{position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:8;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow-x:auto}
+.gbar button{flex:1 0 auto;min-height:46px;padding:5px 12px;border:0;border-radius:11px;background:transparent;color:var(--ink2);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;font-size:14.5px;font-weight:600}
+.gbar button span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gbar button i{font-style:normal;font-size:11.5px;font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+.gbar button[aria-pressed=true]{background:var(--lime);color:var(--lime-ink)}
+.gbar .gadd{flex:0 0 auto;color:var(--lime)}
 .encours{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
 .encours[hidden]{display:none}.encours svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--lime);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .encours .tx{flex:1;min-width:0;display:flex;flex-direction:column}.encours .tx span{font-size:12.5px;color:var(--ink2)}.encours .tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.encours .tx i{font-style:normal;color:var(--lime);font-variant-numeric:tabular-nums}
@@ -1639,6 +1647,30 @@ Ressenti, technique, énergie, points à surveiller|How it felt, technique, ener
 Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…|e.g. good energy, keep 2 min rest, watch range of motion…|Ej.: buena energía, mantener 2 min de descanso, vigilar la amplitud…|Es.: buona energia, tenere 2 min di recupero, curare l'ampiezza…|مثال: طاقة جيدة، راحة دقيقتين، الانتباه لمدى الحركة…|例：精力充沛，组间休息保持 2 分钟，注意动作幅度…|जैसे: अच्छी ऊर्जा, 2 मिनट आराम रखें, रेंज ऑफ़ मोशन पर ध्यान…|যেমন: ভালো শক্তি, ২ মিনিট বিশ্রাম রাখো, নড়াচড়ার পরিসরে নজর…|Ex.: boa energia, manter 2 min de descanso, atenção à amplitude…|Напр.: много энергии, отдых 2 мин, следить за амплитудой…|Mis.: energi bagus, istirahat 2 menit, perhatikan rentang gerak…
 Astuce : les chiffres en gris sont tes répétitions de la dernière fois. Si tu as fait pareil, coche sans rien saisir ; sinon tape ton nombre : la pastille verte (+) ou rouge (−) te montre en direct si tu fais mieux ou moins bien.|Tip: grey numbers are your reps from last time. If you did the same, just tick; otherwise type your number: the green (+) or red (−) badge shows live whether you did better or worse.|Consejo: los números en gris son tus repeticiones de la última vez. Si hiciste lo mismo, marca sin escribir; si no, escribe tu número: la etiqueta verde (+) o roja (−) te muestra al instante si mejoras o no.|Suggerimento: i numeri in grigio sono le ripetizioni dell'ultima volta. Se hai fatto lo stesso, spunta senza scrivere; altrimenti inserisci il tuo numero: il badge verde (+) o rosso (−) ti mostra subito se fai meglio o peggio.|نصيحة: الأرقام الرمادية هي تكراراتك في المرة السابقة. إن فعلت الشيء نفسه فأشّر دون كتابة؛ وإلا فاكتب رقمك: تُظهر لك الشارة الخضراء (+) أو الحمراء (−) فورًا إن كنت أفضل أو أقل.|提示：灰色数字是你上次的次数。如果做得一样，直接勾选即可；否则输入你的次数：绿色（+）或红色（−）标记会实时显示你是进步还是退步。|सुझाव: ग्रे अंक पिछली बार के तुम्हारे रेप्स हैं। अगर उतना ही किया तो बस टिक करो; वरना अपनी संख्या लिखो: हरा (+) या लाल (−) बैज तुरंत बताता है कि बेहतर किया या कम।|টিপ: ধূসর সংখ্যাগুলো গতবারের তোমার রেপস। একই করলে শুধু টিক দাও; না হলে তোমার সংখ্যা লেখো: সবুজ (+) বা লাল (−) চিহ্ন সঙ্গে সঙ্গে দেখায় ভালো করলে না কম।|Dica: os números em cinza são suas repetições da última vez. Se fez igual, é só marcar; senão digite seu número: o selo verde (+) ou vermelho (−) mostra na hora se você foi melhor ou pior.|Совет: серые цифры — твои повторения в прошлый раз. Если сделал столько же, просто отметь; иначе введи своё число: зелёный (+) или красный (−) значок сразу покажет, лучше или хуже.|Tips: angka abu-abu adalah repetisimu terakhir kali. Jika sama, cukup centang; jika tidak, ketik angkamu: lencana hijau (+) atau merah (−) langsung menunjukkan lebih baik atau lebih buruk.
 Retirer|Remove|Quitar|Rimuovi|إزالة|移除|हटाएँ|সরাও|Remover|Убрать|Hapus
++ Inviter quelqu'un|+ Invite someone|+ Invitar a alguien|+ Invita qualcuno|+ دعوة شخص|+ 邀请他人|+ किसी को बुलाएँ|+ কাউকে আমন্ত্রণ জানাও|+ Convidar alguém|+ Пригласить кого-нибудь|+ Ajak seseorang
+Inviter quelqu'un|Invite someone|Invitar a alguien|Invita qualcuno|دعوة شخص|邀请他人|किसी को बुलाएँ|কাউকে আমন্ত্রণ জানাও|Convidar alguém|Пригласить кого-нибудь|Ajak seseorang
+Inviter quelqu'un d'autre|Invite someone else|Invitar a otra persona|Invita qualcun altro|دعوة شخص آخر|再邀请一人|किसी और को बुलाएँ|আরেকজনকে আমন্ত্রণ জানাও|Convidar outra pessoa|Пригласить ещё кого-нибудь|Ajak orang lain
+Qui s'entraîne ?|Who's training?|¿Quién entrena?|Chi si allena?|من يتدرب؟|谁在训练？|कौन ट्रेनिंग कर रहा है?|কে ব্যায়াম করছে?|Quem está treinando?|Кто тренируется?|Siapa yang berlatih?
+Tu notes ses séries sur ton téléphone, à part des tiennes.|You log their sets on your phone, separate from yours.|Anotas sus series en tu teléfono, aparte de las tuyas.|Annoti le sue serie sul tuo telefono, separate dalle tue.|تسجّل مجموعاته على هاتفك، منفصلة عن مجموعاتك.|在你的手机上记录对方的组数，与你的分开。|तुम अपने फ़ोन पर उनके सेट लिखते हो, अपने सेट से अलग।|তুমি তোমার ফোনে তার সেট লিখে রাখো, তোমারগুলো থেকে আলাদা।|Você anota as séries da pessoa no seu celular, separadas das suas.|Ты записываешь подходы гостя на своём телефоне, отдельно от своих.|Kamu mencatat setnya di ponselmu, terpisah dari milikmu.
+Son prénom|Their first name|Su nombre|Il suo nome|اسمه الأول|对方的名字|उनका नाम|তার নাম|Nome da pessoa|Имя гостя|Nama depannya
+Ex. Camille|E.g. Camille|Ej. Camille|Es. Camille|مثال: Camille|例如 Camille|जैसे Camille|যেমন Camille|Ex. Camille|Напр. Camille|Mis. Camille
+Commencer sa séance|Start their workout|Empezar su sesión|Inizia il suo allenamento|ابدأ تمرينه|开始对方的训练|उनका वर्कआउट शुरू करें|তার ওয়ার্কআউট শুরু করো|Começar o treino da pessoa|Начать тренировку гостя|Mulai latihannya
+Moi|Me|Yo|Io|أنا|我|मैं|আমি|Eu|Я|Aku
+À la place de :|Instead of:|En lugar de:|Al posto di:|بدلًا من:|替代：|इसकी जगह:|এর বদলে:|No lugar de:|Вместо:|Pengganti:
+Version plus facile possible|Easier version available|Hay una versión más fácil|Versione più facile disponibile|توجد نسخة أسهل|有更简单的版本|आसान विकल्प मौजूद है|সহজ বিকল্প আছে|Há uma versão mais fácil|Есть вариант полегче|Ada versi lebih mudah
+Faire comme toi|Same as you|Igual que tú|Come te|مثلك|和你一样|तुम्हारे जैसा|তোমার মতো|Igual a você|Как у тебя|Sama sepertimu
+Ex. Presse à cuisses|E.g. Leg press|Ej. Prensa de piernas|Es. Leg press|مثال: دفع الساقين|例如 腿举|जैसे लेग प्रेस|যেমন লেগ প্রেস|Ex. Leg press|Напр. Жим ногами|Mis. Leg press
+Son bilan|Their summary|Su resumen|Il suo riepilogo|ملخصه|对方的总结|उनका सारांश|তার সারাংশ|Resumo da pessoa|Итоги гостя|Ringkasannya
+Lui envoyer son bilan|Send them their summary|Enviarle su resumen|Invia il riepilogo|أرسل له ملخصه|发送总结给对方|उन्हें सारांश भेजें|তাকে সারাংশ পাঠাও|Enviar o resumo|Отправить итоги гостю|Kirim ringkasannya
+Retirer de la séance|Remove from workout|Quitar de la sesión|Rimuovi dall'allenamento|إزالة من التمرين|移出本次训练|वर्कआउट से हटाएँ|ওয়ার্কআউট থেকে সরাও|Remover do treino|Убрать из тренировки|Keluarkan dari latihan
+Sa séance s'enregistre quand tu termines la tienne. Elle ne compte pas dans tes records.|Their workout is saved when you finish yours. It doesn't count towards your records.|Su sesión se guarda cuando terminas la tuya. No cuenta para tus récords.|Il suo allenamento si salva quando finisci il tuo. Non conta nei tuoi record.|يُحفظ تمرينه عندما تنهي تمرينك. ولا يُحتسب ضمن أرقامك القياسية.|你结束训练时，对方的训练会一并保存，不计入你的纪录。|जब तुम अपना वर्कआउट ख़त्म करते हो, उनका भी सेव हो जाता है। यह तुम्हारे रिकॉर्ड में नहीं गिना जाता।|তুমি তোমারটা শেষ করলে তার ওয়ার্কআউটও সেভ হয়। এটা তোমার রেকর্ডে গোনা হয় না।|O treino da pessoa é salvo quando você termina o seu. Não conta nos seus recordes.|Тренировка гостя сохранится, когда ты закончишь свою. В твои рекорды она не входит.|Latihannya tersimpan saat kamu menyelesaikan latihanmu. Tidak dihitung dalam rekormu.
+Tes invités|Your guests|Tus invitados|I tuoi ospiti|ضيوفك|你的访客|तुम्हारे मेहमान|তোমার অতিথিরা|Seus convidados|Твои гости|Tamumu
+Les séances notées pour les autres, à part des tiennes|Workouts logged for others, separate from yours|Sesiones anotadas para otros, aparte de las tuyas|Allenamenti annotati per altri, separati dai tuoi|تمارين سجلتها للآخرين، منفصلة عن تمارينك|为他人记录的训练，与你的分开|दूसरों के लिए लिखे वर्कआउट, तुम्हारे से अलग|অন্যদের জন্য লেখা ওয়ার্কআউট, তোমারগুলো থেকে আলাদা|Treinos anotados para outras pessoas, separados dos seus|Тренировки, записанные для других, отдельно от твоих|Latihan yang dicatat untuk orang lain, terpisah dari milikmu
+Envoyer ce bilan|Send this summary|Enviar este resumen|Invia questo riepilogo|أرسل هذا الملخص|发送此总结|यह सारांश भेजें|এই সারাংশ পাঠাও|Enviar este resumo|Отправить эти итоги|Kirim ringkasan ini
+Supprimer cet invité|Delete this guest|Eliminar este invitado|Elimina questo ospite|حذف هذا الضيف|删除此访客|इस मेहमान को हटाएँ|এই অতিথিকে মুছে ফেলো|Excluir este convidado|Удалить этого гостя|Hapus tamu ini
+Des séries sont déjà validées : ajoute plutôt un exercice.|Some sets are already done: add an exercise instead.|Ya hay series hechas: mejor añade un ejercicio.|Ci sono già serie fatte: aggiungi piuttosto un esercizio.|هناك مجموعات منجزة بالفعل: أضف تمرينًا بدلًا من ذلك.|已有完成的组：请改为添加一个动作。|कुछ सेट पूरे हो चुके हैं: इसके बजाय एक व्यायाम जोड़ें।|কিছু সেট হয়ে গেছে: বরং একটি ব্যায়াম যোগ করো।|Já há séries feitas: adicione um exercício em vez disso.|Часть подходов уже выполнена: лучше добавь упражнение.|Beberapa set sudah selesai: tambahkan latihan saja.
+Bilan copié : colle-le où tu veux.|Summary copied: paste it anywhere.|Resumen copiado: pégalo donde quieras.|Riepilogo copiato: incollalo dove vuoi.|تم نسخ الملخص: الصقه حيث تريد.|总结已复制：可粘贴到任意位置。|सारांश कॉपी हो गया: जहाँ चाहो पेस्ट करो।|সারাংশ কপি হয়েছে: যেখানে খুশি পেস্ট করো।|Resumo copiado: cole onde quiser.|Итоги скопированы: вставь куда угодно.|Ringkasan disalin: tempel di mana saja.
+Le partage n'est pas disponible ici.|Sharing isn't available here.|No se puede compartir aquí.|La condivisione non è disponibile qui.|المشاركة غير متاحة هنا.|此处无法分享。|यहाँ शेयर करना उपलब्ध नहीं है।|এখানে শেয়ার করা যায় না।|O compartilhamento não está disponível aqui.|Поделиться здесь нельзя.|Berbagi tidak tersedia di sini.
 N°|No.|N.º|N.|رقم|序号|नं.|নং|Nº|№|No.
 Charge|Weight|Peso|Carico|الوزن|重量|वज़न|ওজন|Carga|Вес|Beban
 Reps|Reps|Reps|Rip.|تكرارات|次数|रेप्स|রেপস|Reps|Повт.|Rep
@@ -3291,7 +3323,7 @@ function overlay(coll,m){
 function saveLocal(){ try{localStorage.setItem('ferro-v2-data',JSON.stringify(R)); if(S.err==='Stockage plein'||S.err==='Non enregistré')S.err=''; }catch(e){ const full=e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014); S.err=full?'Stockage plein':'Non enregistré'; setStatus(); toast(full?"Stockage du téléphone plein : exporte une sauvegarde FERRO avant de libérer de l'espace. Aucune séance n'a été supprimée.":"Enregistrement local impossible. Vérifie l'espace disponible sur ton téléphone."); } }
 function loadLocal(){
   try{ const o=JSON.parse(localStorage.getItem('ferro-v2-data')||'null')||null;
-    if(o){ R.seances=Object.assign({},o.seances,R.seances); R.mesures=Object.assign({},o.mesures,R.mesures); R.activites=Object.assign({},o.activites,R.activites); R.reg=Object.assign({},R.reg,o.reg); if(o.prog&&Array.isArray(o.prog.seances))R.prog=o.prog }
+    if(o){ R.seances=Object.assign({},o.seances,R.seances); R.mesures=Object.assign({},o.mesures,R.mesures); R.activites=Object.assign({},o.activites,R.activites); R.reg=Object.assign({},R.reg,o.reg); if(o.prog&&Array.isArray(o.prog.seances))R.prog=o.prog; if(o.inv&&Array.isArray(o.inv.list)&&!R.inv)R.inv=o.inv }
   }catch(e){}
 }
 function subscribe(){
@@ -3481,7 +3513,7 @@ let appui=null;
 function repereEcran(){
   if(S.tab!=='seance'||!appui||!appui.isConnected||!appui.closest('#tab-seance'))return null;
   const D=appui.dataset, sels=[];
-  if(D.act==='chk'||D.act==='warm-chk')sels.push([`#tab-seance [data-act="${D.act}"][data-i="${D.i}"][data-j="${D.j}"]`,appui.getBoundingClientRect().top]);
+  if(D.act==='chk'||D.act==='warm-chk'||D.act==='g-chk')sels.push([`#tab-seance [data-act="${D.act}"][data-i="${D.i}"][data-j="${D.j}"]`,appui.getBoundingClientRect().top]);
   for(const c of $$('#tab-seance input[id^="kg-"],#tab-seance select[id^="kg-"]')){ const y=c.getBoundingClientRect().top; if(y>80&&y<innerHeight){ sels.push(['#'+c.id,y]); break } }
   return ()=>{ for(const [q,y] of sels){ const n=$(q); if(!n)continue; const d=n.getBoundingClientRect().top-y; if(Math.abs(d)>=1)window.scrollBy({top:d,behavior:'instant'}); return } };
 }
@@ -3501,7 +3533,7 @@ function sessReprise(relance){
 }
 function renderEditor(){
   const recale=repereEcran();
-  const el=$('#tab-seance'), st=sumS(cur), isToday=cur.date===today(), stored=!!R.seances[cur.id];
+  const el=$('#tab-seance'), st=sumS(cur), isToday=cur.date===today(), stored=!!R.seances[cur.id], gv=invSel();
   const progs=(R.prog.seances||[]);
   el.innerHTML=`<div class="card">
       <div><div class="eyebrow">${isToday?'Séance du jour':'Séance du '+esc(dShort.format(toDate(cur.date)))}</div><h2 style="font-size:20px;margin-top:2px">${esc(cur.nom||'Nouvelle séance')}</h2>
@@ -3513,13 +3545,14 @@ function renderEditor(){
       <label class="fld grow"><span>Nom de la séance</span><input type="text" id="f-nom" value="${esc(cur.nom||'')}" placeholder="Ex. Push" maxlength="60" autocomplete="off"></label></div>
       <div class="row"><button class="btn" data-act="focus-exo">+ Exercice</button><button class="btn lime" data-act="terminer"${stored||cur.exos.length?'':' disabled'}>Terminer la séance</button>${!editOld&&(stored||cur.exos.length||(cur.note||'').trim())?'<button class="btn red" data-act="annuler">Annuler la séance</button>':''}</div>
     </div>
-    ${mobCard()}
+    ${invBar()}
+    ${gv?invVue(gv):`${mobCard()}
     ${fSessionCoach()}
     ${exoCards()}
     <form class="card" data-form="exo"><label class="fld"><span>${cur.exos.length?'Ajouter un exercice':'Premier exercice'}</span><input type="text" id="f-exo" list="exos-list" placeholder="Ex. Développé couché" maxlength="60" autocomplete="off"></label><button class="btn sm" type="button" data-act="exo-library">Parcourir tous les exercices</button>${cur.exos.length?`<div class="fld"><span>Type d'exercice</span><div class="seg"><button type="button" data-act="add-mode" data-v="0" aria-pressed="${!S.addSS}">Exercice normal</button><button type="button" data-act="add-mode" data-v="1" aria-pressed="${!!S.addSS}">En superset avec le précédent</button></div></div>`:''}<button class="btn" type="submit">Ajouter l'exercice</button></form>
     <div class="card"><div><h2>Notes de séance</h2><p class="sub">Ressenti, technique, énergie, points à surveiller</p></div><textarea id="f-note" rows="3" maxlength="1000" placeholder="Ex. : bonne énergie, garder 2 min de repos, amplitude à surveiller…">${esc(cur.note||'')}</textarea></div>
-    <p class="small muted" style="margin:0">Astuce : les chiffres en gris sont tes répétitions de la dernière fois. Si tu as fait pareil, coche sans rien saisir ; sinon tape ton nombre : la pastille verte (+) ou rouge (−) te montre en direct si tu fais mieux ou moins bien. <span>Si tu changes de charge, c'est elle qui compte en premier.</span></p>`;
-  renderDatalist(); if(LANG==='fr')Dit.pose(); // la dictée ne comprend que le français pour l'instant
+    <p class="small muted" style="margin:0">Astuce : les chiffres en gris sont tes répétitions de la dernière fois. Si tu as fait pareil, coche sans rien saisir ; sinon tape ton nombre : la pastille verte (+) ou rouge (−) te montre en direct si tu fais mieux ou moins bien. <span>Si tu changes de charge, c'est elle qui compte en premier.</span></p>`}`;
+  renderDatalist(); if(LANG==='fr')Dit.pose(); { const m=$('#dit'), off=!!gv||!!S.gAdd; if(m){ if(off)Dit.fermer(); m.classList.toggle('inv',off) } } /* la dictée n'écrit que dans ta séance */ // la dictée ne comprend que le français pour l'instant
   if(recale)recale();
 }
 function renderDatalist(){
@@ -3531,6 +3564,73 @@ function renderDatalist(){
 function newRows(nom,n,cible,kg){
   const last=lastTime(key(nom),cur.id); const c=n||(last?last.sets.length:4);
   return Array.from({length:c},(_,j)=>{const p=last&&(last.sets[j]||last.sets[last.sets.length-1]); const r={kg:p?plusKg(p.kg||0,last.plus):(kg||0),reps:null,done:false}; if(p&&p.band&&bandsOf(p.band))r.band=p.band; if(cible)r.cible=cible; return r});
+}
+/* ---------- Session invité : noter la séance d'une personne qui s'entraîne avec toi ----------
+   R.inv.list = [{id,nom,seances:{id:{id,date,nom,avec,ouverte,exos}}}] : rangé à part, jamais compté dans tes séances, records ou courbes. */
+const INV_ALT={'tractions':'Tirage vertical','dips':'Pompes sur les genoux','tirage menton':'Élévations latérales','tirage menton barre z':'Élévations latérales','abdos':'Crunch','crunch poulie':'Crunch','squat':'Squat gobelet','squat avant':'Squat gobelet','squat bulgare':'Fentes','souleve de terre':'Hip thrust','developpe couche':'Développé couché haltères','developpe couche (rappel)':'Développé couché haltères','pompes':'Pompes sur les genoux'};
+const invAlt=n=>{ const a=INV_ALT[na(EXO_REV.get(key(n))||n).trim()]; return a?exoName(a):null };
+const invs=()=>R.inv&&Array.isArray(R.inv.list)?R.inv.list:[];
+const saveInv=()=>persist('reglages/invites',clone(R.inv));
+const invOuv=g=>Object.values(g.seances).find(x=>x.ouverte&&x.avec===cur.id)||null;
+const invIci=()=>cur&&cur.exos.length?invs().filter(invOuv):[];
+const invSel=()=>{ const g=S.gv&&invIci().find(x=>x.id===S.gv); return g||null };
+const invPassees=g=>Object.values(g.seances).filter(x=>!(x.ouverte&&x.avec===cur.id)&&sumS(x).n>0).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.ts||0)-(b.ts||0));
+function invLast(g,nom){ let r=null; for(const x of invPassees(g))for(const e of x.exos)if(key(e.nom)===key(nom)){ const d=e.series.filter(isDone); if(d.length)r={date:x.date,sets:d} } return r }
+const invRows=(g,nom,n)=>{ const l=invLast(g,nom); return Array.from({length:l?l.sets.length:n},(_,j)=>({kg:l?(l.sets[j]||l.sets[l.sets.length-1]).kg||0:0,reps:null,done:false})) };
+function invStart(nom,id){
+  R.inv=R.inv&&Array.isArray(R.inv.list)?R.inv:{list:[]};
+  let g=id?invs().find(x=>x.id===id):invs().find(x=>key(x.nom)===key(nom));
+  if(!g){ g={id:'g'+newId(today()),nom,seances:{}}; R.inv.list.push(g) }
+  if(!invOuv(g)){ const sid=newId(cur.date), vus=new Set(), exos=[];
+    cur.exos.forEach(e=>{ const n=invAlt(e.nom)||e.nom; if(vus.has(key(n)))return; vus.add(key(n)); const o={nom:n,series:invRows(g,n,3)}; if(n!==e.nom)o.pour=e.nom; exos.push(o) });
+    g.seances[sid]={id:sid,date:cur.date,nom:cur.nom||'Séance',avec:cur.id,ouverte:true,ts:Date.now(),exos} }
+  S.gv=g.id; S.gAdd=false; saveInv(); renderEditor();
+}
+/* Fin de ta séance : celles des invités se terminent avec elle (ou sont jetées si tu annules) */
+function invFin(id,jeter){
+  let n=0; for(const g of invs())for(const x of Object.values(g.seances))if(x.ouverte&&x.avec===id){ n++;
+    x.exos=x.exos.map(e=>({nom:e.nom,series:e.series.filter(isDone).map(y=>({kg:y.kg||0,reps:y.reps}))})).filter(e=>e.series.length); delete x.ouverte; if(jeter||!x.exos.length)delete g.seances[x.id] }
+  S.gv=null; S.gAdd=false; if(n)saveInv();
+}
+function invBar(){
+  if(editOld||!cur.exos.length)return '';
+  const l=invIci(), nb=s=>{ const t=s.exos.reduce((a,e)=>a+e.series.length,0); return sumS(s).n+' / '+t }, sel=invSel();
+  const connus=invs().filter(g=>!invOuv(g));
+  return (l.length?`<div class="gbar" role="group" aria-label="Qui s'entraîne ?"><button data-act="g-moi" aria-pressed="${!sel}"><span>Moi</span><i>${nb(cur)}</i></button>${l.map(g=>`<button data-act="g-va" data-id="${esc(g.id)}" aria-pressed="${sel===g}"><span translate="no">${esc(g.nom)}</span><i>${nb(invOuv(g))}</i></button>`).join('')}<button class="gadd" data-act="g-plus" aria-label="Inviter quelqu'un d'autre">+</button></div>`
+    :S.gAdd?'':`<button class="btn" data-act="g-plus">+ Inviter quelqu'un</button>`)
+  +(S.gAdd?`<form class="card" data-form="invite"><div class="head" style="flex-wrap:nowrap"><div><h2>Inviter quelqu'un</h2><p class="sub">Tu notes ses séries sur ton téléphone, à part des tiennes.</p></div><button class="btn sm" type="button" data-act="g-plus">Fermer</button></div>
+    ${connus.length?`<div class="chips">${connus.map(g=>`<button class="btn sm lime" type="button" data-act="g-connu" data-id="${esc(g.id)}"><span translate="no">${esc(g.nom)}</span></button>`).join('')}</div>`:''}
+    <label class="fld"><span>Son prénom</span><input type="text" id="g-nom" maxlength="24" autocomplete="off" placeholder="Ex. Camille"></label><button class="btn lime" type="submit">Commencer sa séance</button></form>`:'');
+}
+function invVue(g){
+  const s=invOuv(g), t=sumS(s);
+  return s.exos.map((e,i)=>{ const l=invLast(g,e.nom), alt=e.pour?e.pour:invAlt(e.nom);
+    return `<article class="card"><div class="exo-top"><span class="badge">${pad(i+1)}</span><div class="tx"><h3>${esc(e.nom)}${qBtn(e.nom)}</h3><span>${esc(groupeTxt(e.nom))}</span></div><button class="btn sm" data-act="g-del" data-i="${i}">Retirer</button></div>
+      ${alt?`<div class="row" style="align-items:center;justify-content:space-between"><span class="last">${e.pour?'<span>À la place de :</span> <span>'+esc(e.pour)+'</span>':'Version plus facile possible'}</span><button class="btn sm" data-act="g-alt" data-i="${i}">${e.pour?'Faire comme toi':esc(alt)}</button></div>`:''}
+      ${l?`<div class="last">Dernière fois (${esc(dShort.format(toDate(l.date)))}) : <span class="num">${l.sets.map(x=>esc(setTxt(x))).join(' · ')}</span></div>`:''}
+      <div class="sethead"><span>N°</span><span>Charge</span><span></span><span>Reps</span><span>Fait</span><span></span></div>
+      <div class="sets">${e.series.map((x,j)=>{ const d=isDone(x); return `<div class="set${d?' done':''}"><span class="n">${j+1}</span><input type="text" inputmode="decimal" id="gk-${i}-${j}" data-gf="kg" data-i="${i}" data-j="${j}" value="${x.kg>0?esc(String(wv(x.kg)).replace('.',',')):''}" placeholder="${wU()}" aria-label="Charge en ${wU()}, série ${j+1}" autocomplete="off"><span class="t" aria-hidden="true">×</span><input type="text" inputmode="numeric" id="gr-${i}-${j}" data-gf="reps" data-i="${i}" data-j="${j}" value="${x.reps>0?x.reps:''}" placeholder="${l&&l.sets[j]?l.sets[j].reps:12}" aria-label="Répétitions, série ${j+1}" autocomplete="off"><button class="chk" data-act="g-chk" data-i="${i}" data-j="${j}" aria-pressed="${d}" aria-label="${d?'Décocher':'Valider'} la série ${j+1}">${CHECK}</button><button class="x" data-act="g-delset" data-i="${i}" data-j="${j}" aria-label="Supprimer la série ${j+1}">×</button></div>` }).join('')}</div>
+      <div><button class="btn sm" data-act="g-set" data-i="${i}">+ Série</button></div></article>` }).join('')
+  +`<form class="card" data-form="g-exo"><label class="fld"><span>Ajouter un exercice</span><input type="text" id="g-exo" list="exos-list" placeholder="Ex. Presse à cuisses" maxlength="60" autocomplete="off"></label><button class="btn" type="submit">Ajouter l'exercice</button></form>
+  <div class="card"><div><h2>Son bilan</h2><p class="sub">${t.n} série${t.n>1?'s':''} validée${t.n>1?'s':''} · ${wvol(t.v)} ${wU()} soulevés</p></div><div class="row"><button class="btn lime" data-act="g-share" data-id="${esc(g.id)}" data-s="${esc(s.id)}"${t.n?'':' disabled'}>Lui envoyer son bilan</button><button class="btn red" data-act="g-stop">Retirer de la séance</button></div><p class="small muted" style="margin:0">Sa séance s'enregistre quand tu termines la tienne. Elle ne compte pas dans tes records.</p></div>`;
+}
+const invLire=(s,i,j)=>{ const x=s.exos[i].series[j], ki=$(`#gk-${i}-${j}`), ri=$(`#gr-${i}-${j}`), k=ki.value.trim(), r=ri.value.trim(), kv=k?num(k):0, kg=kv>0&&x.kg>0&&Math.abs(wv(x.kg)-kv)<.05?x.kg:wIn(kv), reps=r?Math.round(num(r)):null, a=kg>=0&&kg<=1000, b=reps===null||(reps>=1&&reps<=999);
+  ki.classList.toggle('bad',!a); ri.classList.toggle('bad',!b); if(a)x.kg=kg; if(b)x.reps=reps; return a&&b };
+const invTxt=(g,s)=>`${s.nom||'Séance'} · ${dYear.format(toDate(s.date))}\n${g.nom}\n\n`+s.exos.map(e=>{ const d=e.series.filter(isDone); return d.length?'• '+e.nom+' : '+d.map(setTxt).join(', '):'' }).filter(Boolean).join('\n')+'\n\nFerro';
+function invCarte(){
+  const l=invs().map(g=>[g,invPassees(g).reverse()]).filter(x=>x[1].length); if(!l.length)return '';
+  return `<div class="card"><div><h2>Tes invités</h2><p class="sub">Les séances notées pour les autres, à part des tiennes</p></div><div class="list">${l.map(([g,a])=>`<details class="s"><summary><span class="badge" translate="no">${esc(g.nom.slice(0,2).toUpperCase())}</span><div class="tx"><b translate="no">${esc(g.nom)}</b><span>${a.length} séance${a.length>1?'s':''}</span></div></summary><div class="in">${a.map(s=>`<div><b>${esc(s.nom||'Séance')} · ${esc(dYear.format(toDate(s.date)))}</b></div><div class="lines">${s.exos.map(e=>`<div><b style="font-weight:600">${esc(e.nom)}</b><span>${e.series.filter(isDone).map(x=>esc(setTxt(x))).join(' · ')}</span></div>`).join('')}</div><div><button class="btn sm" data-act="g-share" data-id="${esc(g.id)}" data-s="${esc(s.id)}">Envoyer ce bilan</button></div>`).join('')}<div><button class="btn sm red" data-act="g-oubli" data-id="${esc(g.id)}">Supprimer cet invité</button></div></div></details>`).join('')}</div></div>`;
+}
+/* Sauvegarde : on n'ajoute que des invités et séances bien formés, sans écraser l'existant */
+function invImport(v){
+  let n=0; if(!v||!Array.isArray(v.list))return 0; const ok=k=>typeof k==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(k); R.inv=R.inv&&Array.isArray(R.inv.list)?R.inv:{list:[]};
+  for(const g of v.list){ if(!g||!ok(g.id)||typeof g.nom!=='string'||!g.nom.trim()||!g.seances||typeof g.seances!=='object')continue;
+    let d=R.inv.list.find(x=>x.id===g.id); const neuf=!d; if(!d)d={id:g.id,nom:g.nom.trim().slice(0,24),seances:{}};
+    for(const x of Object.values(g.seances)){ if(!x||!ok(x.id)||Object.hasOwn(d.seances,x.id)||!/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')||!Array.isArray(x.exos))continue;
+      const exos=x.exos.filter(e=>e&&typeof e.nom==='string'&&Array.isArray(e.series)).map(e=>({nom:e.nom,series:e.series.filter(isDone).map(y=>({kg:+y.kg||0,reps:+y.reps||0})).filter(y=>y.reps>0)})).filter(e=>e.series.length); if(!exos.length)continue;
+      d.seances[x.id]={id:x.id,date:x.date,nom:String(x.nom||'Séance'),ts:+x.ts||0,exos}; n++ }
+    if(neuf&&Object.keys(d.seances).length)R.inv.list.push(d) }
+  if(n)saveInv(); return n;
 }
 /* Séance ouverte à reprendre : celle affichée, ou celle laissée de côté pendant qu'on modifie une ancienne séance */
 const SEANCE_MAX=6*36e5; // au-delà, une séance lancée sans aucune série validée est considérée comme oubliée
@@ -3721,7 +3821,7 @@ function renderHistorique(){
   if(!S.exo||!ex[S.exo])S.exo=keys.slice().sort((a,b)=>ex[b].sessions.length-ex[a].sessions.length)[0];
   const o=ex[S.exo], pdc=o.sessions.every(s=>s.maxKg===0); let mk=S.metric; if(pdc&&mk!=='reps')mk='tot'; // au poids du corps : total des répétitions
   const METRICS=METRICS_(), [lab,unit,fn]=METRICS[mk], pts=o.sessions.map(s=>({d:s.date,v:fn(s)}));
-  h+=`<div class="card"><div><h2>Progression par exercice</h2><p class="sub">Compare tes charges, répétitions et volume au fil du temps.</p></div>
+  h+=invCarte()+`<div class="card"><div><h2>Progression par exercice</h2><p class="sub">Compare tes charges, répétitions et volume au fil du temps.</p></div>
     <select id="sel-exo" aria-label="Exercice">${keys.map(k=>`<option value="${esc(k)}"${k===S.exo?' selected':''}>${esc(ex[k].nom)}</option>`).join('')}</select>
     <select id="sel-metric" aria-label="Mesure">${Object.keys(METRICS).map(k=>`<option value="${k}"${k===mk?' selected':''}${pdc&&k!=='reps'&&k!=='tot'?' disabled':''}>${METRICS[k][0]}</option>`).join('')}</select>
     <div class="chart" id="ch-exo"></div>${deltaLine(pts,unit)}${tableOf(pts,unit,lab)}</div>`;
@@ -4988,7 +5088,8 @@ function importBackup(text,tout){
   const total=staged.seances.length+staged.mesures.length+staged.activites.length;
   const regKeys=plain(o.reg)?Object.keys(o.reg).filter(k=>okId(k)&&!['__proto__','prototype','constructor'].includes(k)&&(tout||R.reg[k]===undefined)):[];
   const canProg=plain(o.prog)&&Array.isArray(o.prog.seances)&&!(R.prog.seances||[]).length;
-  if(!total&&!regKeys.length&&!canProg){toast("Aucune nouvelle donnée à importer : tes données actuelles n'ont pas été modifiées.");return}
+  const nInv=invImport(o.inv);
+  if(!total&&!regKeys.length&&!canProg&&!nInv){toast("Aucune nouvelle donnée à importer : tes données actuelles n'ont pas été modifiées.");return}
   for(const[k,v]of staged.seances){R.seances[k]=v;persist('seances/'+k,v)}
   for(const[k,v]of staged.mesures){R.mesures[k]=v;persist('mesures/'+k,v)}
   for(const[k,v]of staged.activites){R.activites[k]=v;persist('activites/'+k,v)}
@@ -6905,7 +7006,7 @@ const ACT={
   'tabs-hint-ok':()=>{ delete R.reg.tabsHint; saveReg(); renderTab() },
   csv:()=>saveFile('ferro-seances-'+today()+'.csv',toCsv(csvSeances()),'Fichier CSV téléchargé.'),
   'csv-mes':()=>saveFile('ferro-mesures-'+today()+'.csv',toCsv(csvMesures()),'Fichier CSV téléchargé.'),
-  backup:async()=>{ if(await saveFile('ferro-sauvegarde-'+today()+'.json',JSON.stringify({app:'ferro-v2',date:today(),seances:R.seances,mesures:R.mesures,activites:R.activites,reg:R.reg,prog:R.prog}),'Sauvegarde téléchargée.')){ R.reg.bak=today(); delete R.reg.bakLater; saveReg(); if(S.mode==='local')saveLocal(); if(S.tab==='accueil'||S.tab==='reglages')renderTab() } },
+  backup:async()=>{ if(await saveFile('ferro-sauvegarde-'+today()+'.json',JSON.stringify({app:'ferro-v2',date:today(),seances:R.seances,mesures:R.mesures,activites:R.activites,reg:R.reg,prog:R.prog,inv:R.inv}),'Sauvegarde téléchargée.')){ R.reg.bak=today(); delete R.reg.bakLater; saveReg(); if(S.mode==='local')saveLocal(); if(S.tab==='accueil'||S.tab==='reglages')renderTab() } },
   'bak-later':()=>{ R.reg.bakLater=iso(addDays(new Date(),7)); saveReg(); if(S.mode==='local')saveLocal(); renderTab() },
   lancer:b=>{const p=(R.prog.seances||[])[+b.dataset.p]; if(p)lancer(p)},
   'focus-exo':()=>{const f=$('#f-exo'); f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true})},
@@ -7015,6 +7116,34 @@ const ACT={
   't-preset':b=>setDur(+b.dataset.s),
   't-setmode':b=>{ if(T.mode===b.dataset.m)return; if(T.mode==='tabata'&&TB.running)tbPause(); tPause(); T.mode=b.dataset.m; T.done=false; T.left=D()*1000; T.acc=0; drawTimer(true) }
 };
+{ const fin=ACT.terminer, ann=ACT.annuler, ouvrir=ACT.open;
+  ACT.terminer=b=>{ invFin(cur.id); fin(b) };
+  ACT.annuler=b=>{ const id=cur.id; ann(b); if(cur.id!==id)invFin(id,true) };
+  ACT.open=b=>{ S.gv=null; S.gAdd=false; ouvrir(b) };
+  const S_=()=>{ const g=invSel(); return g&&invOuv(g) }, maj=()=>{ saveInv(); renderEditor() };
+  Object.assign(ACT,{
+    'focus-exo':()=>{ const f=$('#g-exo')||$('#f-exo'); f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true}) },
+    'g-plus':()=>{ S.gAdd=!S.gAdd; renderEditor(); const n=$('#g-nom'); if(n&&!invs().length)n.focus() },
+    'g-moi':()=>{ S.gv=null; renderEditor() },
+    'g-va':b=>{ S.gv=b.dataset.id; renderEditor() },
+    'g-connu':b=>invStart(null,b.dataset.id),
+    'g-chk':b=>{ const s=S_(), i=+b.dataset.i, j=+b.dataset.j, x=s&&s.exos[i]&&s.exos[i].series[j]; if(!x)return;
+      if(isDone(x)){ x.done=false; maj(); return }
+      if(!invLire(s,i,j)){ toast('Vérifie la charge et les répétitions de cette série.'); return }
+      if(!x.reps)x.reps=+$(`#gr-${i}-${j}`).placeholder||12;
+      x.done=true; const n=s.exos[i].series[j+1]; if(n&&!isDone(n)&&!n.kg)n.kg=x.kg; maj() },
+    'g-set':b=>{ const e=S_().exos[+b.dataset.i], l=e.series[e.series.length-1]; e.series.push({kg:l?l.kg||0:0,reps:null,done:false}); maj() },
+    'g-delset':b=>{ S_().exos[+b.dataset.i].series.splice(+b.dataset.j,1); maj() },
+    'g-del':b=>{ const s=S_(), i=+b.dataset.i; if(s.exos[i].series.some(isDone)&&!arm(b))return; s.exos.splice(i,1); maj() },
+    'g-alt':b=>{ const s=S_(), g=invSel(), e=s.exos[+b.dataset.i]; if(e.series.some(isDone)){ toast('Des séries sont déjà validées : ajoute plutôt un exercice.'); return }
+      const n=e.pour||invAlt(e.nom); if(!n)return; if(s.exos.some(x=>x!==e&&key(x.nom)===key(n))){ toast('Cet exercice est déjà dans la séance.'); return }
+      if(e.pour)delete e.pour; else e.pour=e.nom; e.nom=n; e.series=invRows(g,n,3); maj() },
+    'g-stop':b=>{ if(!arm(b))return; const g=invSel(), s=S_(); delete g.seances[s.id]; if(!Object.keys(g.seances).length)R.inv.list=invs().filter(x=>x!==g); S.gv=null; maj() },
+    'g-oubli':b=>{ if(!arm(b))return; R.inv.list=invs().filter(x=>x.id!==b.dataset.id); saveInv(); renderHistorique() },
+    'g-share':async b=>{ const g=invs().find(x=>x.id===b.dataset.id), s=g&&g.seances[b.dataset.s]; if(!s)return; const text=invTxt(g,s);
+      if(navigator.share){ try{ await navigator.share({title:'Ferro',text}); return }catch(e){ if(e&&e.name==='AbortError')return } }
+      try{ await navigator.clipboard.writeText(text); toast('Bilan copié : colle-le où tu veux.') }catch(e){ toast("Le partage n'est pas disponible ici.") } }
+  }) }
 /* ---------- Dictée des séries (en français) : « développé couché 60 kilos 10 répétitions » ---------- */
 const Dit=(()=>{
   const N1={zero:0,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,vingt:20,vingts:20,trente:30,quarante:40,cinquante:50,soixante:60,cent:100,cents:100};
@@ -7171,6 +7300,12 @@ document.addEventListener('submit',e=>{
     if(cur.ouverte&&!cur.debut)cur.debut=Date.now();
     const ne={nom,series:newRows(nom,pt?pt.series:0,pt?pt.reps:0,pt?pt.kg:0)}; if(S.addSS&&cur.exos.length)ne.ss=true; S.addSS=false; cur.exos.push(ne); saveCur(); renderEditor();
     const k=$(`#kg-${cur.exos.length-1}-0`); k&&k.scrollIntoView({block:'center',behavior:'smooth'});
+  }else if(f.dataset.form==='invite'){
+    const inp=$('#g-nom'), n=inp.value.trim().replace(/\s+/g,' '); if(!n){inp.focus();return} invStart(n);
+  }else if(f.dataset.form==='g-exo'){
+    const g=invSel(), s=g&&invOuv(g), inp=$('#g-exo'), n=inp.value.trim().replace(/\s+/g,' '); if(!s||!n){inp.focus();return}
+    if(s.exos.some(x=>key(x.nom)===key(n))){toast('Cet exercice est déjà dans la séance.');return}
+    const nom=DEFAULT_EXOS.find(x=>key(x)===key(n))||n; s.exos.push({nom,series:invRows(g,nom,3)}); saveInv(); renderEditor();
   }else if(f.dataset.form==='pe-add'){
     const p=R.prog.seances[S.pe]; if(!p)return; const inp=$('#pe-exo'), n=inp.value.trim().replace(/\s+/g,' '); if(!n){inp.focus();return}
     p.exos=p.exos||[]; if(p.exos.some(x=>key(x.nom)===key(n))){toast('Cet exercice est déjà dans la séance.');return}
@@ -7205,7 +7340,8 @@ document.addEventListener('submit',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='exolib-group'){exoLibraryRender($('#exolib-search')?.value||'',t.value);return}
-  if(t.dataset.f){ if(readSet(+t.dataset.i,+t.dataset.j))saveCur() }
+  if(t.dataset.gf){ const g=invSel(), s=g&&invOuv(g); if(s){ invLire(s,+t.dataset.i,+t.dataset.j); saveInv() } }
+  else if(t.dataset.f){ if(readSet(+t.dataset.i,+t.dataset.j))saveCur() }
   else if(t.id==='f-date'){ if(/^\d{4}-\d{2}-\d{2}$/.test(t.value)){cur.date=t.value;saveCur();renderEditor()} else t.value=cur.date }
   else if(t.id==='f-nom'){ cur.nom=t.value.trim(); touched=true; if(cur.exos.length)saveCur(); renderEditor() }
   else if(t.id==='pe-nom'){ const p=R.prog.seances[S.pe]; if(p){ p.nom=t.value.trim()||'Séance'; saveProg(); const h=t.closest('.card').querySelector('h2'); if(h)h.textContent=p.nom } }
@@ -7274,7 +7410,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v140';
+const FERRO_V='v141';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));

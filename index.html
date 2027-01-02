@@ -142,6 +142,10 @@ textarea{resize:vertical;min-height:70px}
 .sess{display:flex;align-items:center;gap:10px;background:var(--lime-soft);border-radius:10px;padding:8px 12px}
 .sess svg{width:18px;height:18px;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;flex:none}
 .sess span{color:var(--ink2);font-size:13px;flex:1}
+.sess .ib{width:44px;min-width:44px;height:44px;padding:0;margin:-2px -6px -2px 2px;color:var(--lime)}
+.sess .ib svg{width:18px;height:18px;fill:currentColor;stroke:none}
+.sess .ib.lime{color:var(--lime-ink)} .sess .ib.lime svg{stroke:none}
+.sess.pause b{opacity:.6}
 .sess b{font-size:19px;font-weight:600;color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .pe{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .pe-top{display:flex;align-items:center;gap:8px;min-width:0}
@@ -3481,13 +3485,27 @@ function repereEcran(){
   for(const c of $$('#tab-seance input[id^="kg-"],#tab-seance select[id^="kg-"]')){ const y=c.getBoundingClientRect().top; if(y>80&&y<innerHeight){ sels.push(['#'+c.id,y]); break } }
   return ()=>{ for(const [q,y] of sels){ const n=$(q); if(!n)continue; const d=n.getBoundingClientRect().top-y; if(Math.abs(d)>=1)window.scrollBy({top:d,behavior:'instant'}); return } };
 }
+/* Pause de la séance : le temps d'arrêt n'entre ni dans la durée ni dans les calories.
+   s.pause = début de la pause en cours, s.pauseMs = pauses déjà terminées, s.pauseT = repos à relancer */
+const sessS=s=>Math.max(0,((s.pause||Date.now())-s.debut-(s.pauseMs||0))/1000);
+function sessPause(){
+  if(!cur.ouverte||!cur.debut||cur.pause)return;
+  cur.pause=Date.now(); if(T.running&&T.mode==='repos'){ tPause(); cur.pauseT=true } if(TB.running)tbPause();
+  saveCur(); renderEditor();
+}
+function sessReprise(relance){
+  if(!cur||!cur.pause)return false;
+  const rep=cur.pauseT; cur.pauseMs=(cur.pauseMs||0)+Math.max(0,Date.now()-cur.pause); delete cur.pause; delete cur.pauseT; saveCur();
+  if(relance&&rep&&!T.running&&!TB.running&&T.mode==='repos'&&T.left>0&&T.left<D()*1000)tStart();
+  return true;
+}
 function renderEditor(){
   const recale=repereEcran();
   const el=$('#tab-seance'), st=sumS(cur), isToday=cur.date===today(), stored=!!R.seances[cur.id];
   const progs=(R.prog.seances||[]);
   el.innerHTML=`<div class="card">
       <div><div class="eyebrow">${isToday?'Séance du jour':'Séance du '+esc(dShort.format(toDate(cur.date)))}</div><h2 style="font-size:20px;margin-top:2px">${esc(cur.nom||'Nouvelle séance')}</h2>
-      ${cur.ouverte&&cur.debut?`<div class="sess" style="margin-top:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Durée de la séance</span><b id="sess-time">${hms((Date.now()-cur.debut)/1000)}</b></div>`:cur.duree?`<p class="sub">Durée : ${durTxt(cur.duree)}</p>`:''}
+      ${cur.ouverte&&cur.debut?`<div class="sess${cur.pause?' pause':''}" style="margin-top:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>${cur.pause?'En pause':'Durée de la séance'}</span><b id="sess-time">${hms(sessS(cur))}</b><button class="ib${cur.pause?' lime':''}" data-act="sess-pause" aria-label="${cur.pause?'Reprendre':'Mettre en pause'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${cur.pause?'M7 4v16l13-8z':'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg></button></div>`:cur.duree?`<p class="sub">Durée : ${durTxt(cur.duree)}</p>`:''}
       <p class="sub">${cur.exos.length?`${st.n} série${st.n>1?'s':''} validée${st.n>1?'s':''} · ${wvol(st.v)} ${wU()} soulevés`:'Lance une séance du programme ou ajoute un exercice, puis coche chaque série faite.'}</p></div>
       ${!cur.exos.length&&fOn()?fSay('muscu',progs.length?'Choisis ta séance du programme, et on soulève !':'Ajoute un premier exercice, et on soulève !',1):''}
       ${!cur.exos.length&&progs.length?`<div class="chips">${progs.map((p,i)=>`<button class="btn sm lime" data-act="lancer" data-p="${i}">${esc(p.nom)} →</button>`).join('')}</div>`:''}
@@ -3517,7 +3535,7 @@ function newRows(nom,n,cible,kg){
 /* Séance ouverte à reprendre : celle affichée, ou celle laissée de côté pendant qu'on modifie une ancienne séance */
 const SEANCE_MAX=6*36e5; // au-delà, une séance lancée sans aucune série validée est considérée comme oubliée
 function seanceOuverte(){
-  const ok=s=>s&&s.ouverte===true&&(s.exos||[]).length&&(sumS(s).n>0||(s.debut&&Date.now()-s.debut<SEANCE_MAX));
+  const ok=s=>s&&s.ouverte===true&&(s.exos||[]).length&&(sumS(s).n>0||(s.debut&&Date.now()-s.debut<SEANCE_MAX*(s.pause?4:1)));
   if(ok(cur))return cur; if(cur&&cur.ouverte&&cur.exos.length)return null;
   let r=null; for(const x of index().list)if(ok(x))r=x; return r;
 }
@@ -3530,13 +3548,13 @@ function bandeSeance(){
     el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${d?TB_ICO:'<circle cx="12" cy="5" r="2"/><path d="M12 7.5v5M6 9.5l6 1.5 6-1.5M12 12.5l-8 6.5M12 12.5l8 6.5"/>'}</svg><div class="tx"><span>${b[0]}</span><b><span style="font:inherit;color:inherit">${esc(b[1])}</span>${b[4]||''}</b></div><button class="btn lime" data-act="${b[2]}" data-s="${b[3]}">Reprendre</button>` }
     return }
   if(!s){ if(!el.hidden){ el.hidden=true; el.innerHTML=''; delete el.dataset.id } return }
-  if(el.dataset.id!==s.id||el.hidden){ el.dataset.id=s.id; el.hidden=false;
-    el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><div class="tx"><span>Séance en cours</span><b>${esc(s.nom||'Séance')}${s.debut?' · <i class="num"></i>':''}</b></div><button class="btn lime" data-act="reprendre">Reprendre</button>` }
-  const t=el.querySelector('.num'); if(t)t.textContent=hms((Date.now()-s.debut)/1000);
+  const sid=s.id+(s.pause?'|p':''); if(el.dataset.id!==sid||el.hidden){ el.dataset.id=sid; el.hidden=false;
+    el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><div class="tx"><span>${s.pause?'En pause':'Séance en cours'}</span><b>${esc(s.nom||'Séance')}${s.debut?' · <i class="num"></i>':''}</b></div><button class="btn lime" data-act="reprendre">Reprendre</button>` }
+  const t=el.querySelector('.num'); if(t)t.textContent=hms(sessS(s));
 }
 function lancer(p){
   { const s=seanceOuverte(); // déjà lancée : on y retourne, le chrono et les saisies continuent
-    if(s&&(s.nom||'')===(p.nom||'')){ reprendre(); toast('Ta séance continue.'); return }
+    if(s&&(s.nom||'')===(p.nom||'')){ reprendre(); if(sessReprise(true))renderEditor(); toast('Ta séance continue.'); return }
     if(s&&s!==cur){ if(sumS(s).n>0){ reprendre(); toast("Termine ou annule d'abord la séance en cours."); return } delete R.seances[s.id]; persist('seances/'+s.id,null) } }
   if(cur.ouverte&&sumS(cur).n>0){ toast("Termine ou annule d'abord la séance en cours."); showTab('seance'); return }
   if(cur.ouverte&&R.seances[cur.id]){ delete R.seances[cur.id]; persist('seances/'+cur.id,null) }
@@ -6874,7 +6892,8 @@ const ACT={
   'nu-cui':b=>{ R.reg.nut.cui=b.dataset.v==='1'; S.nuDec=0; saveReg(); renderNutrition() },
   'nu-tous':()=>{ S.nuTous=!S.nuTous; renderNutrition() },
   'nu-veg':b=>{ R.reg.nut.veg=b.dataset.v==='1'; saveReg(); renderNutrition() },
-  reprendre:()=>reprendre(),
+  reprendre:()=>{ if(reprendre()&&sessReprise(true))renderEditor() },
+  'sess-pause':()=>{ if(cur.pause){ sessReprise(true); renderEditor() } else sessPause() },
   bm:b=>{ $$('.bm .m.sel').forEach(x=>x.classList.remove('sel')); $$(`.bm .m[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.add('sel')); const p=smLastPts[b.dataset.g]||0, el=$('#bm-info'); if(el)el.innerHTML=`<b>${esc(b.dataset.g)}</b> : ${fmt(p)} <span>points sur 7 jours</span> · <button class="link" data-act="mus" data-g="${esc(b.dataset.g)}">Voir les exercices</button>` },
   rpe:b=>{ const s=cur.exos[+b.dataset.i]&&cur.exos[+b.dataset.i].series[+b.dataset.j]; if(!s)return; s.rpe=+b.dataset.v; S.rpeAt=null; saveCur(); renderEditor() },
   'rpe-skip':()=>{ S.rpeAt=null; renderEditor() },
@@ -6892,7 +6911,7 @@ const ACT={
   'focus-exo':()=>{const f=$('#f-exo'); f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true})},
   terminer:()=>{
     const awardEligible=!editOld; chronoFin();
-    if(cur.ouverte&&cur.debut)cur.duree=Math.round((Date.now()-cur.debut)/1000);
+    if(cur.ouverte&&cur.debut)cur.duree=Math.round(sessS(cur)); delete cur.pause; delete cur.pauseMs; delete cur.pauseT;
     cur.exos.forEach(e=>{ e.series=e.series.filter(isDone); if(e.warm){ e.warm=e.warm.filter(isDone); e.warm.forEach(w=>delete w.done); if(!e.warm.length)delete e.warm } }); cur.exos=keepExos(cur.exos,e=>e.series.length>0); delete cur.ouverte; cur.exos.forEach(e=>e.series.forEach(x=>{delete x.cible;delete x.done}));
     const t=sumS(cur); if(!cur.exos.length)cur.note=''; saveCur(); let pr=false; try{ const r=lastRecord(); pr=!!(r&&r.date===cur.date) }catch(e){}
     toast(t.n?`Séance enregistrée : ${t.n} série${t.n>1?'s':''}, ${wvol(t.v)} ${wU()}${cur.duree?', '+durTxt(cur.duree):''}, ${kcalTxt(kcalSeance(cur))}.`:'Séance vide, rien à enregistrer.');
@@ -6967,12 +6986,12 @@ const ACT={
   'plus-pas':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; plusSet(e,+b.dataset.v); saveCur(); renderEditor() },
   'plus-now':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; const d=wIn(plusDef(key(e.nom)))*cmpInv(e.nom); e.series.forEach(x=>{x.kg=plusKg(x.kg||0,d)}); saveCur(); renderEditor() },
   'add-set':b=>{ const e=cur.exos[+b.dataset.i], l=e.series[e.series.length-1], r={kg:l?l.kg||0:0,reps:null,done:false}; if(l&&l.band)r.band=l.band; if(l&&l.cible)r.cible=l.cible; e.series.push(r); saveCur(); renderEditor() },
-  'warm-chk':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; if(!(e.warm&&e.warm.length))e.warm=smWarmList(e); const w=e.warm[+b.dataset.j]; if(!w)return; w.done=!isDone(w); saveCur(); renderEditor() },
+  'warm-chk':b=>{ const e=cur.exos[+b.dataset.i]; if(!e)return; if(!(e.warm&&e.warm.length))e.warm=smWarmList(e); const w=e.warm[+b.dataset.j]; if(!w)return; w.done=!isDone(w); if(w.done)sessReprise(false); saveCur(); renderEditor() },
   chk:b=>{ const i=+b.dataset.i,j=+b.dataset.j,s=cur.exos[i].series[j];
     if(isDone(s)){ s.done=false; saveCur(); renderEditor(); return }
     if(!readSet(i,j)){toast('Vérifie la charge et les répétitions de cette série.');return}
     if(!s.reps){ const p=prevSet(i,j); if(p)s.reps=p.reps; else if(s.cible)s.reps=s.cible; else{toast('Indique le nombre de répétitions.');$(`#rp-${i}-${j}`).focus();return} }
-    S.rpeAt=i+'-'+j; s.done=true; saveCur(); renderEditor();
+    S.rpeAt=i+'-'+j; s.done=true; sessReprise(false); saveCur(); renderEditor();
     const nx=cur.exos[i+1]; if(nx&&nx.ss){ toast('Superset : enchaîne avec '+nx.nom+'.'); return } // pas de repos entre deux exercices liés
     if(R.reg.auto&&!(T.mode==='tabata'&&TB.running)){ if(T.running)tPause(); T.mode='repos'; T.left=T.dur*1000; T.acc=0; tStart(); drawTimer(true) } },
   dit:()=>Dit.ecouter(), 'dit-x':()=>Dit.fermer(), 'dit-undo':()=>Dit.annuler(), 'dit-ici':()=>Dit.ici(), 'dit-neuf':b=>Dit.neuf(b.dataset.n),
@@ -7229,7 +7248,7 @@ document.addEventListener('input',e=>{
 let rz, rzW=window.innerWidth; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ if(window.innerWidth===rzW)return; rzW=window.innerWidth; /* le clavier du téléphone ne change que la hauteur : on ne redessine pas, sinon le champ en cours de saisie disparaît */ if(S.tab==='historique'||S.tab==='corps')renderTab()},200)});
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&T.running){wake(true);tick()} if(!document.hidden&&TB.running){wake(true);tbTick()} if(!document.hidden&&MOB.run){audio();wake(true);mobTick()} });
 
-setInterval(()=>{ bandeSeance(); const el=document.getElementById('sess-time'); if(el&&cur&&cur.debut&&cur.ouverte)el.textContent=hms((Date.now()-cur.debut)/1000) },1000);
+setInterval(()=>{ bandeSeance(); const el=document.getElementById('sess-time'); if(el&&cur&&cur.debut&&cur.ouverte)el.textContent=hms(sessS(cur)) },1000);
 /* ---------- Démarrage ---------- */
 applyLangAttrs(); OBS.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','label']}); trTree(document.body);
 gRestore(); pickCurrent(); applyTheme(); setStatus(); renderTab(); loadT(); tbRestore(); drawTimer(true);
@@ -7255,7 +7274,7 @@ const hsh=(location.hash||'').slice(1); if(TITLES[hsh]&&hsh!=='accueil')showTab(
 
 <script>
 /* Mises à jour : vérifiées à l'ouverture et à chaque retour dans l'appli. */
-const FERRO_V='v139';
+const FERRO_V='v140';
 if(!window.FerroNatif&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const sw=navigator.serviceWorker, t0=Date.now(); let used=false, had=!!sw.controller;
   ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{used=true},{once:true,capture:true}));
